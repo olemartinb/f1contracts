@@ -34,6 +34,7 @@ Other data files:
 - `src/data/teamInfo.json`: each team's principal, power unit and base, shown as "Team facts" and FAQs on the team page.
 - `src/data/juniors.json`: academy drivers with a confirmed programme for next season, each with a source. Feeds `/juniors`.
 - `src/data/rumours.json`: driver market rumours, each with a date, a status (`rumour`, `denied`, `cooled`, `confirmed`) and sources. Feeds `/rumours` and a Rumours section on the driver page. Translations go under `rumours` in `src/i18n/content/<lang>.json`. Rumours never change contract data; when a deal is announced, mark it `confirmed` and update `f1data.json`.
+- `src/data/pastDrivers.json`: former race drivers since 2015 who are not on the current grid: full F1 career, how it ended (`exit`), what they do now (`now`, only with a source). Feeds `/drivers/<id>` and `/drivers/former`; season pages link to them. Translations under `past` in `src/i18n/content/<lang>.json`. When a former driver returns to a race seat, move them to `f1data.json` (the page then switches to the contract page automatically).
 - `/grid-builder` is a client-side page: it starts with the drivers already signed for the season after next and saves the visitor's picks in their browser only.
 - `/latin-america` lists grid drivers from Mexico, Argentina and Brazil (by `nationality`).
 

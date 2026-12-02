@@ -57,5 +57,127 @@
     "dunne-2028": "Laut PlanetF1 haben mindestens drei Mittelfeldteams dem Alpine-Akademiefahrer einen Weg zu einem Stammcockpit 2028 angeboten, mit einem Testprogramm 2027. Die Teams wurden nicht genannt.",
     "sainz-exit-2028": "Die spanische Zeitung AS berichtete, dass Sainz' neuer mehrjähriger Williams-Vertrag einen kleinen Ausstieg nach 2027 erlaubt, falls ein Topteam ihm ein Cockpit für 2028 anbietet. Williams hat die Bedingungen nicht veröffentlicht.",
     "verstappen-ferrari-2028": "Im Juli hieß es, Verstappens Lager habe mit Ferrari über ein Cockpit für 2028 gesprochen. Im August verlängerte er bei Red Bull bis Ende 2030; der neue Vertrag soll leistungsabhängige Ausstiegsklauseln enthalten."
+  },
+  "past": {
+    "yuki-tsunoda": {
+      "exit": "Red Bull setzte ihn für 2026 ab und gab sein Cockpit an Isack Hadjar.",
+      "now": "Ersatzfahrer von Red Bull 2026. Er sagt, ein Stammplatz für 2027 habe Priorität, doch angekündigt ist keiner und das Startfeld 2027 ist komplett."
+    },
+    "daniel-ricciardo": {
+      "exit": "McLaren beendete seinen Vertrag ein Jahr früher, nach 2022. Mitte 2023 kehrte er bei AlphaTauri zurück und wurde nach dem GP von Singapur 2024 durch Liam Lawson ersetzt.",
+      "now": "Bestätigte 2025 seinen Rücktritt vom Rennsport und wurde Botschafter der Motorsportabteilung von Ford."
+    },
+    "kevin-magnussen": {
+      "exit": "Haas verlängerte seinen Vertrag nach 2024 nicht. 2022 war er nach einem Jahr Pause zum Team zurückgekehrt.",
+      "now": "Werksfahrer von BMW in der Langstrecken-WM. 2026 gewann er sein erstes WEC-Rennen."
+    },
+    "zhou-guanyu": {
+      "exit": "Sauber behielt ihn für 2025 nicht, während sich das Team auf den Wechsel zu Audi vorbereitete.",
+      "now": "2025 Ersatzfahrer bei Ferrari, 2026 bei Cadillac."
+    },
+    "jack-doohan": {
+      "exit": "Debütierte beim letzten Rennen 2024 für Alpine und wurde 2025 nach sechs Rennen durch Franco Colapinto ersetzt.",
+      "now": "Ersatzfahrer von Haas 2026."
+    },
+    "logan-sargeant": {
+      "exit": "Williams ersetzte ihn nach dem GP der Niederlande 2024 durch Franco Colapinto.",
+      "now": "Fährt 2026 in der Langstrecken-WM. Ford hat ihn für sein Hypercar-Team 2027 verpflichtet."
+    },
+    "mick-schumacher": {
+      "exit": "Haas ersetzte ihn für 2023 durch Nico Hülkenberg. Danach war er zwei Jahre Ersatzfahrer bei Mercedes.",
+      "now": "Wechselte 2026 zu Rahal Letterman Lanigan in die IndyCar. Die IndyCar führt ihn für 2027 bei Meyer Shank Racing."
+    },
+    "nyck-de-vries": {
+      "exit": "Holte bei seinem Debüt als Ersatzfahrer in Monza 2022 Punkte. AlphaTauri ersetzte ihn 2023 nach zehn Rennen durch Daniel Ricciardo.",
+      "now": "Fährt in der Formel E für Mahindra, das ihn für die Saison 2026–27 behält."
+    },
+    "nicholas-latifi": {
+      "exit": "Williams ersetzte ihn für 2023 durch Logan Sargeant."
+    },
+    "nikita-mazepin": {
+      "exit": "Haas löste seinen Vertrag im März 2022 nach dem russischen Einmarsch in die Ukraine auf und holte Kevin Magnussen zurück."
+    },
+    "sebastian-vettel": {
+      "exit": "Ferrari verlängerte seinen Vertrag nach 2020 nicht. Im Juli 2022 kündigte er seinen Rücktritt zum Saisonende an, als sein Vertrag bei Aston Martin auslief.",
+      "now": "Ein Comeback als Fahrer hat er ausgeschlossen. Er sagt, er habe mit Helmut Marko darüber gesprochen, ihn eines Tages bei Red Bull zu beerben, doch eine Rolle wurde nicht angekündigt."
+    },
+    "kimi-raikkonen": {
+      "exit": "Trat Ende 2021 nach drei Saisons bei Alfa Romeo zurück, sein zweiter Abschied aus der F1.",
+      "now": "Teamchef des Kawasaki-Werksteams in der Motocross-WM MXGP."
+    },
+    "nico-rosberg": {
+      "exit": "Gewann 2016 mit Mercedes den WM-Titel und gab fünf Tage später seinen Rücktritt bekannt, obwohl sein Vertrag bis Ende 2018 lief.",
+      "now": "Arbeitet als TV-Experte bei den Grands Prix, vor allem für Sky."
+    },
+    "jenson-button": {
+      "exit": "Zog sich nach 2016 zurück und fuhr noch ein Rennen, 2017 in Monaco als Ersatz für Fernando Alonso.",
+      "now": "Beendete seine Profikarriere nach dem Finale der Langstrecken-WM 2025 in Bahrain."
+    },
+    "felipe-massa": {
+      "exit": "Trat Ende 2016 zurück, kam 2017 zurück, als Valtteri Bottas von Williams zu Mercedes wechselte, und hörte Ende 2017 endgültig auf.",
+      "now": "Klagte 2024 vor dem High Court in London gegen die F1, die FIA und Bernie Ecclestone auf Schadenersatz wegen des Titels 2008."
+    },
+    "daniil-kvyat": {
+      "exit": "Red Bull schickte ihn 2016 zurück zu Toro Rosso, 2017 wurde er abgesetzt; 2019 kehrte er zurück. AlphaTauri ersetzte ihn nach 2020 durch Yuki Tsunoda.",
+      "now": "Fährt 2026 in der japanischen Super GT."
+    },
+    "romain-grosjean": {
+      "exit": "Haas behielt ihn für 2021 nicht. Sein letztes F1-Rennen war der GP von Bahrain 2020, wo er einem Feuerunfall mit Verbrennungen an den Händen entkam.",
+      "now": "Fuhr 2026 in der IndyCar für Dale Coyne Racing und will sich künftig auf Langstreckenrennen konzentrieren."
+    },
+    "pastor-maldonado": {
+      "exit": "Gewann 2012 mit Williams den GP von Spanien. Renault, das Lotus übernahm, ersetzte ihn für 2016 durch Kevin Magnussen, nachdem die Zahlungen seines Sponsors ausblieben."
+    },
+    "marcus-ericsson": {
+      "exit": "Sauber ersetzte ihn für 2019 durch Kimi Räikkönen, er wechselte in die IndyCar.",
+      "now": "Gewann 2022 das Indy 500. Fährt in der IndyCar für Andretti Global, das ihn für 2027 behält."
+    },
+    "felipe-nasr": {
+      "exit": "Sauber behielt ihn für 2017 nicht.",
+      "now": "Fährt Sportwagen für Porsche Penske in der IMSA. Im Januar 2026 gewann er zum dritten Mal in Folge die 24 Stunden von Daytona."
+    },
+    "will-stevens": {
+      "exit": "Fuhr 2015 für Manor und wurde für 2016 nicht behalten."
+    },
+    "roberto-merhi": {
+      "exit": "Fuhr 2015 für Manor und überließ das Cockpit gegen Saisonende fünf Rennen lang Alexander Rossi."
+    },
+    "alexander-rossi": {
+      "exit": "Fuhr 2015 fünf Rennen für Manor, wechselte dann in die IndyCar und gewann 2016 als Rookie das Indy 500.",
+      "now": "Fährt in der IndyCar für Ed Carpenter Racing."
+    },
+    "esteban-gutierrez": {
+      "exit": "Haas ersetzte ihn für 2017 durch Kevin Magnussen."
+    },
+    "jolyon-palmer": {
+      "exit": "Renault ersetzte ihn ab dem GP der USA 2017 durch Carlos Sainz.",
+      "now": "Arbeitet als Analyst und Kommentator für F1 TV."
+    },
+    "pascal-wehrlein": {
+      "exit": "Verlor nach 2017 sein Cockpit bei Sauber und wechselte in die Formel E.",
+      "now": "Formel-E-Weltmeister mit Porsche 2023–24 und erneut 2025–26."
+    },
+    "rio-haryanto": {
+      "exit": "Verlor Mitte 2016 sein Cockpit bei Manor, als das Sponsorengeld ausging; Esteban Ocon übernahm."
+    },
+    "stoffel-vandoorne": {
+      "exit": "Holte bei seinem Debüt 2016 als Ersatzfahrer einen Punkt. McLaren ersetzte ihn für 2019 durch Lando Norris.",
+      "now": "Formel-E-Meister 2022. Jaguar hat ihn als Stammfahrer für die Formel-E-Saison 2026–27 verpflichtet."
+    },
+    "brendon-hartley": {
+      "exit": "Toro Rosso setzte ihn nach 2018 zugunsten von Alexander Albon und Daniil Kvyat ab.",
+      "now": "Gewann 2026 mit Toyota den Fahrertitel der Langstrecken-WM und bleibt 2027 im Team."
+    },
+    "sergey-sirotkin": {
+      "exit": "Williams ersetzte ihn für 2019 durch Robert Kubica."
+    },
+    "antonio-giovinazzi": {
+      "exit": "Alfa Romeo ersetzte ihn für 2022 durch Zhou Guanyu. Er blieb als Ersatzfahrer bei Ferrari.",
+      "now": "Fährt den Ferrari-Hypercar in der Langstrecken-WM. 2023 gewann er Le Mans."
+    },
+    "robert-kubica": {
+      "exit": "Kehrte 2019 mit Williams zurück, acht Jahre nach einem Rallye-Unfall, bei dem er sich schwer am Arm verletzte, und ging nach einer Saison. 2021 fuhr er als Ersatz noch zwei Rennen für Alfa Romeo.",
+      "now": "Gewann 2025 mit AF Corse Ferrari die 24 Stunden von Le Mans und fuhr 2026 erneut für das Team."
+    }
   }
 }

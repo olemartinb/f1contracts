@@ -57,5 +57,127 @@
     "dunne-2028": "Volgens PlanetF1 hebben minstens drie middenveldteams de Alpine-academiecoureur een route naar een racezitje in 2028 aangeboden, met een testprogramma in 2027. De teams werden niet genoemd.",
     "sainz-exit-2028": "De Spaanse krant AS meldde dat Sainz' nieuwe meerjarige Williams-contract een kleine opening laat om na 2027 te vertrekken als een topteam hem een zitje voor 2028 aanbiedt. Williams heeft de voorwaarden niet gepubliceerd.",
     "verstappen-ferrari-2028": "In juli werd gemeld dat het kamp van Verstappen met Ferrari had gesproken over een zitje in 2028. In augustus verlengde hij bij Red Bull tot eind 2030; het nieuwe contract zou prestatiegebonden uitstapclausules bevatten."
+  },
+  "past": {
+    "yuki-tsunoda": {
+      "exit": "Red Bull zette hem voor 2026 aan de kant en gaf zijn zitje aan Isack Hadjar.",
+      "now": "Reservecoureur van Red Bull in 2026. Hij zegt dat een racezitje voor 2027 zijn prioriteit is, maar er is er geen aangekondigd en de grid van 2027 is vol."
+    },
+    "daniel-ricciardo": {
+      "exit": "McLaren beëindigde zijn contract een jaar eerder, na 2022. Halverwege 2023 keerde hij terug bij AlphaTauri en na de GP van Singapore 2024 werd hij vervangen door Liam Lawson.",
+      "now": "Bevestigde in 2025 dat hij stopt met racen en werd ambassadeur van de racedivisie van Ford."
+    },
+    "kevin-magnussen": {
+      "exit": "Haas verlengde zijn contract na 2024 niet. Hij was in 2022 na een jaar weg teruggekeerd bij het team.",
+      "now": "Fabriekscoureur van BMW in het WK Endurance. In 2026 won hij zijn eerste WEC-race."
+    },
+    "zhou-guanyu": {
+      "exit": "Sauber hield hem niet voor 2025, toen het team zich voorbereidde op de overgang naar Audi.",
+      "now": "Reservecoureur van Ferrari in 2025 en van Cadillac in 2026."
+    },
+    "jack-doohan": {
+      "exit": "Debuteerde voor Alpine in de laatste race van 2024 en werd in 2025 na zes races vervangen door Franco Colapinto.",
+      "now": "Reservecoureur van Haas in 2026."
+    },
+    "logan-sargeant": {
+      "exit": "Williams verving hem na de GP van Nederland 2024 door Franco Colapinto.",
+      "now": "Racet in 2026 in het WK Endurance. Ford heeft hem vastgelegd voor zijn Hypercar-team in 2027."
+    },
+    "mick-schumacher": {
+      "exit": "Haas verving hem voor 2023 door Nico Hülkenberg. Daarna was hij twee jaar reservecoureur bij Mercedes.",
+      "now": "Stapte in 2026 over naar de IndyCar bij Rahal Letterman Lanigan. De IndyCar noemt hem voor 2027 bij Meyer Shank Racing."
+    },
+    "nyck-de-vries": {
+      "exit": "Scoorde punten bij zijn debuut als invaller in Monza in 2022. AlphaTauri verving hem in 2023 na tien races door Daniel Ricciardo.",
+      "now": "Racet in de Formule E voor Mahindra, dat hem houdt voor het seizoen 2026–27."
+    },
+    "nicholas-latifi": {
+      "exit": "Williams verving hem voor 2023 door Logan Sargeant."
+    },
+    "nikita-mazepin": {
+      "exit": "Haas ontbond zijn contract in maart 2022, na de Russische inval in Oekraïne, en haalde Kevin Magnussen terug."
+    },
+    "sebastian-vettel": {
+      "exit": "Ferrari verlengde zijn contract na 2020 niet. In juli 2022 kondigde hij aan aan het eind van dat seizoen te stoppen, toen zijn contract bij Aston Martin afliep.",
+      "now": "Hij heeft een terugkeer als coureur uitgesloten. Hij zegt met Helmut Marko te hebben gesproken over hem ooit opvolgen bij Red Bull, maar er is geen functie aangekondigd."
+    },
+    "kimi-raikkonen": {
+      "exit": "Stopte eind 2021 na drie seizoenen bij Alfa Romeo, zijn tweede afscheid van de F1.",
+      "now": "Teambaas van het fabrieksteam van Kawasaki in het WK motorcross MXGP."
+    },
+    "nico-rosberg": {
+      "exit": "Won in 2016 de wereldtitel met Mercedes en kondigde vijf dagen later zijn afscheid aan, hoewel zijn contract tot eind 2018 liep.",
+      "now": "Werkt als tv-analist bij de Grands Prix, vooral voor Sky."
+    },
+    "jenson-button": {
+      "exit": "Stapte na 2016 terug en reed nog één race, in Monaco in 2017, als vervanger van Fernando Alonso.",
+      "now": "Stopte met professioneel racen na de finale van het WK Endurance 2025 in Bahrein."
+    },
+    "felipe-massa": {
+      "exit": "Stopte eind 2016, keerde in 2017 terug toen Valtteri Bottas van Williams naar Mercedes ging, en stopte eind 2017 definitief.",
+      "now": "Begon in 2024 een rechtszaak bij het High Court in Londen tegen de F1, de FIA en Bernie Ecclestone om schadevergoeding voor de titel van 2008."
+    },
+    "daniil-kvyat": {
+      "exit": "Red Bull zette hem in 2016 terug bij Toro Rosso en in 2017 aan de kant; in 2019 keerde hij terug. AlphaTauri verving hem na 2020 door Yuki Tsunoda.",
+      "now": "Racet in 2026 in de Japanse Super GT."
+    },
+    "romain-grosjean": {
+      "exit": "Haas hield hem niet voor 2021. Zijn laatste F1-race was de GP van Bahrein 2020, waar hij met brandwonden aan zijn handen ontsnapte uit een brandende crash.",
+      "now": "Reed in 2026 in de IndyCar voor Dale Coyne Racing en zegt zich voortaan op endurance te richten."
+    },
+    "pastor-maldonado": {
+      "exit": "Won de GP van Spanje 2012 met Williams. Renault, dat Lotus overnam, verving hem voor 2016 door Kevin Magnussen toen de betalingen van zijn sponsor stopten."
+    },
+    "marcus-ericsson": {
+      "exit": "Sauber verving hem voor 2019 door Kimi Räikkönen, waarna hij naar de IndyCar ging.",
+      "now": "Won de Indy 500 van 2022. Rijdt in de IndyCar voor Andretti Global, dat hem houdt voor 2027."
+    },
+    "felipe-nasr": {
+      "exit": "Sauber hield hem niet voor 2017.",
+      "now": "Racet sportwagens voor Porsche Penske in de IMSA. In januari 2026 won hij voor het derde jaar op rij de 24 uur van Daytona."
+    },
+    "will-stevens": {
+      "exit": "Reed in 2015 voor Manor en mocht in 2016 niet blijven."
+    },
+    "roberto-merhi": {
+      "exit": "Reed in 2015 voor Manor en stond het zitje aan het eind van het jaar vijf races af aan Alexander Rossi."
+    },
+    "alexander-rossi": {
+      "exit": "Reed in 2015 vijf races voor Manor, ging daarna naar de IndyCar en won in 2016 als rookie de Indy 500.",
+      "now": "Rijdt in de IndyCar voor Ed Carpenter Racing."
+    },
+    "esteban-gutierrez": {
+      "exit": "Haas verving hem voor 2017 door Kevin Magnussen."
+    },
+    "jolyon-palmer": {
+      "exit": "Renault verving hem vanaf de GP van de Verenigde Staten 2017 door Carlos Sainz.",
+      "now": "Werkt als analist en commentator voor F1 TV."
+    },
+    "pascal-wehrlein": {
+      "exit": "Verloor na 2017 zijn zitje bij Sauber en ging naar de Formule E.",
+      "now": "Formule E-kampioen met Porsche in 2023–24 en opnieuw in 2025–26."
+    },
+    "rio-haryanto": {
+      "exit": "Verloor halverwege 2016 zijn zitje bij Manor toen het sponsorgeld op was; Esteban Ocon nam het over."
+    },
+    "stoffel-vandoorne": {
+      "exit": "Scoorde bij zijn debuut in 2016 als invaller een punt. McLaren verving hem voor 2019 door Lando Norris.",
+      "now": "Formule E-kampioen in 2022. Jaguar heeft hem vastgelegd als racecoureur voor het Formule E-seizoen 2026–27."
+    },
+    "brendon-hartley": {
+      "exit": "Toro Rosso zette hem na 2018 aan de kant voor Alexander Albon en Daniil Kvyat.",
+      "now": "Won in 2026 met Toyota de rijderstitel in het WK Endurance en blijft in 2027 bij het team."
+    },
+    "sergey-sirotkin": {
+      "exit": "Williams verving hem voor 2019 door Robert Kubica."
+    },
+    "antonio-giovinazzi": {
+      "exit": "Alfa Romeo verving hem voor 2022 door Zhou Guanyu. Hij bleef bij Ferrari als reservecoureur.",
+      "now": "Rijdt de Hypercar van Ferrari in het WK Endurance. Hij won Le Mans in 2023."
+    },
+    "robert-kubica": {
+      "exit": "Keerde in 2019 terug bij Williams, acht jaar na een rallycrash die zijn arm zwaar beschadigde, en vertrok na één seizoen. In 2021 reed hij als invaller nog twee races voor Alfa Romeo.",
+      "now": "Won de 24 uur van Le Mans 2025 met AF Corse Ferrari en reed in 2026 opnieuw voor het team."
+    }
   }
 }

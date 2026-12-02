@@ -2,8 +2,8 @@
 import type { ExtraDict } from './extra-en';
 
 const extra: ExtraDict = {
-  nav: { seasons: 'Eerdere seizoenen', juniors: 'Juniorcoureurs', latam: 'Latijns-Amerikaanse coureurs' },
-  crumbs: { seasons: 'Seizoenen', season: (y) => `F1 ${y}`, juniors: 'Juniorcoureurs', latam: 'Latijns-Amerika' },
+  nav: { seasons: 'Eerdere seizoenen', juniors: 'Juniorcoureurs', latam: 'Latijns-Amerikaanse coureurs', former: 'Oud-coureurs' },
+  crumbs: { seasons: 'Seizoenen', season: (y) => `F1 ${y}`, juniors: 'Juniorcoureurs', latam: 'Latijns-Amerika', former: 'Oud-coureurs' },
   season: {
     eyebrow: 'Seizoensarchief',
     h1: (y) => `F1 ${y}`,
@@ -88,6 +88,33 @@ const extra: ExtraDict = {
     driverTitle: 'Geruchten',
     seeAll: 'Alle F1-geruchten →',
   },
+  past: {
+    eyebrow: 'Oud-F1-coureur',
+    h1b: (first, last) => `F1-carrière ${first}–${last}`,
+    lede: (name, last, team, y) => `${name} reed voor het laatst in de Formule 1 in ${last}, bij ${team}, en staat niet op de grid van ${y}.`,
+    nationality: 'Nationaliteit',
+    seasons: 'In de F1',
+    lastTeam: 'Laatste F1-team',
+    titles: 'Wereldtitels',
+    exitTitle: 'Hoe de F1-carrière eindigde',
+    nowTitle: 'Na de F1',
+    seasonsTitle: 'Seizoenen in ons archief',
+    sources: 'Bronnen',
+    contractQ: (name, y) => `Heeft ${name} een F1-contract voor ${y}?`,
+    contractA: (name, y, last, team) => `Nee. ${name} heeft geen racezitje in de F1 voor ${y}. Het laatste F1-seizoen was ${last}, bij ${team}.`,
+    teamsQ: (name) => `Voor welke F1-teams reed ${name}?`,
+    teamsA: (name, list) => `${name} reed in de Formule 1 voor ${list}.`,
+    exitQ: (name) => `Waarom vertrok ${name} uit de F1?`,
+    nowQ: (name) => `Wat doet ${name} nu?`,
+    champQ: (name) => `Hoeveel wereldtitels won ${name}?`,
+    champA: (name, n) => `${name} won ${n === 1 ? 'één Formule 1-wereldtitel' : `${n} Formule 1-wereldtitels`}.`,
+    indexEyebrow: 'Coureursarchief',
+    indexH1: 'Oud-F1-coureurs',
+    indexH1b: (y) => `sinds ${y}`,
+    indexLede: (first) => `Alle coureurs die sinds ${first} in de Formule 1 reden en niet meer op de grid staan: hun carrière, hoe die eindigde en wat ze nu doen.`,
+    indexLink: 'Oud-F1-coureurs →',
+    lastRaced: (y, team) => `Laatste race ${y}, ${team}`,
+  },
   builder: {
     eyebrow: 'Jouw voorspelling',
     h1: 'Bouw de',
@@ -116,6 +143,10 @@ const extra: ExtraDict = {
     rumoursDesc: (y, names) => `De laatste geruchten over de Formule 1-coureursmarkt voor ${y}: ${names}. Elk gerucht met bronnen en of het ontkend of bevestigd is.`,
     builderTitle: (y) => `Bouw je Formule 1-grid van ${y}: voorspel elk zitje`,
     builderDesc: (y) => `Maak je voorspelling voor de Formule 1-grid van ${y}: zet elke coureur in een zitje.`,
+    pastTitle: (name, first, last) => `${name}: F1-carrière ${first}–${last}, contract en leven na de F1`,
+    pastDesc: (name, first, last, teams, exit) => `${name} reed van ${first} tot ${last} in de Formule 1 voor ${teams}. ${exit}`,
+    formerTitle: (first) => `Oud-F1-coureurs sinds ${first}: wat doen ze nu?`,
+    formerDesc: (n, first, names) => `${n} coureurs die sinds ${first} in de F1 reden en de grid verlieten, onder wie ${names}: carrières, vertrek en wat ze nu doen.`,
   },
 };
 

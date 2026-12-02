@@ -168,6 +168,11 @@ export function DriversIndex() {
           </div>
         </>
       )}
+      <p className="mt-10">
+        <a href={href('/drivers/former')} className="font-cond text-xl font-black uppercase italic text-flag hover:underline">
+          {tx().past.indexLink}
+        </a>
+      </p>
     </Page>
   );
 }

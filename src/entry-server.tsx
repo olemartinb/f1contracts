@@ -9,8 +9,10 @@ import MarketPage from './pages/MarketPage';
 import { GridPage, OutOfContractPage } from './pages/GridPages';
 import { JuniorsPage, LatamPage, RumoursPage, SeasonPage, SeasonsIndex } from './pages/HistoryPages';
 import GridBuilderPage from './pages/GridBuilder';
+import { FormerDriversIndex, PastDriverPage } from './pages/PastPages';
+import { pastDrivers } from './data/past';
 import { rumours, seasons } from './data/history';
-import { builderMeta, juniorsMeta, latamMeta, rumoursMeta, seasonMeta, seasonsIndexMeta } from './seo-extra';
+import { builderMeta, formerIndexMeta, juniorsMeta, latamMeta, pastMeta, rumoursMeta, seasonMeta, seasonsIndexMeta } from './seo-extra';
 import { adsense } from './config';
 import { changes, data, driverById, driverPath, teamById, teamPath } from './data';
 import { href, LANGS, missingTranslations, setLang, setPath, t, type Lang } from './i18n';
@@ -53,6 +55,8 @@ function pageDefs(): PageDef[] {
     ...data.drivers.map((d) => ({ meta: (s: string) => driverMeta(s, d), node: () => <DriverPage driver={d} /> })),
     ...data.teams.map((tm) => ({ meta: (s: string) => teamMeta(s, tm), node: () => <TeamPage team={tm} /> })),
     { meta: driversIndexMeta, node: () => <DriversIndex /> },
+    { meta: formerIndexMeta, node: () => <FormerDriversIndex /> },
+    ...pastDrivers.map((p) => ({ meta: (s: string) => pastMeta(s, p), node: () => <PastDriverPage driver={p} /> })),
     { meta: teamsIndexMeta, node: () => <TeamsIndex /> },
     { meta: marketMeta, node: () => <MarketPage /> },
     { meta: gridMeta, node: () => <GridPage /> },
@@ -90,7 +94,7 @@ export const htmlLang = (lang: Lang) => {
   return locale;
 };
 
-export const missing = () => missingTranslations(data.drivers, changes, rumours.map((r) => r.id));
+export const missing = () => missingTranslations(data.drivers, changes, rumours.map((r) => r.id), pastDrivers);
 
 /** Items for the /changes.xml RSS feed (English), newest first. */
 export function feedItems(site: string) {
