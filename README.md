@@ -5,7 +5,7 @@ A fan site that shows when every Formula 1 driver's contract ends.
 ## How it works
 
 - **Data:** every contract is one entry in `src/data/f1data.json`, with its end year, any option, whether the length is official or reported, a note and a source link. Contract news goes in `src/data/changes.json`.
-- **Build:** `npm run build` renders a share image per driver, pre-renders every page (home, 24 drivers, 11 teams, market, grid, per-year and changes pages) to static HTML in five languages, and packs the result into a Cloudflare Worker. Only the home page loads JavaScript, for the interactive grid.
+- **Build:** `npm run build` renders a share image per driver, pre-renders every page (home, 24 drivers, 11 teams, market, grid, per-year and changes pages) to static HTML in seven languages, and packs the result into a Cloudflare Worker. Only the home page loads JavaScript, for the interactive grid.
 - **Hosting:** the Worker (`worker/index.js`) serves the files with cache and security headers and redirects `f1-contracts.com` to `www`.
 - **Updates:** a Claude Code scheduled task runs every morning. It checks for contract news, updates the data and translations, opens and merges a pull request when the build passes, and deploys `main`.
 
@@ -33,9 +33,9 @@ Every driver and team gets its own pre-rendered page (`/drivers/<id>`, `/teams/<
 
 ## Languages
 
-The site is published in English (`/`), Spanish (`/es`), Portuguese (`/pt`), German (`/de`) and Dutch (`/nl`). Every page links its other language versions with `hreflang` tags.
+The site is published in English (`/`), Spanish (`/es`), Portuguese (`/pt`), German (`/de`), Dutch (`/nl`), Italian (`/it`) and French (`/fr`). Every page links its other language versions with `hreflang` tags.
 
-- Interface text and sentence templates: `src/i18n/en.ts` (the template) and `es.ts`, `pt.ts`, `de.ts`, `nl.ts`. TypeScript fails the build if a language is missing a key.
+- Interface text and sentence templates: `src/i18n/en.ts` (the template) and `es.ts`, `pt.ts`, `de.ts`, `nl.ts`, `it.ts`, `fr.ts`. TypeScript fails the build if a language is missing a key.
 - Driver notes and change texts: `src/i18n/content/<lang>.json`. Notes are keyed by driver id; changes by `date|driver-or-team`, for example `2026-11-18|valtteri-bottas`. When you change a note or add a change in English, add the translations too. The build lists anything missing and falls back to English for it.
 
 ## Development

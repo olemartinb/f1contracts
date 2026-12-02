@@ -1,0 +1,52 @@
+{
+  "notes": {
+    "max-verstappen": "Prolongé en août 2026, de 2028 jusqu'à fin 2030. Selon la presse, il comprend des clauses de sortie liées aux performances.",
+    "isack-hadjar": "Prolongé d'un an aux côtés de Verstappen.",
+    "lando-norris": "Champion du monde 2025. A signé en août 2026 jusqu'à au moins fin 2030, avec une option pluriannuelle ensuite.",
+    "oscar-piastri": "Prolongation pluriannuelle signée en mars 2025. McLaren n'a pas donné de date de fin ; la presse parle d'au moins 2028.",
+    "charles-leclerc": "Prolongé avant le GP de Monaco 2026. Ferrari n'a pas donné la durée ; Sky Sports annonce jusqu'à fin 2028.",
+    "lewis-hamilton": "Ferrari n'a jamais confirmé la durée. Selon la presse, il court jusqu'en 2027, avec une option pour 2028 que seul Hamilton peut lever.",
+    "george-russell": "Contrat un plus un signé en 2025. Toto Wolff l'a confirmé pour 2027.",
+    "kimi-antonelli": "Champion du monde 2026, titre décroché à Mexico. Confirmé pour 2027 ; selon la presse, Mercedes dispose d'options au-delà.",
+    "fernando-alonso": "Prolongé en septembre 2026. Alonso a dit que le nouveau contrat ne couvre que 2027.",
+    "lance-stroll": "Prolongé avec Alonso en septembre 2026 pour ce que l'écurie a appelé un contrat à long terme. Aucune date de fin ; au moins 2027.",
+    "alexander-albon": "Prolongation d'un an annoncée en août 2026.",
+    "carlos-sainz": "Prolongation pluriannuelle annoncée en août 2026. Durée non communiquée ; au moins 2028.",
+    "liam-lawson": "Nouveau contrat pour 2027 annoncé le 12 novembre 2026.",
+    "arvid-lindblad": "Reste pour une deuxième saison après son année de rookie en 2026.",
+    "nico-hulkenberg": "Mattia Binotto a confirmé que son contrat actuel couvre 2027.",
+    "gabriel-bortoleto": "Sous contrat jusqu'à au moins fin 2027.",
+    "pierre-gasly": "La prolongation signée en 2025 court jusqu'à fin 2028.",
+    "franco-colapinto": "Alpine a levé son option pour 2027.",
+    "oliver-bearman": "Haas a confirmé son nouveau contrat pour 2027 avant le GP du Qatar, complétant la grille 2027. Il s'agirait d'un accord d'un an.",
+    "rafael-camara": "Pilote de la Ferrari Driver Academy et champion de F3. Contrat pluriannuel à partir de 2027 à la place d'Esteban Ocon ; durée non communiquée. Numéro pas encore annoncé.",
+    "sergio-perez": "Prolongation pluriannuelle jusqu'en 2029 annoncée avant le GP de Mexico 2026.",
+    "valtteri-bottas": "Cadillac a levé son option pour 2027 le 18 novembre 2026.",
+    "esteban-ocon": "Quitte Haas après la saison 2026. Aucun baquet confirmé pour 2027."
+  },
+  "changes": {
+    "2026-11-26|oliver-bearman": "Haas a confirmé Oliver Bearman pour 2027 avec un nouveau contrat, complétant la grille 2027.",
+    "2026-11-19|oliver-bearman": "Haas a confirmé Oliver Bearman pour 2027 à Las Vegas, mais son nouveau contrat n'est pas encore signé.",
+    "2026-11-18|valtteri-bottas": "Cadillac a levé l'option de Valtteri Bottas pour 2027.",
+    "2026-11-12|racing-bulls": "Racing Bulls garde Liam Lawson et Arvid Lindblad pour 2027 avec de nouveaux contrats.",
+    "2026-11-01|kimi-antonelli": "Kimi Antonelli a remporté le titre mondial 2026 à Mexico. Il est confirmé chez Mercedes pour 2027.",
+    "2026-10|sergio-perez": "Cadillac a prolongé Sergio Pérez jusqu'à fin 2029, annoncé avant le GP de Mexico.",
+    "2026-10-15|rafael-camara": "Haas a recruté Rafael Câmara, de la Ferrari Driver Academy, avec un contrat pluriannuel à partir de 2027 à la place d'Esteban Ocon.",
+    "2026-09-30|esteban-ocon": "Esteban Ocon a confirmé qu'il quittera Haas à la fin de la saison 2026.",
+    "2026-09-29|aston-martin": "Aston Martin a prolongé Fernando Alonso et Lance Stroll pour 2027. Alonso dit que son contrat couvre une saison.",
+    "2026-09|audi": "Audi a confirmé que Nico Hülkenberg et Gabriel Bortoleto sont sous contrat pour 2027.",
+    "2026-09|isack-hadjar": "Red Bull a prolongé Isack Hadjar d'un an, jusqu'à fin 2027.",
+    "2026-08-29|lando-norris": "Lando Norris a signé un nouveau contrat avec McLaren jusqu'à au moins fin 2030, avec une option ensuite.",
+    "2026-08|franco-colapinto": "Alpine a levé son option sur Franco Colapinto pour 2027.",
+    "2026-08-20|max-verstappen": "Max Verstappen a prolongé son contrat avec Red Bull de 2028 jusqu'à fin 2030.",
+    "2026-08-19|carlos-sainz": "Carlos Sainz a signé une prolongation pluriannuelle avec Williams. Durée non communiquée.",
+    "2026-08-18|alexander-albon": "Williams a confirmé Alexander Albon pour 2027 avec une prolongation d'un an.",
+    "2026-06|charles-leclerc": "Charles Leclerc a prolongé avec Ferrari avant le GP de Monaco ; selon la presse, jusqu'à fin 2028."
+  },
+  "salary": {
+    "lewis-hamilton": {
+      "q": "Lewis Hamilton va-t-il voir son salaire baisser en 2027 ?",
+      "a": "En décembre 2026, plusieurs médias ont rapporté qu'une clause de performance de son contrat Ferrari pourrait réduire son salaire fixe 2027 d'environ 20 millions d'euros, Ferrari n'ayant pas remporté le titre constructeurs lors de ses deux premières saisons. Ferrari a démenti les chiffres et les termes du contrat ne sont pas publics. Cela ne change pas la durée du contrat : jusqu'en 2027, avec une option pour 2028 selon la presse."
+    }
+  }
+}
