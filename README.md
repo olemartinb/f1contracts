@@ -23,6 +23,7 @@ All data lives in [`src/data/f1data.json`](src/data/f1data.json). For each drive
 | `rookie` | `true` for a driver's first season |
 | `source` | Link shown next to the note. Always add one. |
 | `updated` | Date the entry was last changed or re-checked (`YYYY-MM-DD`). Shown as "Updated …" on the site. |
+| `salary` | Optional: a salary story in the news, as `{ q, a, sources, date }`. Shown as a question on the driver page; translate `q` and `a` under `salary` in `src/i18n/content/<lang>.json`. Say what is reported and what is confirmed; the site does not publish salary figures as fact. |
 
 Bump `updated` whenever you change the data, and add a dated entry to [`src/data/changes.json`](src/data/changes.json) (newest first is not required; the site sorts them). Each entry has a `date` (`YYYY-MM-DD`, or `YYYY-MM` if only the month is known), a `driver` or `team` id, the `text` and a `source`. Changes show on the home page, on `/changes` and on the driver and team pages.
 
@@ -59,6 +60,8 @@ The site is deployed as the Cloudflare Worker `f1contracts` (`wrangler.jsonc`). 
 - Build variable `SITE_URL` (optional): defaults to `https://www.f1-contracts.com`; used for the canonical URL, `og:url` and `sitemap.xml`
 
 Every push to `main` then deploys.
+
+**Search engines:** `npm run deploy` finishes by sending recently changed pages (sitemap `lastmod` within 2 days) to IndexNow, used by Bing, DuckDuckGo, Yandex and others. The key file is `public/<key>.txt`. `npm run indexnow:all` submits every page.
 
 **Manual deploy:** `npx wrangler login` (or set `CLOUDFLARE_API_TOKEN`) and then `npm run deploy`.
 

@@ -135,6 +135,10 @@ const en = {
   },
 
   faq: {
+    salaryQ: (name: string) => `How much does ${name} earn?`,
+    salaryA: (name: string, team: string) =>
+      `${team} has not published the salary of ${name}, and the figures in the media are estimates. This site tracks contract length and options rather than pay, because those are the terms that can be checked.`,
+    sources: 'Sources',
     outAfterQ: (y: number) => `Which F1 drivers are out of contract after ${y}?`,
     outAfterA: (n: number, y: number, names: string) =>
       `${n} drivers have deals that end after the ${y} season: ${names}. Some of these deals include options held by the team or the driver.`,

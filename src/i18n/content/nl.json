@@ -42,5 +42,11 @@
     "2026-08-19|carlos-sainz": "Carlos Sainz tekende een meerjarige verlenging bij Williams. De looptijd werd niet bekendgemaakt.",
     "2026-08-18|alexander-albon": "Williams bevestigde Alexander Albon voor 2027 met een verlenging van een jaar.",
     "2026-06|charles-leclerc": "Charles Leclerc verlengde voor de Grand Prix van Monaco bij Ferrari; volgens berichten tot eind 2028."
+  },
+  "salary": {
+    "lewis-hamilton": {
+      "q": "Gaat Lewis Hamilton in 2027 minder verdienen?",
+      "a": "In december 2026 meldden meerdere media dat een prestatieclausule in zijn Ferrari-contract zijn vaste salaris voor 2027 met ongeveer 20 miljoen euro kan verlagen, omdat Ferrari in zijn eerste twee seizoenen het constructeurskampioenschap niet won. Ferrari heeft de cijfers ontkend en de contractvoorwaarden zijn niet openbaar. Het bericht verandert niets aan de looptijd: het contract loopt tot 2027, volgens berichten met een optie voor 2028."
+    }
   }
 }

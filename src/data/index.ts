@@ -26,6 +26,8 @@ export interface Driver {
   source: { label: string; url: string };
   /** Date this entry was last changed or re-checked (YYYY-MM-DD). */
   updated?: string;
+  /** A salary question in the news, answered with what is reported and what is confirmed. */
+  salary?: { q: string; a: string; sources: { label: string; url: string }[]; date: string };
 }
 
 export interface Data {

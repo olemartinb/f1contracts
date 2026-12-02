@@ -135,6 +135,10 @@ const nl: Dict = {
   },
 
   faq: {
+    salaryQ: (name: string) => `Hoeveel verdient ${name}?`,
+    salaryA: (name: string, team: string) =>
+      `${team} heeft het salaris van ${name} niet bekendgemaakt, en de bedragen in de media zijn schattingen. Deze site volgt de looptijd van contracten en opties in plaats van salarissen, omdat alleen die te controleren zijn.`,
+    sources: 'Bronnen',
     outAfterQ: (y: number) => `Welke F1-coureurs hebben na ${y} geen contract meer?`,
     outAfterA: (n: number, y: number, names: string) =>
       `Bij ${n} coureurs loopt het contract af na het seizoen ${y}: ${names}. Sommige contracten bevatten opties voor het team of de coureur.`,

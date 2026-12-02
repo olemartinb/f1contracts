@@ -156,7 +156,22 @@
         "label": "PlanetF1",
         "url": "https://www.planetf1.com/news/lewis-hamilton-ferrari-contract-2028-option-martin-brundle"
       },
-      "updated": "2026-11-23"
+      "updated": "2026-11-23",
+      "salary": {
+        "q": "Is Lewis Hamilton taking a pay cut in 2027?",
+        "a": "In December 2026 several outlets reported that a performance clause in his Ferrari contract could cut his fixed 2027 salary by around €20 million, because Ferrari did not win the constructors' title in his first two seasons. Ferrari denied the figures, and the contract terms have not been published. The report does not change the length of his deal: it runs through 2027, with a reported 2028 option.",
+        "sources": [
+          {
+            "label": "Particle",
+            "url": "https://particle.news/story/hamilton-to-lose-20-million-after-ferrari-contract-clause-is-triggered"
+          },
+          {
+            "label": "F1 Live Pulse",
+            "url": "https://blog.f1livepulse.com/hamilton-ferrari-pay-cut-2027-report-contract-clause"
+          }
+        ],
+        "date": "2026-12-02"
+      }
     },
     {
       "id": "george-russell",

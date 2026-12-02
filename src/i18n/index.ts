@@ -26,6 +26,7 @@ const DICTS: Record<Lang, Dict> = { en, es, pt, de, nl };
 interface Content {
   notes: Record<string, string>;
   changes: Record<string, string>;
+  salary?: Record<string, { q: string; a: string }>;
 }
 const CONTENT: Partial<Record<Lang, Content>> = { es: esContent, pt: ptContent, de: deContent, nl: nlContent };
 
@@ -53,6 +54,13 @@ export const changeKey = (c: Change) => `${c.date}|${c.driver ?? c.team ?? ''}`;
 
 export const noteOf = (d: Driver) => CONTENT[current]?.notes[d.id] ?? d.note;
 export const changeText = (c: Change) => CONTENT[current]?.changes[changeKey(c)] ?? c.text;
+
+/** The driver's salary question and answer, translated, if the driver has one. */
+export function salaryOf(d: Driver) {
+  if (!d.salary) return undefined;
+  const tr = CONTENT[current]?.salary?.[d.id];
+  return { q: tr?.q ?? d.salary.q, a: tr?.a ?? d.salary.a, sources: d.salary.sources };
+}
 
 export function formatDate(iso: string) {
   return new Date(`${iso}T12:00:00Z`).toLocaleDateString(t().locale, {
@@ -85,6 +93,7 @@ export function missingTranslations(drivers: Driver[], changes: Change[]) {
     const c = CONTENT[l.code];
     if (!c) continue;
     for (const d of drivers) if (!c.notes[d.id]) missing.push(`${l.code}: note for ${d.id}`);
+    for (const d of drivers) if (d.salary && !c.salary?.[d.id]) missing.push(`${l.code}: salary for ${d.id}`);
     for (const ch of changes) if (!c.changes[changeKey(ch)]) missing.push(`${l.code}: change ${changeKey(ch)}`);
   }
   return missing;

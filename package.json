@@ -8,7 +8,8 @@
     "build": "tsc -p tsconfig.app.json --noEmit && node scripts/og-images.mjs && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs && node scripts/embed-assets.mjs",
     "lint": "eslint .",
     "preview": "npm run build && wrangler dev",
-    "deploy": "npm run build && wrangler deploy --message \"$(git rev-parse --short HEAD)\""
+    "deploy": "npm run build && wrangler deploy --message \"$(git rev-parse --short HEAD)\" && node scripts/indexnow.mjs",
+    "indexnow:all": "node scripts/indexnow.mjs --all"
   },
   "dependencies": {
     "lucide-react": "^0.344.0",

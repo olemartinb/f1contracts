@@ -42,5 +42,11 @@
     "2026-08-19|carlos-sainz": "Carlos Sainz assinou uma renovação plurianual com a Williams. A duração não foi divulgada.",
     "2026-08-18|alexander-albon": "A Williams confirmou Alexander Albon para 2027 com uma renovação de um ano.",
     "2026-06|charles-leclerc": "Charles Leclerc renovou com a Ferrari antes do GP de Mônaco; segundo a imprensa, até o fim de 2028."
+  },
+  "salary": {
+    "lewis-hamilton": {
+      "q": "Lewis Hamilton vai ter corte de salário em 2027?",
+      "a": "Em dezembro de 2026, vários veículos informaram que uma cláusula de desempenho no contrato com a Ferrari pode reduzir o salário fixo de 2027 em cerca de 20 milhões de euros, porque a Ferrari não venceu o título de construtores nas duas primeiras temporadas dele. A Ferrari negou os números, e os termos do contrato não foram divulgados. A notícia não muda a duração do contrato: vai até 2027, com uma opção para 2028 segundo a imprensa."
+    }
   }
 }
