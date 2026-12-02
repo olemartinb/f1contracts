@@ -1,21 +1,23 @@
 import { ArrowUpRight } from 'lucide-react';
-import { careerOf, data, driverPath, getTeam, stintYears } from '../data';
+import { careerOf, data, driverById, driverPath, getTeam, stintYears } from '../data';
 import {
   currentDriver,
   graduated,
   juniors,
   juniorSeason,
   latamDrivers,
+  rumours,
   seasonChanges,
   seasonPath,
   seasons,
+  type Rumour,
   type Season,
 } from '../data/history';
-import { href, t } from '../i18n';
+import { formatChangeDate, href, rumourText, t } from '../i18n';
 import { tx } from '../i18n/extra';
 import { DriverCard } from '../components/DriverCard';
 import { Eyebrow, H2, Page, PageTitle } from '../components/Shell';
-import { juniorsFaq, latamFaq, seasonFaq } from '../seo-extra';
+import { juniorsFaq, latamFaq, rumoursFaq, seasonFaq } from '../seo-extra';
 import { Faq } from './DriverPage';
 
 const lede = 'mt-6 max-w-2xl text-lg leading-relaxed text-muted';
@@ -269,6 +271,75 @@ export function LatamPage() {
 
       <H2>{tr.driver.questions}</H2>
       <Faq items={latamFaq()} />
+    </Page>
+  );
+}
+
+const STATUS_STYLE: Record<Rumour['status'], string> = {
+  rumour: 'border-flag text-flag',
+  denied: 'border-line text-muted line-through decoration-1',
+  cooled: 'border-line text-muted',
+  confirmed: 'border-paint bg-paint text-tar',
+};
+
+/** A list of rumours with status, text and sources. Also used on driver pages. */
+export function RumourList({ items }: { items: Rumour[] }) {
+  const r = tx().rumours;
+  return (
+    <ol className="space-y-6">
+      {items.map((it) => (
+        <li key={it.id} id={it.id} className="border-l-2 border-line pl-4">
+          <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span className={`border px-1.5 py-0.5 text-[11px] font-bold uppercase tracking-widest ${STATUS_STYLE[it.status]}`}>
+              {r.status[it.status]}
+            </span>
+            <span className="text-xs font-semibold uppercase tracking-widest text-muted">{formatChangeDate(it.date)}</span>
+          </p>
+          <h3 className="mt-2 font-cond text-2xl font-black uppercase italic leading-tight">
+            {it.driverId && driverById.get(it.driverId) ? (
+              <a href={href(driverPath(driverById.get(it.driverId)!))} className="hover:text-flag">
+                {r.title(it.driver, it.to, it.year)}
+              </a>
+            ) : (
+              r.title(it.driver, it.to, it.year)
+            )}
+          </h3>
+          <p className="mt-2 max-w-2xl leading-relaxed text-muted">{rumourText(it)}</p>
+          <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+            {it.sources.map((s) => (
+              <a key={s.url} href={s.url} target="_blank" rel="noopener" className="inline-flex items-center gap-0.5 font-semibold text-flag hover:underline">
+                {s.label}
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+              </a>
+            ))}
+          </p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+export function RumoursPage() {
+  const tr = t();
+  const x = tx();
+  const r = x.rumours;
+  const y = data.nextSeason + 1;
+  return (
+    <Page crumbs={[{ name: tr.crumbs.home, href: '/' }, { name: r.h1, href: '/rumours' }]}>
+      <Eyebrow>{r.eyebrow}</Eyebrow>
+      <PageTitle main={r.h1} outline={r.h1b(y)} />
+      <p className={lede}>{r.lede(y)}</p>
+      <p className="mt-4 max-w-2xl text-sm text-muted">{r.statusHelp}</p>
+      <div className="mt-10">
+        <RumourList items={rumours} />
+      </div>
+      <p className="mt-10">
+        <a href={href('/grid-builder')} className="font-cond text-2xl font-black uppercase italic text-flag hover:underline">
+          {x.builder.cta(y)}
+        </a>
+      </p>
+      <H2>{tr.driver.questions}</H2>
+      <Faq items={rumoursFaq()} />
     </Page>
   );
 }

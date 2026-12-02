@@ -4,12 +4,13 @@ import {
   juniors,
   juniorSeason,
   latamDrivers,
+  rumours,
   seasonChanges,
   seasonPath,
   seasons,
   type Season,
 } from './data/history';
-import { t } from './i18n';
+import { rumourText, t } from './i18n';
 import { tx } from './i18n/extra';
 import type { FaqItem } from './faq';
 import { clip, crumbsLd, faqLd, titled, type PageMeta } from './seo';
@@ -113,5 +114,46 @@ export function latamMeta(site: string): PageMeta {
     lastmod: data.updated,
     priority: '0.6',
     jsonLd: [crumbsLd(site, [{ name: tr.crumbs.home, path: '/' }, { name: x.crumbs.latam, path: '/latin-america' }]), faqLd(latamFaq())],
+  };
+}
+
+export function rumoursFaq(): FaqItem[] {
+  const r = tx().rumours;
+  const y = data.nextSeason + 1;
+  const open = rumours.filter((x) => x.status === 'rumour');
+  return [
+    { q: r.latestQ(y), a: open.map((x) => `${r.title(x.driver, x.to, x.year)}: ${rumourText(x)}`).join(' ') },
+    ...rumours
+      .filter((x) => x.to && x.status !== 'confirmed')
+      .map((x) => ({ q: r.q(x.driver, x.to!, x.year), a: `${r.status[x.status]}. ${rumourText(x)}` })),
+  ];
+}
+
+export function rumoursMeta(site: string): PageMeta {
+  const tr = t();
+  const x = tx();
+  const y = data.nextSeason + 1;
+  const names = [...new Set(rumours.filter((r) => r.status === 'rumour').map((r) => r.driver))];
+  return {
+    path: '/rumours',
+    title: titled(x.meta.rumoursTitle(y)),
+    description: clip(x.meta.rumoursDesc(y, tr.list(names))),
+    lastmod: rumours[0]?.date.length === 10 ? rumours[0].date : data.updated,
+    priority: '0.8',
+    jsonLd: [crumbsLd(site, [{ name: tr.crumbs.home, path: '/' }, { name: x.rumours.h1, path: '/rumours' }]), faqLd(rumoursFaq())],
+  };
+}
+
+export function builderMeta(site: string): PageMeta {
+  const tr = t();
+  const x = tx();
+  const y = data.nextSeason + 1;
+  return {
+    path: '/grid-builder',
+    title: titled(x.meta.builderTitle(y)),
+    description: clip(x.meta.builderDesc(y)),
+    lastmod: data.updated,
+    priority: '0.7',
+    jsonLd: [crumbsLd(site, [{ name: tr.crumbs.home, path: '/' }, { name: x.builder.h1b(y), path: '/grid-builder' }])],
   };
 }

@@ -48,5 +48,14 @@
       "q": "¿Le bajan el sueldo a Lewis Hamilton en 2027?",
       "a": "En diciembre de 2026 varios medios publicaron que una cláusula de rendimiento de su contrato con Ferrari podría reducir su salario fijo de 2027 en unos 20 millones de euros, porque Ferrari no ganó el título de constructores en sus dos primeras temporadas. Ferrari desmintió las cifras y los términos del contrato no se han publicado. La noticia no cambia la duración del contrato: llega hasta 2027, con una opción para 2028 según la prensa."
     }
+  },
+  "rumours": {
+    "herta-cadillac-2028": "Cadillac mantuvo a Valtteri Bottas para 2027 y ofreció a Colton Herta un puesto de reserva. Su director ejecutivo, Dan Towriss, dijo que el asiento está abierto para 2028. Herta no ha dicho si aceptará el puesto de reserva.",
+    "leclerc-clause": "Varios medios afirmaron que el contrato de Leclerc con Ferrari lo convierte en primer piloto del equipo, y lo relacionaron con Aston Martin. Leclerc dijo que su contrato no tiene esa cláusula y descartó lo de Aston Martin: firmó un nuevo contrato con Ferrari hace pocos meses.",
+    "bearman-ferrari-2028": "Según la prensa, Bearman pidió a Ferrari garantías de ser el primero en la lista para un asiento en 2028, y un medio dice que Ferrari amplió su vínculo más allá de 2027. Firmó un nuevo contrato con Haas para 2027. Ferrari no ha anunciado planes para 2028.",
+    "lawson-2028": "Lawson solo firmó un año con Racing Bulls para 2027. El New Zealand Herald señala a Audi y Williams como los equipos con más opciones de ficharlo para 2028.",
+    "dunne-2028": "PlanetF1 informa de que al menos tres equipos de la zona media han ofrecido al piloto de la academia de Alpine un camino hacia un asiento en 2028, con un programa de test en 2027. No se han dado los nombres de los equipos.",
+    "sainz-exit-2028": "El diario AS publicó que el nuevo contrato plurianual de Sainz con Williams deja una pequeña puerta abierta para salir tras 2027 si un equipo grande le ofrece un asiento para 2028. Williams no ha publicado los términos.",
+    "verstappen-ferrari-2028": "En julio se publicó que el entorno de Verstappen había hablado con Ferrari sobre un asiento para 2028. En agosto amplió su contrato con Red Bull hasta el final de 2030; según la prensa, incluye cláusulas de salida ligadas al rendimiento."
   }
 }

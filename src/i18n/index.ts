@@ -33,6 +33,7 @@ interface Content {
   notes: Record<string, string>;
   changes: Record<string, string>;
   salary?: Record<string, { q: string; a: string }>;
+  rumours?: Record<string, string>;
 }
 const CONTENT: Partial<Record<Lang, Content>> = { es: esContent, pt: ptContent, de: deContent, nl: nlContent, it: itContent, fr: frContent };
 
@@ -92,8 +93,11 @@ export function formatChangeDate(date: string) {
   });
 }
 
+/** A rumour's text in the current language. */
+export const rumourText = (r: { id: string; text: string }) => CONTENT[current]?.rumours?.[r.id] ?? r.text;
+
 /** Translations missing for a language, so the build can flag them. */
-export function missingTranslations(drivers: Driver[], changes: Change[]) {
+export function missingTranslations(drivers: Driver[], changes: Change[], rumourIds: string[] = []) {
   const missing: string[] = [];
   for (const l of LANGS) {
     const c = CONTENT[l.code];
@@ -101,6 +105,7 @@ export function missingTranslations(drivers: Driver[], changes: Change[]) {
     for (const d of drivers) if (!c.notes[d.id]) missing.push(`${l.code}: note for ${d.id}`);
     for (const d of drivers) if (d.salary && !c.salary?.[d.id]) missing.push(`${l.code}: salary for ${d.id}`);
     for (const ch of changes) if (!c.changes[changeKey(ch)]) missing.push(`${l.code}: change ${changeKey(ch)}`);
+    for (const id of rumourIds) if (!c.rumours?.[id]) missing.push(`${l.code}: rumour ${id}`);
   }
   return missing;
 }

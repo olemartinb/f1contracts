@@ -1,0 +1,89 @@
+{
+  "_about": "Driver market rumours for upcoming seasons. Not facts: contract data only changes when a deal is confirmed. status: rumour (open), denied (by driver or team), cooled (overtaken by events), confirmed (became a deal; also update f1data.json). Translations in src/i18n/content/<lang>.json under \"rumours\" keyed by id.",
+  "rumours": [
+    {
+      "id": "herta-cadillac-2028",
+      "date": "2026-11-20",
+      "driver": "Colton Herta",
+      "to": "Cadillac",
+      "year": 2028,
+      "status": "rumour",
+      "text": "Cadillac kept Valtteri Bottas for 2027 and offered Colton Herta a reserve role. CEO Dan Towriss said the seat is open for 2028. Herta has not said whether he will take the reserve role.",
+      "sources": [
+        { "label": "RACER", "url": "https://racer.com/2026/11/20/towriss-disappointed-by-herta-s-disinterest-in-cadillac-f1-reserve-role" },
+        { "label": "PlanetF1", "url": "https://www.planetf1.com/news/colton-herta-cadillac-f1-reserve-role-valtteri-bottas-seat" }
+      ]
+    },
+    {
+      "id": "leclerc-clause",
+      "date": "2026-11-26",
+      "driver": "Charles Leclerc",
+      "driverId": "charles-leclerc",
+      "to": null,
+      "year": 2027,
+      "status": "denied",
+      "text": "Reports claimed Leclerc's Ferrari contract makes him the team's number one driver, and linked him to Aston Martin. Leclerc said his contract has no such clause and dismissed the Aston Martin link, saying he signed a new Ferrari deal a few months ago.",
+      "sources": [{ "label": "Motorsport Week", "url": "https://www.motorsportweek.com/2026/11/26/charles-leclerc-reveals-truth-behind-contract-clause-rumours/" }]
+    },
+    {
+      "id": "bearman-ferrari-2028",
+      "date": "2026-11",
+      "driver": "Oliver Bearman",
+      "driverId": "oliver-bearman",
+      "to": "Ferrari",
+      "year": 2028,
+      "status": "rumour",
+      "text": "Reports say Bearman asked Ferrari for assurances that he is first in line for a Ferrari race seat in 2028, and one outlet says Ferrari has extended his deal beyond 2027. He signed a new Haas contract for 2027. Ferrari has not announced any plan for 2028.",
+      "sources": [
+        { "label": "Scuderia Fans", "url": "https://scuderiafans.com/oliver-bearman-seeks-ferrari-guarantees-for-2028-lewis-hamilton-seat-as-haas-contract-talks-stall/" },
+        { "label": "GPFans", "url": "https://www.gpfans.com/en/f1-news/1093407/f1-ollie-bearman-ferrari-new-deal-2028-lewis-hamilton-charles-leclerc-haas/" }
+      ]
+    },
+    {
+      "id": "lawson-2028",
+      "date": "2026-11",
+      "driver": "Liam Lawson",
+      "driverId": "liam-lawson",
+      "to": "Audi / Williams",
+      "year": 2028,
+      "status": "rumour",
+      "text": "Lawson signed only a one-year deal with Racing Bulls for 2027. The New Zealand Herald names Audi and Williams as the teams most likely to sign him for 2028.",
+      "sources": [{ "label": "F1 Oversteer", "url": "https://www.f1oversteer.com/news/liam-lawsons-likeliest-f1-2028-suitors-emerge-after-only-signing-12-month-racing-bulls-contract/" }]
+    },
+    {
+      "id": "dunne-2028",
+      "date": "2026-11",
+      "driver": "Alex Dunne",
+      "to": null,
+      "year": 2028,
+      "status": "rumour",
+      "text": "PlanetF1 reports that at least three midfield teams have offered the Alpine academy driver a route to a 2028 race seat, with a testing programme in 2027. The teams were not named.",
+      "sources": [{ "label": "PlanetF1", "url": "https://www.planetf1.com/news/alex-dunne-f1-future-three-teams-2028-opportunities" }]
+    },
+    {
+      "id": "sainz-exit-2028",
+      "date": "2026-08",
+      "driver": "Carlos Sainz",
+      "driverId": "carlos-sainz",
+      "to": null,
+      "year": 2028,
+      "status": "rumour",
+      "text": "Spanish newspaper AS reported that Sainz's new multi-year Williams deal leaves a small opening to leave after 2027 if a top team offers him a seat for 2028. Williams has not published the terms.",
+      "sources": [
+        { "label": "F1 Oversteer (AS)", "url": "https://www.f1oversteer.com/news/carlos-sainz-has-slight-opening-in-new-williams-contract-if-major-team-makes-an-offer/" },
+        { "label": "Formula1.com", "url": "https://www.formula1.com/en/latest/article/analysis-why-sainz-has-put-his-faith-in-williams-once-again.nJAcXFHWOYFoqVlVqlMK2" }
+      ]
+    },
+    {
+      "id": "verstappen-ferrari-2028",
+      "date": "2026-07",
+      "driver": "Max Verstappen",
+      "driverId": "max-verstappen",
+      "to": "Ferrari",
+      "year": 2028,
+      "status": "cooled",
+      "text": "Reports in July said Verstappen's camp had talked to Ferrari about a 2028 seat. In August he extended his Red Bull contract to the end of 2030; the new deal reportedly has performance-linked exit clauses.",
+      "sources": [{ "label": "F1 Oversteer", "url": "https://www.f1oversteer.com/news/max-verstappens-camp-are-talking-to-ferrari-about-potential-2028-f1-seat/" }]
+    }
+  ]
+}
