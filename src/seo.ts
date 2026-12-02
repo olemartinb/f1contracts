@@ -143,7 +143,7 @@ export function homeMeta(site: string): PageMeta {
   const m = t().meta;
   return {
     path: '/',
-    title: m.homeTitle(data.nextSeason),
+    title: m.homeTitle(data.currentSeason, data.nextSeason),
     description: clip(m.homeDesc(data.nextSeason)),
     lastmod: data.updated,
     priority: '1.0',
@@ -152,7 +152,7 @@ export function homeMeta(site: string): PageMeta {
       {
         '@context': 'https://schema.org',
         '@type': 'WebPage',
-        name: m.homeTitle(data.nextSeason),
+        name: m.homeTitle(data.currentSeason, data.nextSeason),
         url: `${site}${href('/')}`,
         dateModified: data.updated,
         inLanguage: t().locale,
