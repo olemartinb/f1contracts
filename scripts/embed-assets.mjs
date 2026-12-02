@@ -33,7 +33,10 @@ async function walk(dir) {
   return files.flat();
 }
 
-const files = (await walk(dist)).filter((f) => !SKIP.has(path.basename(f))).sort();
+// Share images (/og/) are not embedded: the Worker serves them from the public GitHub repo
+// (worker/index.js), which keeps the Worker well under Cloudflare's 3 MB limit.
+const isOg = (f) => path.relative(dist, f).split(path.sep)[0] === 'og';
+const files = (await walk(dist)).filter((f) => !SKIP.has(path.basename(f)) && !isOg(f)).sort();
 const lines = [];
 let total = 0;
 for (const file of files) {
