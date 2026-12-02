@@ -309,7 +309,7 @@ export function teamsIndexMeta(site: string): PageMeta {
   const tr = t();
   return {
     path: '/teams',
-    title: titled(tr.meta.teamsTitle(data.nextSeason)),
+    title: titled(tr.meta.teamsTitle(data.nextSeason, data.teams.length, gridDrivers.length)),
     description: clip(tr.meta.teamsDesc(data.teams.length, data.nextSeason)),
     lastmod: data.updated,
     priority: '0.6',
@@ -346,7 +346,7 @@ export function gridMeta(site: string): PageMeta {
   const tr = t();
   return {
     path: '/grid',
-    title: titled(tr.meta.gridTitle(data.nextSeason)),
+    title: titled(tr.meta.gridTitle(data.nextSeason, data.teams.length, gridDrivers.length)),
     description: clip(tr.meta.gridDesc(data.nextSeason, gridDrivers.length)),
     lastmod: data.updated,
     priority: '0.9',

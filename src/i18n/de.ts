@@ -289,7 +289,7 @@ const de: Dict = {
     driverTitle: (d: Driver, team: string) =>
       d.status === 'leaving'
         ? `${d.name} Vertrag: verlässt ${team} nach ${d.contractEnd}`
-        : `${d.name} Vertrag: ${team} ${de.contractShort(d)}`,
+        : `${d.name} ${d.salary ? 'Vertrag und Gehalt' : 'Vertrag'}: ${team} ${de.contractShort(d)}`,
     driverDesc: (d: Driver, team: string, note: string) =>
       d.status === 'leaving'
         ? `${d.name} verlässt ${team} nach der Saison ${d.contractEnd}. ${note}`
@@ -300,12 +300,12 @@ const de: Dict = {
     changesDesc: (items: string) => `Alle Änderungen an F1-Fahrerverträgen, die neuesten zuerst: ${items}.`,
     driversTitle: (y: number) => `Alle F1-Fahrer und ihre Verträge (${y})`,
     driversDesc: (n: number, y: number) => `Vertragsende aller ${n} Fahrer im F1-Startfeld ${y}, von A bis Z, mit Optionen und Quellen.`,
-    teamsTitle: (y: number) => `Formel 1 Teams ${y}: alle Teams und Fahrer`,
+    teamsTitle: (y: number, n: number, m: number) => `Formel 1 Teams ${y}: alle ${n} Teams und ${m} Fahrer mit Verträgen`,
     teamsDesc: (n: number, y: number) => `Alle ${n} Formel-1-Teams ${y}, ihre Fahrer und wann jeder Vertrag endet.`,
     marketTitle: (y2: number, y: number) => `Formel 1 Fahrermarkt ${y2}: alle Fahrer ohne Vertrag nach ${y}`,
     marketDesc: (n: number, y: number, names: string, y2: number) =>
       `${n} F1-Fahrer haben nach ${y} keinen Vertrag, darunter ${names}. Wer frei wird, wer für ${y2} unterschrieben hat und welche Optionen offen sind.`,
-    gridTitle: (y: number) => `Formel 1 Startfeld ${y}: alle Teams und Fahrer`,
+    gridTitle: (y: number, n: number, m: number) => `Formel 1 ${y}: alle ${m} Fahrer und ${n} Teams im Startfeld`,
     gridDesc: (y: number, n: number) => `Das komplette Formel-1-Startfeld ${y}: alle ${n} Fahrer nach Team, Startnummern, Rookies und Vertragsende.`,
     oocTitle: (y: number) => `F1-Fahrer ohne Vertrag nach ${y}`,
     oocDesc: (n: number, y: number, names: string) => `${n} F1-Fahrer mit Vertragsende ${y}: ${names}. Mit Optionen und Quellen.`,

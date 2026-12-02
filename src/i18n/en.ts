@@ -289,7 +289,7 @@ const en = {
     driverTitle: (d: Driver, team: string) =>
       d.status === 'leaving'
         ? `${d.name} Contract: Leaving ${team} After ${d.contractEnd}`
-        : `${d.name} Contract: ${team} ${en.contractShort(d).replace(/^until/, 'Until')}`,
+        : `${d.name} Contract${d.salary ? ' & Salary' : ''}: ${team} ${en.contractShort(d).replace(/^until/, 'Until')}`,
     driverDesc: (d: Driver, team: string, note: string) =>
       d.status === 'leaving'
         ? `${d.name} leaves ${team} after the ${d.contractEnd} season. ${note}`
@@ -300,12 +300,12 @@ const en = {
     changesDesc: (items: string) => `Every F1 driver contract change we track, newest first: ${items}.`,
     driversTitle: (y: number) => `All F1 Drivers and Their Contracts (${y})`,
     driversDesc: (n: number, y: number) => `Contract end dates for all ${n} Formula 1 drivers on the ${y} grid, A to Z, with options and sources.`,
-    teamsTitle: (y: number) => `F1 Teams ${y}: All Teams and Drivers With Contracts`,
+    teamsTitle: (y: number, n: number, m: number) => `F1 Teams ${y}: All ${n} Teams and ${m} Drivers, With Contracts`,
     teamsDesc: (n: number, y: number) => `All ${n} Formula 1 teams for ${y}, their drivers and when each contract ends.`,
     marketTitle: (y2: number, y: number) => `F1 ${y2} Driver Market and Free Agents: Who Is Out of Contract After ${y}`,
     marketDesc: (n: number, y: number, names: string, y2: number) =>
       `${n} F1 drivers are out of contract after ${y}, including ${names}. Who is free, who is signed for ${y2}, and the options to watch.`,
-    gridTitle: (y: number) => `F1 ${y} Grid: All Confirmed Teams and Drivers`,
+    gridTitle: (y: number, n: number, m: number) => `F1 ${y} Grid: All ${m} Confirmed Drivers and ${n} Teams`,
     gridDesc: (y: number, n: number) => `The full ${y} Formula 1 grid: all ${n} drivers by team, race numbers, rookies and when every contract ends.`,
     oocTitle: (y: number) => `F1 Drivers Out of Contract After ${y}`,
     oocDesc: (n: number, y: number, names: string) => `${n} F1 driver${n === 1 ? '' : 's'} with contracts ending after ${y}: ${names}. Options and sources included.`,

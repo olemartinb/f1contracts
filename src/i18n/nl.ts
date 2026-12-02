@@ -289,7 +289,7 @@ const nl: Dict = {
     driverTitle: (d: Driver, team: string) =>
       d.status === 'leaving'
         ? `Contract ${d.name}: vertrekt bij ${team} na ${d.contractEnd}`
-        : `Contract ${d.name}: ${team} ${nl.contractShort(d)}`,
+        : `${d.salary ? 'Contract en salaris' : 'Contract'} ${d.name}: ${team} ${nl.contractShort(d)}`,
     driverDesc: (d: Driver, team: string, note: string) =>
       d.status === 'leaving'
         ? `${d.name} verlaat ${team} na het seizoen ${d.contractEnd}. ${note}`
@@ -300,12 +300,12 @@ const nl: Dict = {
     changesDesc: (items: string) => `Elke wijziging in F1-coureurscontracten, de nieuwste eerst: ${items}.`,
     driversTitle: (y: number) => `Alle F1-coureurs en hun contracten (${y})`,
     driversDesc: (n: number, y: number) => `Einde contract van alle ${n} coureurs op de F1-grid van ${y}, van A tot Z, met opties en bronnen.`,
-    teamsTitle: (y: number) => `Formule 1 teams ${y}: alle teams en coureurs`,
+    teamsTitle: (y: number, n: number, m: number) => `Formule 1 teams ${y}: alle ${n} teams en ${m} coureurs met contracten`,
     teamsDesc: (n: number, y: number) => `Alle ${n} Formule 1-teams in ${y}, hun coureurs en wanneer elk contract afloopt.`,
     marketTitle: (y2: number, y: number) => `Formule 1 rijdersmarkt ${y2}: alle coureurs zonder contract na ${y}`,
     marketDesc: (n: number, y: number, names: string, y2: number) =>
       `${n} F1-coureurs hebben na ${y} geen contract, onder wie ${names}. Wie vrij komt, wie al getekend heeft voor ${y2} en welke opties open staan.`,
-    gridTitle: (y: number) => `Formule 1 grid ${y}: alle teams en coureurs`,
+    gridTitle: (y: number, n: number, m: number) => `Formule 1 ${y}: alle ${m} coureurs en ${n} teams op de grid`,
     gridDesc: (y: number, n: number) => `De volledige Formule 1-grid van ${y}: alle ${n} coureurs per team, startnummers, rookies en het einde van elk contract.`,
     oocTitle: (y: number) => `F1-coureurs zonder contract na ${y}`,
     oocDesc: (n: number, y: number, names: string) => `${n} F1-coureur${n === 1 ? '' : 's'} met een contract tot ${y}: ${names}. Met opties en bronnen.`,
