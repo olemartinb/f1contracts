@@ -135,6 +135,10 @@ const pt: Dict = {
   },
 
   faq: {
+    salaryQ: (name: string) => `Quanto ganha ${name}?`,
+    salaryA: (name: string, team: string) =>
+      `A ${team} não divulgou o salário de ${name}, e os valores na imprensa são estimativas. Este site acompanha a duração dos contratos e as opções, não os salários, porque são os dados que podem ser verificados.`,
+    sources: 'Fontes',
     outAfterQ: (y: number) => `Quais pilotos de F1 ficam sem contrato após ${y}?`,
     outAfterA: (n: number, y: number, names: string) =>
       `${n} pilotos têm contratos que terminam após a temporada ${y}: ${names}. Alguns incluem opções da equipe ou do piloto.`,

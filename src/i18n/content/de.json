@@ -42,5 +42,11 @@
     "2026-08-19|carlos-sainz": "Carlos Sainz unterschrieb eine mehrjährige Verlängerung bei Williams. Die Laufzeit wurde nicht genannt.",
     "2026-08-18|alexander-albon": "Williams bestätigte Alexander Albon mit einer einjährigen Verlängerung für 2027.",
     "2026-06|charles-leclerc": "Charles Leclerc verlängerte vor dem Großen Preis von Monaco bei Ferrari; laut Berichten bis Ende 2028."
+  },
+  "salary": {
+    "lewis-hamilton": {
+      "q": "Muss Lewis Hamilton 2027 auf Gehalt verzichten?",
+      "a": "Im Dezember 2026 berichteten mehrere Medien, dass eine Leistungsklausel in seinem Ferrari-Vertrag sein Fixgehalt für 2027 um rund 20 Millionen Euro senken könnte, weil Ferrari in seinen ersten beiden Saisons nicht Konstrukteursweltmeister wurde. Ferrari hat die Zahlen dementiert, und die Vertragsdetails sind nicht veröffentlicht. An der Laufzeit ändert der Bericht nichts: Der Vertrag läuft bis 2027, laut Berichten mit einer Option für 2028."
+    }
   }
 }

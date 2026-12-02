@@ -1,6 +1,6 @@
 // Page titles, descriptions, FAQs and structured data for every pre-rendered page, in the current language.
 import { changes, data, driverPath, getTeam, gridDrivers, lastName, leavingDrivers, teamDrivers, teamPath, type Driver, type Team } from './data';
-import { changeText, href, noteOf, t } from './i18n';
+import { changeText, href, noteOf, salaryOf, t } from './i18n';
 import { homeFaq, whenEnds, type FaqItem } from './faq';
 import { YEARS_OUT } from './components/cells';
 
@@ -52,6 +52,9 @@ export function driverFaq(d: Driver): FaqItem[] {
       items.push({ q: f.teammateQ(d.name, data.nextSeason), a: `${tr.list(mates.map((m) => f.contractIn(m.name, tr.contractShort(m))))}.` });
     }
     if (d.number) items.push({ q: f.numberQ(d.name), a: f.numberA(d.name, d.number, data.currentSeason) });
+    const salary = salaryOf(d);
+    if (salary) items.push({ q: salary.q, a: `${salary.a} ${f.sources}: ${salary.sources.map((x) => x.label).join(', ')}.` });
+    items.push({ q: f.salaryQ(d.name), a: f.salaryA(d.name, team) });
   }
   return items;
 }
