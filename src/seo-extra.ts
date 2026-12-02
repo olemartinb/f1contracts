@@ -10,7 +10,8 @@ import {
   seasons,
   type Season,
 } from './data/history';
-import { rumourText, t } from './i18n';
+import { lastTeam, pastDrivers, pastPath, pastSpan, pastTeams, pastUpdated, type PastDriver } from './data/past';
+import { pastText, rumourText, t } from './i18n';
 import { tx } from './i18n/extra';
 import type { FaqItem } from './faq';
 import { clip, crumbsLd, faqLd, titled, type PageMeta } from './seo';
@@ -155,5 +156,56 @@ export function builderMeta(site: string): PageMeta {
     lastmod: data.updated,
     priority: '0.7',
     jsonLd: [crumbsLd(site, [{ name: tr.crumbs.home, path: '/' }, { name: x.builder.h1b(y), path: '/grid-builder' }])],
+  };
+}
+
+// Former drivers (src/data/pastDrivers.json).
+export function pastFaq(p: PastDriver): FaqItem[] {
+  const tr = t();
+  const ps = tx().past;
+  const { last } = pastSpan(p);
+  const text = pastText(p);
+  const items: FaqItem[] = [
+    { q: ps.contractQ(p.name, data.nextSeason), a: ps.contractA(p.name, data.nextSeason, last, lastTeam(p)) },
+    { q: ps.exitQ(p.name), a: text.exit },
+  ];
+  if (text.now) items.push({ q: ps.nowQ(p.name), a: text.now });
+  items.push({ q: ps.teamsQ(p.name), a: ps.teamsA(p.name, tr.list(pastTeams(p))) });
+  if (p.titles > 0) items.push({ q: ps.champQ(p.name), a: ps.champA(p.name, p.titles) });
+  return items;
+}
+
+export function pastMeta(site: string, p: PastDriver): PageMeta {
+  const tr = t();
+  const x = tx();
+  const { first, last } = pastSpan(p);
+  return {
+    path: pastPath(p),
+    title: titled(x.meta.pastTitle(p.name, first, last)),
+    description: clip(x.meta.pastDesc(p.name, first, last, tr.list(pastTeams(p)), pastText(p).exit)),
+    lastmod: pastUpdated,
+    priority: '0.4',
+    jsonLd: [
+      crumbsLd(site, [
+        { name: tr.crumbs.home, path: '/' },
+        { name: x.crumbs.former, path: '/drivers/former' },
+        { name: p.name, path: pastPath(p) },
+      ]),
+      faqLd(pastFaq(p)),
+    ],
+  };
+}
+
+export function formerIndexMeta(site: string): PageMeta {
+  const tr = t();
+  const x = tx();
+  const first = seasons[0].year;
+  return {
+    path: '/drivers/former',
+    title: titled(x.meta.formerTitle(first)),
+    description: clip(x.meta.formerDesc(pastDrivers.length, first, tr.list(pastDrivers.slice(0, 4).map((p) => p.name)))),
+    lastmod: pastUpdated,
+    priority: '0.5',
+    jsonLd: [crumbsLd(site, [{ name: tr.crumbs.home, path: '/' }, { name: x.crumbs.former, path: '/drivers/former' }])],
   };
 }

@@ -57,5 +57,127 @@
     "dunne-2028": "Secondo PlanetF1, almeno tre team di centro gruppo hanno offerto al pilota dell'academy Alpine un percorso verso un sedile nel 2028, con un programma di test nel 2027. I team non sono stati nominati.",
     "sainz-exit-2028": "Il quotidiano spagnolo AS ha scritto che il nuovo contratto pluriennale di Sainz con Williams lascia un piccolo spiraglio per partire dopo il 2027 se un top team gli offre un sedile per il 2028. Williams non ha pubblicato i termini.",
     "verstappen-ferrari-2028": "A luglio si è scritto che l'entourage di Verstappen aveva parlato con la Ferrari di un sedile per il 2028. Ad agosto ha esteso il contratto con Red Bull fino alla fine del 2030; secondo la stampa il nuovo accordo ha clausole d'uscita legate alle prestazioni."
+  },
+  "past": {
+    "yuki-tsunoda": {
+      "exit": "Red Bull lo ha escluso per il 2026 e ha dato il suo sedile a Isack Hadjar.",
+      "now": "Pilota di riserva della Red Bull nel 2026. Dice che un sedile per il 2027 è la sua priorità, ma non ne è stato annunciato nessuno e la griglia 2027 è al completo."
+    },
+    "daniel-ricciardo": {
+      "exit": "La McLaren ha chiuso il suo contratto con un anno di anticipo, dopo il 2022. È tornato con l'AlphaTauri a metà 2023 ed è stato sostituito da Liam Lawson dopo il GP di Singapore 2024.",
+      "now": "Nel 2025 ha confermato il ritiro dalle corse ed è diventato ambasciatore della divisione corse di Ford."
+    },
+    "kevin-magnussen": {
+      "exit": "La Haas non ha rinnovato il suo contratto dopo il 2024. Era tornato nel team nel 2022 dopo un anno di stop.",
+      "now": "Pilota ufficiale BMW nel Mondiale Endurance. Nel 2026 ha vinto la sua prima gara nel WEC."
+    },
+    "zhou-guanyu": {
+      "exit": "La Sauber non lo ha confermato per il 2025, mentre il team si preparava a diventare Audi.",
+      "now": "Pilota di riserva della Ferrari nel 2025 e della Cadillac nel 2026."
+    },
+    "jack-doohan": {
+      "exit": "Ha debuttato con l'Alpine all'ultima gara del 2024 ed è stato sostituito da Franco Colapinto dopo sei gare nel 2025.",
+      "now": "Pilota di riserva della Haas nel 2026."
+    },
+    "logan-sargeant": {
+      "exit": "La Williams lo ha sostituito con Franco Colapinto dopo il GP d'Olanda 2024.",
+      "now": "Corre nel Mondiale Endurance nel 2026. Ford lo ha ingaggiato per la sua squadra Hypercar nel 2027."
+    },
+    "mick-schumacher": {
+      "exit": "La Haas lo ha sostituito con Nico Hülkenberg per il 2023. Poi è stato per due anni pilota di riserva della Mercedes.",
+      "now": "Nel 2026 è passato in IndyCar con Rahal Letterman Lanigan. La IndyCar lo indica in Meyer Shank Racing per il 2027."
+    },
+    "nyck-de-vries": {
+      "exit": "Ha preso punti al debutto da sostituto a Monza nel 2022. L'AlphaTauri lo ha sostituito con Daniel Ricciardo dopo dieci gare nel 2023.",
+      "now": "Corre in Formula E con Mahindra, che lo ha confermato per la stagione 2026–27."
+    },
+    "nicholas-latifi": {
+      "exit": "La Williams lo ha sostituito con Logan Sargeant per il 2023."
+    },
+    "nikita-mazepin": {
+      "exit": "La Haas ha rescisso il suo contratto a marzo 2022, dopo l'invasione russa dell'Ucraina, e ha richiamato Kevin Magnussen."
+    },
+    "sebastian-vettel": {
+      "exit": "La Ferrari non ha rinnovato il suo contratto dopo il 2020. A luglio 2022 ha annunciato il ritiro a fine stagione, alla scadenza del contratto con l'Aston Martin.",
+      "now": "Ha escluso un ritorno come pilota. Ha detto di aver parlato con Helmut Marko della possibilità di succedergli un giorno in Red Bull, ma nessun ruolo è stato annunciato."
+    },
+    "kimi-raikkonen": {
+      "exit": "Si è ritirato a fine 2021 dopo tre stagioni con l'Alfa Romeo, il suo secondo addio alla F1.",
+      "now": "Team principal della squadra ufficiale Kawasaki nel Mondiale motocross MXGP."
+    },
+    "nico-rosberg": {
+      "exit": "Ha vinto il titolo 2016 con la Mercedes e ha annunciato il ritiro cinque giorni dopo, anche se il contratto arrivava fino alla fine del 2018.",
+      "now": "Lavora come opinionista TV ai Gran Premi, soprattutto per Sky."
+    },
+    "jenson-button": {
+      "exit": "Si è fatto da parte dopo il 2016 e ha corso un'altra gara, a Monaco nel 2017, al posto di Fernando Alonso.",
+      "now": "Si è ritirato dalle corse professionistiche dopo la finale del Mondiale Endurance 2025 in Bahrein."
+    },
+    "felipe-massa": {
+      "exit": "Si è ritirato a fine 2016, è tornato nel 2017 quando Valtteri Bottas ha lasciato la Williams per la Mercedes e si è ritirato definitivamente a fine 2017.",
+      "now": "Nel 2024 ha avviato una causa presso l'Alta Corte di Londra contro la F1, la FIA e Bernie Ecclestone, chiedendo un risarcimento per il titolo 2008."
+    },
+    "daniil-kvyat": {
+      "exit": "La Red Bull lo ha rimandato in Toro Rosso nel 2016 e lo ha escluso nel 2017; è tornato nel 2019. L'AlphaTauri lo ha sostituito con Yuki Tsunoda dopo il 2020.",
+      "now": "Corre nel Super GT giapponese nel 2026."
+    },
+    "romain-grosjean": {
+      "exit": "La Haas non lo ha confermato per il 2021. La sua ultima gara in F1 è stata il GP del Bahrein 2020, dove è uscito da un incidente in fiamme con ustioni alle mani.",
+      "now": "Ha corso in IndyCar con Dale Coyne Racing nel 2026 e ha detto che d'ora in poi si concentrerà sull'endurance."
+    },
+    "pastor-maldonado": {
+      "exit": "Ha vinto il GP di Spagna 2012 con la Williams. La Renault, che ha rilevato la Lotus, lo ha sostituito con Kevin Magnussen per il 2016 quando i pagamenti del suo sponsor si sono fermati."
+    },
+    "marcus-ericsson": {
+      "exit": "La Sauber lo ha sostituito con Kimi Räikkönen per il 2019 e lui è passato in IndyCar.",
+      "now": "Ha vinto la 500 Miglia di Indianapolis 2022. Corre in IndyCar con Andretti Global, che lo ha confermato per il 2027."
+    },
+    "felipe-nasr": {
+      "exit": "La Sauber non lo ha confermato per il 2017.",
+      "now": "Corre con i prototipi Porsche Penske nell'IMSA. A gennaio 2026 ha vinto la 24 Ore di Daytona per il terzo anno di fila."
+    },
+    "will-stevens": {
+      "exit": "Ha corso con la Manor nel 2015 e non è stato confermato per il 2016."
+    },
+    "roberto-merhi": {
+      "exit": "Ha corso con la Manor nel 2015, cedendo il sedile ad Alexander Rossi per cinque gare a fine anno."
+    },
+    "alexander-rossi": {
+      "exit": "Ha corso cinque gare con la Manor nel 2015, poi è passato in IndyCar e ha vinto la 500 Miglia di Indianapolis da rookie nel 2016.",
+      "now": "Corre in IndyCar con Ed Carpenter Racing."
+    },
+    "esteban-gutierrez": {
+      "exit": "La Haas lo ha sostituito con Kevin Magnussen per il 2017."
+    },
+    "jolyon-palmer": {
+      "exit": "La Renault lo ha sostituito con Carlos Sainz dal GP degli Stati Uniti 2017.",
+      "now": "Lavora come analista e commentatore per F1 TV."
+    },
+    "pascal-wehrlein": {
+      "exit": "Ha perso il sedile in Sauber dopo il 2017 ed è passato alla Formula E.",
+      "now": "Campione di Formula E con Porsche nel 2023–24 e di nuovo nel 2025–26."
+    },
+    "rio-haryanto": {
+      "exit": "Ha perso il sedile in Manor a metà 2016, quando sono finiti i soldi degli sponsor; lo ha sostituito Esteban Ocon."
+    },
+    "stoffel-vandoorne": {
+      "exit": "Ha preso un punto al debutto da sostituto nel 2016. La McLaren lo ha sostituito con Lando Norris per il 2019.",
+      "now": "Campione di Formula E nel 2022. Jaguar lo ha ingaggiato come pilota titolare per la stagione 2026–27 di Formula E."
+    },
+    "brendon-hartley": {
+      "exit": "La Toro Rosso lo ha escluso dopo il 2018 a favore di Alexander Albon e Daniil Kvyat.",
+      "now": "Ha vinto il titolo piloti del Mondiale Endurance 2026 con Toyota e resta nel team nel 2027."
+    },
+    "sergey-sirotkin": {
+      "exit": "La Williams lo ha sostituito con Robert Kubica per il 2019."
+    },
+    "antonio-giovinazzi": {
+      "exit": "L'Alfa Romeo lo ha sostituito con Zhou Guanyu per il 2022. È rimasto in Ferrari come pilota di riserva.",
+      "now": "Guida la Hypercar Ferrari nel Mondiale Endurance. Ha vinto Le Mans nel 2023."
+    },
+    "robert-kubica": {
+      "exit": "È tornato con la Williams nel 2019, otto anni dopo un incidente nei rally che gli aveva ferito gravemente il braccio, e ha lasciato dopo una stagione. Nel 2021 ha corso altre due gare con l'Alfa Romeo da sostituto.",
+      "now": "Ha vinto la 24 Ore di Le Mans 2025 con AF Corse Ferrari e ha corso di nuovo con il team nel 2026."
+    }
   }
 }

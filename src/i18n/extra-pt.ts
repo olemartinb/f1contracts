@@ -2,8 +2,8 @@
 import type { ExtraDict } from './extra-en';
 
 const extra: ExtraDict = {
-  nav: { seasons: 'Temporadas anteriores', juniors: 'Pilotos de base', latam: 'Pilotos latino-americanos' },
-  crumbs: { seasons: 'Temporadas', season: (y) => `F1 ${y}`, juniors: 'Pilotos de base', latam: 'América Latina' },
+  nav: { seasons: 'Temporadas anteriores', juniors: 'Pilotos de base', latam: 'Pilotos latino-americanos', former: 'Ex-pilotos' },
+  crumbs: { seasons: 'Temporadas', season: (y) => `F1 ${y}`, juniors: 'Pilotos de base', latam: 'América Latina', former: 'Ex-pilotos' },
   season: {
     eyebrow: 'Arquivo de temporadas',
     h1: (y) => `F1 ${y}`,
@@ -88,6 +88,33 @@ const extra: ExtraDict = {
     driverTitle: 'Rumores',
     seeAll: 'Todos os rumores da F1 →',
   },
+  past: {
+    eyebrow: 'Ex-piloto de F1',
+    h1b: (first, last) => `carreira na F1 ${first}–${last}`,
+    lede: (name, last, team, y) => `${name} correu pela última vez na Fórmula 1 em ${last}, pela ${team}, e não está no grid de ${y}.`,
+    nationality: 'Nacionalidade',
+    seasons: 'Na F1',
+    lastTeam: 'Última equipe',
+    titles: 'Títulos mundiais',
+    exitTitle: 'Como terminou a passagem pela F1',
+    nowTitle: 'Depois da F1',
+    seasonsTitle: 'Temporadas no nosso arquivo',
+    sources: 'Fontes',
+    contractQ: (name, y) => `${name} tem contrato na F1 para ${y}?`,
+    contractA: (name, y, last, team) => `Não. ${name} não tem vaga de titular na F1 para ${y}. A última temporada na F1 foi ${last}, pela ${team}.`,
+    teamsQ: (name) => `Por quais equipes de F1 ${name} correu?`,
+    teamsA: (name, list) => `${name} correu na Fórmula 1 por ${list}.`,
+    exitQ: (name) => `Por que ${name} saiu da F1?`,
+    nowQ: (name) => `O que ${name} faz agora?`,
+    champQ: (name) => `Quantos títulos mundiais ${name} conquistou?`,
+    champA: (name, n) => `${name} conquistou ${n === 1 ? 'um título mundial de Fórmula 1' : `${n} títulos mundiais de Fórmula 1`}.`,
+    indexEyebrow: 'Arquivo de pilotos',
+    indexH1: 'Ex-pilotos de F1',
+    indexH1b: (y) => `desde ${y}`,
+    indexLede: (first) => `Todos os pilotos que correram na Fórmula 1 desde ${first} e não estão mais no grid: a carreira, como terminou e o que fazem agora.`,
+    indexLink: 'Ex-pilotos de F1 →',
+    lastRaced: (y, team) => `Última corrida ${y}, ${team}`,
+  },
   builder: {
     eyebrow: 'Seu palpite',
     h1: 'Monte o',
@@ -116,6 +143,10 @@ const extra: ExtraDict = {
     rumoursDesc: (y, names) => `Os últimos rumores do mercado de pilotos da F1 para ${y}: ${names}. Cada rumor com fontes e se foi desmentido ou confirmado.`,
     builderTitle: (y) => `Monte seu grid da F1 ${y}: preveja cada vaga`,
     builderDesc: (y) => `Faça seu palpite para o grid da Fórmula 1 ${y}: coloque cada piloto em uma vaga.`,
+    pastTitle: (name, first, last) => `${name}: carreira na F1 ${first}–${last}, contrato e vida depois da F1`,
+    pastDesc: (name, first, last, teams, exit) => `${name} correu na Fórmula 1 de ${first} a ${last} por ${teams}. ${exit}`,
+    formerTitle: (first) => `Ex-pilotos de F1 desde ${first}: o que fazem agora?`,
+    formerDesc: (n, first, names) => `${n} pilotos que correram na F1 desde ${first} e deixaram o grid, incluindo ${names}: carreiras, saídas e o que fazem agora.`,
   },
 };
 

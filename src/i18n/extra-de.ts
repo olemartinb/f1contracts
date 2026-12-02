@@ -2,8 +2,8 @@
 import type { ExtraDict } from './extra-en';
 
 const extra: ExtraDict = {
-  nav: { seasons: 'Frühere Saisons', juniors: 'Nachwuchsfahrer', latam: 'Lateinamerikanische Fahrer' },
-  crumbs: { seasons: 'Saisons', season: (y) => `F1 ${y}`, juniors: 'Nachwuchsfahrer', latam: 'Lateinamerika' },
+  nav: { seasons: 'Frühere Saisons', juniors: 'Nachwuchsfahrer', latam: 'Lateinamerikanische Fahrer', former: 'Ehemalige Fahrer' },
+  crumbs: { seasons: 'Saisons', season: (y) => `F1 ${y}`, juniors: 'Nachwuchsfahrer', latam: 'Lateinamerika', former: 'Ehemalige Fahrer' },
   season: {
     eyebrow: 'Saisonarchiv',
     h1: (y) => `F1 ${y}`,
@@ -88,6 +88,33 @@ const extra: ExtraDict = {
     driverTitle: 'Gerüchte',
     seeAll: 'Alle F1-Gerüchte →',
   },
+  past: {
+    eyebrow: 'Ehemaliger F1-Fahrer',
+    h1b: (first, last) => `F1-Karriere ${first}–${last}`,
+    lede: (name, last, team, y) => `${name} fuhr zuletzt ${last} in der Formel 1, für ${team}, und steht nicht im Startfeld ${y}.`,
+    nationality: 'Nationalität',
+    seasons: 'In der F1',
+    lastTeam: 'Letztes F1-Team',
+    titles: 'WM-Titel',
+    exitTitle: 'Wie die F1-Karriere endete',
+    nowTitle: 'Nach der F1',
+    seasonsTitle: 'Saisons in unserem Archiv',
+    sources: 'Quellen',
+    contractQ: (name, y) => `Hat ${name} einen F1-Vertrag für ${y}?`,
+    contractA: (name, y, last, team) => `Nein. ${name} hat kein F1-Stammcockpit für ${y}. Die letzte F1-Saison war ${last}, für ${team}.`,
+    teamsQ: (name) => `Für welche F1-Teams fuhr ${name}?`,
+    teamsA: (name, list) => `${name} fuhr in der Formel 1 für ${list}.`,
+    exitQ: (name) => `Warum hat ${name} die F1 verlassen?`,
+    nowQ: (name) => `Was macht ${name} heute?`,
+    champQ: (name) => `Wie viele WM-Titel hat ${name} gewonnen?`,
+    champA: (name, n) => `${name} hat ${n === 1 ? 'einen Formel-1-WM-Titel' : `${n} Formel-1-WM-Titel`} gewonnen.`,
+    indexEyebrow: 'Fahrerarchiv',
+    indexH1: 'Ehemalige F1-Fahrer',
+    indexH1b: (y) => `seit ${y}`,
+    indexLede: (first) => `Alle Fahrer, die seit ${first} in der Formel 1 gefahren sind und nicht mehr im Startfeld stehen: Karriere, Abschied und was sie heute machen.`,
+    indexLink: 'Ehemalige F1-Fahrer →',
+    lastRaced: (y, team) => `Zuletzt ${y}, ${team}`,
+  },
   builder: {
     eyebrow: 'Dein Tipp',
     h1: 'Bau das',
@@ -116,6 +143,10 @@ const extra: ExtraDict = {
     rumoursDesc: (y, names) => `Die neuesten Gerüchte vom Formel-1-Fahrermarkt für ${y}: ${names}. Jedes Gerücht mit Quellen und ob es dementiert oder bestätigt wurde.`,
     builderTitle: (y) => `Bau dein Formel-1-Startfeld ${y}: Tipp für jedes Cockpit`,
     builderDesc: (y) => `Erstelle deinen Tipp für das Formel-1-Feld ${y}: Setz jeden Fahrer in ein Cockpit.`,
+    pastTitle: (name, first, last) => `${name}: F1-Karriere ${first}–${last}, Vertrag und Leben nach der F1`,
+    pastDesc: (name, first, last, teams, exit) => `${name} fuhr von ${first} bis ${last} in der Formel 1 für ${teams}. ${exit}`,
+    formerTitle: (first) => `Ehemalige F1-Fahrer seit ${first}: Was machen sie heute?`,
+    formerDesc: (n, first, names) => `${n} Fahrer, die seit ${first} in der F1 gefahren sind und das Startfeld verlassen haben, darunter ${names}: Karrieren, Abschiede und was sie heute machen.`,
   },
 };
 

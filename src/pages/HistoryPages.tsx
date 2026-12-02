@@ -15,6 +15,7 @@ import {
 } from '../data/history';
 import { formatChangeDate, href, rumourText, t } from '../i18n';
 import { tx } from '../i18n/extra';
+import { pastByName, pastPath } from '../data/past';
 import { DriverCard } from '../components/DriverCard';
 import { Eyebrow, H2, Page, PageTitle } from '../components/Shell';
 import { juniorsFaq, latamFaq, rumoursFaq, seasonFaq } from '../seo-extra';
@@ -23,11 +24,13 @@ import { Faq } from './DriverPage';
 const lede = 'mt-6 max-w-2xl text-lg leading-relaxed text-muted';
 const chip = 'inline-block border-2 px-3 py-1.5 font-cond text-lg font-extrabold italic';
 
-/** A driver's name, linked to their contract page if they are on the current grid. */
+/** A driver's name, linked to their contract page (current grid) or former-driver page. */
 function Name({ name }: { name: string }) {
   const d = currentDriver(name);
-  return d ? (
-    <a href={href(driverPath(d))} className="font-semibold underline-offset-4 hover:text-flag hover:underline">
+  const p = d ? undefined : pastByName.get(name);
+  const to = d ? driverPath(d) : p ? pastPath(p) : undefined;
+  return to ? (
+    <a href={href(to)} className="font-semibold underline-offset-4 hover:text-flag hover:underline">
       {name}
     </a>
   ) : (

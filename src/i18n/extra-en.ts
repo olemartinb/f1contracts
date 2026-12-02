@@ -5,12 +5,14 @@ const en = {
     seasons: 'Past seasons',
     juniors: 'Junior drivers',
     latam: 'Latin American drivers',
+    former: 'Former drivers',
   },
   crumbs: {
     seasons: 'Seasons',
     season: (y: number) => `F1 ${y}`,
     juniors: 'Junior drivers',
     latam: 'Latin America',
+    former: 'Former drivers',
   },
   season: {
     eyebrow: 'Season archive',
@@ -99,6 +101,36 @@ const en = {
     driverTitle: 'Rumours',
     seeAll: 'All F1 rumours →',
   },
+  past: {
+    eyebrow: 'Former F1 driver',
+    h1b: (first: number, last: number) => `F1 career ${first}–${last}`,
+    lede: (name: string, last: number, team: string, y: number) =>
+      `${name} last raced in Formula 1 in ${last}, with ${team}, and is not on the ${y} grid.`,
+    nationality: 'Nationality',
+    seasons: 'In F1',
+    lastTeam: 'Last F1 team',
+    titles: 'World titles',
+    exitTitle: 'How the F1 career ended',
+    nowTitle: 'After F1',
+    seasonsTitle: 'Seasons in our archive',
+    sources: 'Sources',
+    contractQ: (name: string, y: number) => `Does ${name} have an F1 contract for ${y}?`,
+    contractA: (name: string, y: number, last: number, team: string) =>
+      `No. ${name} has no F1 race seat for ${y}. The last F1 season was ${last}, with ${team}.`,
+    teamsQ: (name: string) => `Which F1 teams did ${name} drive for?`,
+    teamsA: (name: string, list: string) => `${name} raced in Formula 1 for ${list}.`,
+    exitQ: (name: string) => `Why did ${name} leave F1?`,
+    nowQ: (name: string) => `What is ${name} doing now?`,
+    champQ: (name: string) => `How many world titles did ${name} win?`,
+    champA: (name: string, n: number) => `${name} won ${n === 1 ? 'one Formula 1 world title' : `${n} Formula 1 world titles`}.`,
+    indexEyebrow: 'Driver archive',
+    indexH1: 'Former F1 drivers',
+    indexH1b: (y: number) => `since ${y}`,
+    indexLede: (first: number) =>
+      `Every driver who raced in Formula 1 since ${first} and is no longer on the grid: their career, how it ended and what they do now.`,
+    indexLink: 'Former F1 drivers →',
+    lastRaced: (y: number, team: string) => `Last raced ${y}, ${team}`,
+  },
   builder: {
     eyebrow: 'Your prediction',
     h1: 'Build the',
@@ -131,6 +163,12 @@ const en = {
     rumoursDesc: (y: number, names: string) => `The latest F1 driver market rumours for ${y}: ${names}. Each rumour with its sources and whether it was denied or confirmed.`,
     builderTitle: (y: number) => `Build Your ${y} F1 Grid: Predict Every Seat`,
     builderDesc: (y: number) => `Make your own ${y} Formula 1 grid prediction: put every driver in a seat for next season.`,
+    pastTitle: (name: string, first: number, last: number) => `${name}: F1 Career ${first}–${last}, Contract and Life After F1`,
+    pastDesc: (name: string, first: number, last: number, teams: string, exit: string) =>
+      `${name} raced in Formula 1 from ${first} to ${last} for ${teams}. ${exit}`,
+    formerTitle: (first: number) => `Former F1 Drivers Since ${first}: Where Are They Now?`,
+    formerDesc: (n: number, first: number, names: string) =>
+      `${n} drivers who raced in F1 since ${first} and left the grid, including ${names}: careers, exits and what they do now.`,
   },
 };
 

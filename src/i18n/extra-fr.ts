@@ -2,8 +2,8 @@
 import type { ExtraDict } from './extra-en';
 
 const extra: ExtraDict = {
-  nav: { seasons: 'Saisons passées', juniors: 'Pilotes juniors', latam: "Pilotes d'Amérique latine" },
-  crumbs: { seasons: 'Saisons', season: (y) => `F1 ${y}`, juniors: 'Pilotes juniors', latam: 'Amérique latine' },
+  nav: { seasons: 'Saisons passées', juniors: 'Pilotes juniors', latam: "Pilotes d'Amérique latine", former: 'Anciens pilotes' },
+  crumbs: { seasons: 'Saisons', season: (y) => `F1 ${y}`, juniors: 'Pilotes juniors', latam: 'Amérique latine', former: 'Anciens pilotes' },
   season: {
     eyebrow: 'Archives des saisons',
     h1: (y) => `F1 ${y}`,
@@ -88,6 +88,33 @@ const extra: ExtraDict = {
     driverTitle: 'Rumeurs',
     seeAll: 'Toutes les rumeurs F1 →',
   },
+  past: {
+    eyebrow: 'Ancien pilote de F1',
+    h1b: (first, last) => `carrière en F1 ${first}–${last}`,
+    lede: (name, last, team, y) => `${name} a couru pour la dernière fois en Formule 1 en ${last}, chez ${team}, et n'est pas sur la grille ${y}.`,
+    nationality: 'Nationalité',
+    seasons: 'En F1',
+    lastTeam: 'Dernière écurie',
+    titles: 'Titres mondiaux',
+    exitTitle: 'Comment sa carrière en F1 a pris fin',
+    nowTitle: 'Après la F1',
+    seasonsTitle: 'Saisons dans nos archives',
+    sources: 'Sources',
+    contractQ: (name, y) => `${name} a-t-il un contrat en F1 pour ${y} ?`,
+    contractA: (name, y, last, team) => `Non. ${name} n'a pas de baquet de titulaire en F1 pour ${y}. Sa dernière saison en F1 était ${last}, chez ${team}.`,
+    teamsQ: (name) => `Pour quelles écuries de F1 ${name} a-t-il couru ?`,
+    teamsA: (name, list) => `${name} a couru en Formule 1 pour ${list}.`,
+    exitQ: (name) => `Pourquoi ${name} a-t-il quitté la F1 ?`,
+    nowQ: (name) => `Que fait ${name} aujourd'hui ?`,
+    champQ: (name) => `Combien de titres mondiaux ${name} a-t-il remportés ?`,
+    champA: (name, n) => `${name} a remporté ${n === 1 ? 'un titre mondial de Formule 1' : `${n} titres mondiaux de Formule 1`}.`,
+    indexEyebrow: 'Archives des pilotes',
+    indexH1: 'Anciens pilotes de F1',
+    indexH1b: (y) => `depuis ${y}`,
+    indexLede: (first) => `Tous les pilotes qui ont couru en Formule 1 depuis ${first} et ne sont plus sur la grille : leur carrière, comment elle a pris fin et ce qu'ils font aujourd'hui.`,
+    indexLink: 'Anciens pilotes de F1 →',
+    lastRaced: (y, team) => `Dernière course ${y}, ${team}`,
+  },
   builder: {
     eyebrow: 'Votre pronostic',
     h1: 'Composez la',
@@ -116,6 +143,10 @@ const extra: ExtraDict = {
     rumoursDesc: (y, names) => `Les dernières rumeurs du marché des pilotes de F1 pour ${y} : ${names}. Chaque rumeur avec ses sources et son statut, démentie ou confirmée.`,
     builderTitle: (y) => `Composez votre grille de F1 ${y} : pronostiquez chaque baquet`,
     builderDesc: (y) => `Faites votre pronostic pour la grille de Formule 1 ${y} : placez chaque pilote dans un baquet.`,
+    pastTitle: (name, first, last) => `${name} : carrière en F1 ${first}–${last}, contrat et vie après la F1`,
+    pastDesc: (name, first, last, teams, exit) => `${name} a couru en Formule 1 de ${first} à ${last} pour ${teams}. ${exit}`,
+    formerTitle: (first) => `Anciens pilotes de F1 depuis ${first} : que font-ils aujourd'hui ?`,
+    formerDesc: (n, first, names) => `${n} pilotes qui ont couru en F1 depuis ${first} et ont quitté la grille, dont ${names} : carrières, départs et ce qu'ils font aujourd'hui.`,
   },
 };
 

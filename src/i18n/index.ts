@@ -24,6 +24,7 @@ export interface Content {
   changes: Record<string, string>;
   salary?: Record<string, { q: string; a: string }>;
   rumours?: Record<string, string>;
+  past?: Record<string, { exit: string; now?: string }>;
 }
 const CONTENT: Partial<Record<Lang, Content>> = {};
 
@@ -91,8 +92,19 @@ export function formatChangeDate(date: string) {
 /** A rumour's text in the current language. */
 export const rumourText = (r: { id: string; text: string }) => CONTENT[current]?.rumours?.[r.id] ?? r.text;
 
+/** A former driver's exit and current-status text in the current language. */
+export function pastText(p: { id: string; exit: string; now?: string }) {
+  const tr = CONTENT[current]?.past?.[p.id];
+  return { exit: tr?.exit ?? p.exit, now: p.now ? (tr?.now ?? p.now) : undefined };
+}
+
 /** Translations missing for a language, so the build can flag them. */
-export function missingTranslations(drivers: Driver[], changes: Change[], rumourIds: string[] = []) {
+export function missingTranslations(
+  drivers: Driver[],
+  changes: Change[],
+  rumourIds: string[] = [],
+  past: { id: string; now?: string }[] = [],
+) {
   const missing: string[] = [];
   for (const l of LANGS) {
     const c = CONTENT[l.code];
@@ -101,6 +113,10 @@ export function missingTranslations(drivers: Driver[], changes: Change[], rumour
     for (const d of drivers) if (d.salary && !c.salary?.[d.id]) missing.push(`${l.code}: salary for ${d.id}`);
     for (const ch of changes) if (!c.changes[changeKey(ch)]) missing.push(`${l.code}: change ${changeKey(ch)}`);
     for (const id of rumourIds) if (!c.rumours?.[id]) missing.push(`${l.code}: rumour ${id}`);
+    for (const p of past) {
+      if (!c.past?.[p.id]?.exit) missing.push(`${l.code}: past ${p.id} exit`);
+      if (p.now && !c.past?.[p.id]?.now) missing.push(`${l.code}: past ${p.id} now`);
+    }
   }
   return missing;
 }

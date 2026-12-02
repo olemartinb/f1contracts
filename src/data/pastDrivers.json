@@ -1,0 +1,222 @@
+{
+  "_about": "Former F1 race drivers since 2015 who are not on the current grid. career: full F1 career by team (standIn: one-off or partial stand-in drives). exit: how their F1 career ended. now: what they do now (optional, only with a source). Translations of exit and now in src/i18n/content/<lang>.json under \"past\" keyed by id. When a former driver returns to a race seat, move them to f1data.json and remove them here.",
+  "updated": "2026-12-02",
+  "drivers": [
+    {
+      "id": "yuki-tsunoda", "name": "Yuki Tsunoda", "nationality": "JPN", "titles": 0,
+      "career": [{"team":"AlphaTauri","from":2021,"to":2023},{"team":"RB","from":2024,"to":2024},{"team":"Racing Bulls","from":2025,"to":2025},{"team":"Red Bull","from":2025,"to":2025}],
+      "exit": "Red Bull dropped him for 2026 and gave his seat to Isack Hadjar.",
+      "now": "Red Bull's reserve driver in 2026. He has said a race seat for 2027 is his priority, but none has been announced and the 2027 grid is full.",
+      "sources": [{"label":"Formula 1","url":"https://www.formula1.com/en/latest/article/f1-is-my-life-tsunoda-reacts-to-red-bulls-driver-decision-and-admits-he-has.7yszQV0USkTS1zu5CPPPDe"},{"label":"PlanetF1","url":"https://www.planetf1.com/news/yuki-tsunoda-f1-2027-seat"}]
+    },
+    {
+      "id": "daniel-ricciardo", "name": "Daniel Ricciardo", "nationality": "AUS", "titles": 0,
+      "career": [{"team":"HRT","from":2011,"to":2011},{"team":"Toro Rosso","from":2012,"to":2013},{"team":"Red Bull","from":2014,"to":2018},{"team":"Renault","from":2019,"to":2020},{"team":"McLaren","from":2021,"to":2022},{"team":"AlphaTauri","from":2023,"to":2023},{"team":"RB","from":2024,"to":2024}],
+      "exit": "McLaren ended his contract a year early, after 2022. He returned with AlphaTauri in mid-2023 and was replaced by Liam Lawson after the 2024 Singapore Grand Prix.",
+      "now": "Confirmed in 2025 that he has retired from racing, and became an ambassador for Ford's racing division.",
+      "sources": [{"label":"ESPN","url":"https://africa.espn.com/f1/story/_/id/46164936/daniel-ricciardo-confirms-retirement-motor-racing"}]
+    },
+    {
+      "id": "kevin-magnussen", "name": "Kevin Magnussen", "nationality": "DEN", "titles": 0,
+      "career": [{"team":"McLaren","from":2014,"to":2014},{"team":"Renault","from":2016,"to":2016},{"team":"Haas","from":2017,"to":2020},{"team":"Haas","from":2022,"to":2024}],
+      "exit": "Haas did not renew his contract after 2024. He had come back to the team in 2022 after a year away.",
+      "now": "A factory BMW driver in the World Endurance Championship. He won his first WEC race in 2026.",
+      "sources": [{"label":"Magnussen press release","url":"https://www.mynewsdesk.com/dk/carlos-communication/pressreleases/kevin-magnussen-claims-maiden-fia-wec-victory-with-bmw-3458492"}]
+    },
+    {
+      "id": "zhou-guanyu", "name": "Zhou Guanyu", "nationality": "CHN", "titles": 0,
+      "career": [{"team":"Alfa Romeo","from":2022,"to":2023},{"team":"Sauber","from":2024,"to":2024}],
+      "exit": "Sauber did not keep him for 2025 as the team prepared to become Audi.",
+      "now": "Ferrari's reserve driver in 2025 and Cadillac's reserve driver in 2026.",
+      "sources": [{"label":"Formula 1","url":"https://www.formula1.com/en/latest/article/zhou-guanyu-joins-cadillac-as-reserve-driver-for-2026.60APa9pUgXOshTcDPXr4Rd"}]
+    },
+    {
+      "id": "jack-doohan", "name": "Jack Doohan", "nationality": "AUS", "titles": 0,
+      "career": [{"team":"Alpine","from":2024,"to":2025}],
+      "exit": "Made his debut for Alpine at the last race of 2024 and was replaced by Franco Colapinto after six races in 2025.",
+      "now": "Haas reserve driver in 2026.",
+      "sources": [{"label":"Formula 1","url":"https://www.formula1.com/en/latest/article/former-alpine-driver-doohan-joins-haas-as-reserve-for-2026-f1-campaign.5ww858LJJmD7tixdIjgo8K"}]
+    },
+    {
+      "id": "logan-sargeant", "name": "Logan Sargeant", "nationality": "USA", "titles": 0,
+      "career": [{"team":"Williams","from":2023,"to":2024}],
+      "exit": "Williams replaced him with Franco Colapinto after the 2024 Dutch Grand Prix.",
+      "now": "Races in the World Endurance Championship in 2026. Ford has signed him for its Hypercar team in 2027.",
+      "sources": [{"label":"Formula 1","url":"https://www.formula1.com/en/latest/article/logan-sargeant-confirmed-as-ford-wec-hypercar-driver-in-2027.d7fYxzFWLK29iGwIVNGLG"}]
+    },
+    {
+      "id": "mick-schumacher", "name": "Mick Schumacher", "nationality": "GER", "titles": 0,
+      "career": [{"team":"Haas","from":2021,"to":2022}],
+      "exit": "Haas replaced him with Nico Hülkenberg for 2023. He then spent two years as Mercedes' reserve driver.",
+      "now": "Moved to IndyCar in 2026 with Rahal Letterman Lanigan. IndyCar lists him with Meyer Shank Racing for 2027.",
+      "sources": [{"label":"IndyCar","url":"https://www.indycar.com/drivers/mick-schumacher"},{"label":"IndyCar","url":"https://www.indycar.com/news/2025/11/11-24-schumacher-rll"}]
+    },
+    {
+      "id": "nyck-de-vries", "name": "Nyck de Vries", "nationality": "NED", "titles": 0,
+      "career": [{"team":"Williams","from":2022,"to":2022,"standIn":true},{"team":"AlphaTauri","from":2023,"to":2023}],
+      "exit": "Scored points on his debut as a stand-in at Monza in 2022. AlphaTauri replaced him with Daniel Ricciardo after ten races in 2023.",
+      "now": "Races in Formula E for Mahindra, which has kept him for the 2026–27 season.",
+      "sources": [{"label":"RACER","url":"https://racer.com/2026/09/29/mahindra-retains-mortara-and-de-vries-for-first-gen4-formula-e-season"}]
+    },
+    {
+      "id": "nicholas-latifi", "name": "Nicholas Latifi", "nationality": "CAN", "titles": 0,
+      "career": [{"team":"Williams","from":2020,"to":2022}],
+      "exit": "Williams replaced him with Logan Sargeant for 2023.",
+      "sources": []
+    },
+    {
+      "id": "nikita-mazepin", "name": "Nikita Mazepin", "nationality": "RUS", "titles": 0,
+      "career": [{"team":"Haas","from":2021,"to":2021}],
+      "exit": "Haas ended his contract in March 2022, after Russia's invasion of Ukraine, and brought back Kevin Magnussen.",
+      "sources": []
+    },
+    {
+      "id": "sebastian-vettel", "name": "Sebastian Vettel", "nationality": "GER", "titles": 4,
+      "career": [{"team":"BMW Sauber","from":2007,"to":2007,"standIn":true},{"team":"Toro Rosso","from":2007,"to":2008},{"team":"Red Bull","from":2009,"to":2014},{"team":"Ferrari","from":2015,"to":2020},{"team":"Aston Martin","from":2021,"to":2022}],
+      "exit": "Ferrari did not renew his contract after 2020. He announced in July 2022 that he would retire at the end of that season, when his Aston Martin contract ran out.",
+      "now": "Has ruled out a return as a driver. He has said he spoke to Helmut Marko about one day succeeding him at Red Bull, but no role has been announced.",
+      "sources": [{"label":"Motorsport.com","url":"https://www.motorsport.com/f1/news/sebastian-vettel-in-contact-with-helmut-marko-over-f1-successor-role-/10735963/"}]
+    },
+    {
+      "id": "kimi-raikkonen", "name": "Kimi Räikkönen", "nationality": "FIN", "titles": 1,
+      "career": [{"team":"Sauber","from":2001,"to":2001},{"team":"McLaren","from":2002,"to":2006},{"team":"Ferrari","from":2007,"to":2009},{"team":"Lotus","from":2012,"to":2013},{"team":"Ferrari","from":2014,"to":2018},{"team":"Alfa Romeo","from":2019,"to":2021}],
+      "exit": "Retired at the end of 2021 after three seasons with Alfa Romeo, his second F1 retirement.",
+      "now": "Team principal of Kawasaki's factory motocross team in the MXGP world championship.",
+      "sources": [{"label":"Formula 1","url":"https://www.formula1.com/en/latest/article/raikkonen-becomes-team-principal-of-kawasaki-motocross-squad-following-f1.2ZZNaVm992rHXWCKAjCENr"}]
+    },
+    {
+      "id": "nico-rosberg", "name": "Nico Rosberg", "nationality": "GER", "titles": 1,
+      "career": [{"team":"Williams","from":2006,"to":2009},{"team":"Mercedes","from":2010,"to":2016}],
+      "exit": "Won the 2016 world title with Mercedes and announced his retirement five days later, although his contract ran to the end of 2018.",
+      "now": "Works as a TV pundit at Grands Prix, mainly for Sky.",
+      "sources": [{"label":"GPFans","url":"https://www.gpfans.com/en/f1-news/38468/f1-commentators-meet-the-sky-sports-and-channel-4-teams-in-2026/"}]
+    },
+    {
+      "id": "jenson-button", "name": "Jenson Button", "nationality": "GBR", "titles": 1,
+      "career": [{"team":"Williams","from":2000,"to":2000},{"team":"Benetton","from":2001,"to":2001},{"team":"Renault","from":2002,"to":2002},{"team":"BAR","from":2003,"to":2005},{"team":"Honda","from":2006,"to":2008},{"team":"Brawn","from":2009,"to":2009},{"team":"McLaren","from":2010,"to":2016},{"team":"McLaren","from":2017,"to":2017,"standIn":true}],
+      "exit": "Stepped back from racing after 2016 and made one more start, at Monaco in 2017, standing in for Fernando Alonso.",
+      "now": "Retired from professional racing after the 2025 World Endurance Championship finale in Bahrain.",
+      "sources": [{"label":"24h Le Mans","url":"https://www.24h-lemans.com/en/news/cadillac-hertz-team-jota-swaps-button-for-aitken-in-2026-60103"}]
+    },
+    {
+      "id": "felipe-massa", "name": "Felipe Massa", "nationality": "BRA", "titles": 0,
+      "career": [{"team":"Sauber","from":2002,"to":2002},{"team":"Sauber","from":2004,"to":2005},{"team":"Ferrari","from":2006,"to":2013},{"team":"Williams","from":2014,"to":2017}],
+      "exit": "Retired at the end of 2016, came back for 2017 when Valtteri Bottas left Williams for Mercedes, and retired for good at the end of 2017.",
+      "now": "In 2024 he started legal action in London's High Court against F1, the FIA and Bernie Ecclestone, seeking damages over the 2008 title.",
+      "sources": [{"label":"Motorsport.com","url":"https://www.motorsport.com/f1/news/massa-files-lawsuit-against-fia-fom-over-2008-f1-singapore-gp/10586538/"}]
+    },
+    {
+      "id": "daniil-kvyat", "name": "Daniil Kvyat", "nationality": "RUS", "titles": 0,
+      "career": [{"team":"Toro Rosso","from":2014,"to":2014},{"team":"Red Bull","from":2015,"to":2016},{"team":"Toro Rosso","from":2016,"to":2017},{"team":"Toro Rosso","from":2019,"to":2019},{"team":"AlphaTauri","from":2020,"to":2020}],
+      "exit": "Was moved from Red Bull back to Toro Rosso in 2016 and dropped in 2017, then returned in 2019. AlphaTauri replaced him with Yuki Tsunoda after 2020.",
+      "now": "Races in Japan's Super GT series in 2026.",
+      "sources": [{"label":"RacingNews365","url":"https://racingnews365.com/ex-red-bull-f1-driver-still-showing-serious-interest-in-formula-e-seat"}]
+    },
+    {
+      "id": "romain-grosjean", "name": "Romain Grosjean", "nationality": "FRA", "titles": 0,
+      "career": [{"team":"Renault","from":2009,"to":2009},{"team":"Lotus","from":2012,"to":2015},{"team":"Haas","from":2016,"to":2020}],
+      "exit": "Haas did not keep him for 2021. His last F1 race was the 2020 Bahrain Grand Prix, where he escaped a fiery crash with burns to his hands.",
+      "now": "Raced in IndyCar for Dale Coyne Racing in 2026 and has said he will focus on endurance racing from now on.",
+      "sources": [{"label":"RACER","url":"https://racer.com/2026/11/12/grosjean-preparing-to-start-a-new-chapter-this-is-probably-the-end-for-me-with-single-seaters-"}]
+    },
+    {
+      "id": "pastor-maldonado", "name": "Pastor Maldonado", "nationality": "VEN", "titles": 0,
+      "career": [{"team":"Williams","from":2011,"to":2013},{"team":"Lotus","from":2014,"to":2015}],
+      "exit": "Won the 2012 Spanish Grand Prix with Williams. Renault, which took over Lotus, replaced him with Kevin Magnussen for 2016 after his sponsor's payments stopped.",
+      "sources": []
+    },
+    {
+      "id": "marcus-ericsson", "name": "Marcus Ericsson", "nationality": "SWE", "titles": 0,
+      "career": [{"team":"Caterham","from":2014,"to":2014},{"team":"Sauber","from":2015,"to":2018}],
+      "exit": "Sauber replaced him with Kimi Räikkönen for 2019, and he moved to IndyCar.",
+      "now": "Won the 2022 Indianapolis 500. He drives for Andretti Global in IndyCar and has been kept on for 2027.",
+      "sources": [{"label":"RACER","url":"https://racer.com/2026/08/06/ericsson-back-with-andretti-for-2027"}]
+    },
+    {
+      "id": "felipe-nasr", "name": "Felipe Nasr", "nationality": "BRA", "titles": 0,
+      "career": [{"team":"Sauber","from":2015,"to":2016}],
+      "exit": "Sauber did not keep him for 2017.",
+      "now": "Races sportscars for Porsche Penske in IMSA. In January 2026 he won the 24 Hours of Daytona for a third year in a row.",
+      "sources": [{"label":"NBC Sports","url":"https://www.nbcsports.com/motor-sports/news/2026-rolex-24-results-porsche-roger-penske-motorsport-three-peat-felipe-nasr-win-imsa-daytona-international-speedway"}]
+    },
+    {
+      "id": "will-stevens", "name": "Will Stevens", "nationality": "GBR", "titles": 0,
+      "career": [{"team":"Caterham","from":2014,"to":2014,"standIn":true},{"team":"Manor","from":2015,"to":2015}],
+      "exit": "Raced for Manor in 2015 and was not kept for 2016.",
+      "sources": []
+    },
+    {
+      "id": "roberto-merhi", "name": "Roberto Merhi", "nationality": "ESP", "titles": 0,
+      "career": [{"team":"Manor","from":2015,"to":2015}],
+      "exit": "Raced for Manor in 2015, giving up the seat to Alexander Rossi for five races late in the year.",
+      "sources": []
+    },
+    {
+      "id": "alexander-rossi", "name": "Alexander Rossi", "nationality": "USA", "titles": 0,
+      "career": [{"team":"Manor","from":2015,"to":2015}],
+      "exit": "Drove five races for Manor in 2015, then moved to IndyCar and won the Indianapolis 500 as a rookie in 2016.",
+      "now": "Drives for Ed Carpenter Racing in IndyCar.",
+      "sources": [{"label":"IndyCar","url":"https://www.indycar.com/news/2026/10/10-30-2027-lineup-update"}]
+    },
+    {
+      "id": "esteban-gutierrez", "name": "Esteban Gutiérrez", "nationality": "MEX", "titles": 0,
+      "career": [{"team":"Sauber","from":2013,"to":2014},{"team":"Haas","from":2016,"to":2016}],
+      "exit": "Haas replaced him with Kevin Magnussen for 2017.",
+      "sources": []
+    },
+    {
+      "id": "jolyon-palmer", "name": "Jolyon Palmer", "nationality": "GBR", "titles": 0,
+      "career": [{"team":"Renault","from":2016,"to":2017}],
+      "exit": "Renault replaced him with Carlos Sainz from the 2017 United States Grand Prix.",
+      "now": "Works as an analyst and commentator for F1 TV.",
+      "sources": [{"label":"Speedcafe","url":"https://speedcafe.com/supercars-news-f1-tv-commentator-drives-team-18-camaro-albert-park-jolyon-palmer/"}]
+    },
+    {
+      "id": "pascal-wehrlein", "name": "Pascal Wehrlein", "nationality": "GER", "titles": 0,
+      "career": [{"team":"Manor","from":2016,"to":2016},{"team":"Sauber","from":2017,"to":2017}],
+      "exit": "Lost his Sauber seat after 2017 and moved to Formula E.",
+      "now": "Formula E champion with Porsche in 2023–24 and again in 2025–26.",
+      "sources": [{"label":"Porsche","url":"https://newsroom.porsche.com/en/ppdb/2026/08/pascal-wehrlein-becomes-formula-e-world-champion-with-porsche-again.html"}]
+    },
+    {
+      "id": "rio-haryanto", "name": "Rio Haryanto", "nationality": "INA", "titles": 0,
+      "career": [{"team":"Manor","from":2016,"to":2016}],
+      "exit": "Lost his Manor seat halfway through 2016 when his sponsorship money ran out; Esteban Ocon took over.",
+      "sources": []
+    },
+    {
+      "id": "stoffel-vandoorne", "name": "Stoffel Vandoorne", "nationality": "BEL", "titles": 0,
+      "career": [{"team":"McLaren","from":2016,"to":2016,"standIn":true},{"team":"McLaren","from":2017,"to":2018}],
+      "exit": "Scored a point as a stand-in on his debut in 2016. McLaren replaced him with Lando Norris for 2019.",
+      "now": "Formula E champion in 2022. Jaguar has signed him as a race driver for the 2026–27 Formula E season.",
+      "sources": [{"label":"RACER","url":"https://racer.com/2026/11/09/vandoorne-steps-up-to-formula-e-race-seat-with-jaguar"}]
+    },
+    {
+      "id": "brendon-hartley", "name": "Brendon Hartley", "nationality": "NZL", "titles": 0,
+      "career": [{"team":"Toro Rosso","from":2017,"to":2018}],
+      "exit": "Toro Rosso dropped him after 2018 in favour of Alexander Albon and Daniil Kvyat.",
+      "now": "Won the 2026 World Endurance Championship drivers' title with Toyota and stays with the team for 2027.",
+      "sources": [{"label":"Autosport","url":"https://autosport.com/wec/news/records-set-by-toyotas-wec-2026-title-winning-trio/10873857"},{"label":"Toyota","url":"https://global.toyota/en/newsroom/corporate/45024788.html"}]
+    },
+    {
+      "id": "sergey-sirotkin", "name": "Sergey Sirotkin", "nationality": "RUS", "titles": 0,
+      "career": [{"team":"Williams","from":2018,"to":2018}],
+      "exit": "Williams replaced him with Robert Kubica for 2019.",
+      "sources": []
+    },
+    {
+      "id": "antonio-giovinazzi", "name": "Antonio Giovinazzi", "nationality": "ITA", "titles": 0,
+      "career": [{"team":"Sauber","from":2017,"to":2017,"standIn":true},{"team":"Alfa Romeo","from":2019,"to":2021}],
+      "exit": "Alfa Romeo replaced him with Zhou Guanyu for 2022. He stayed with Ferrari as a reserve driver.",
+      "now": "Races Ferrari's Hypercar in the World Endurance Championship. He won Le Mans in 2023.",
+      "sources": [{"label":"Ferrari","url":"https://www.ferrari.com/en-FR/hypercar/articles/giovinazzi-renews-his-contract-with-ferrari"}]
+    },
+    {
+      "id": "robert-kubica", "name": "Robert Kubica", "nationality": "POL", "titles": 0,
+      "career": [{"team":"BMW Sauber","from":2006,"to":2009},{"team":"Renault","from":2010,"to":2010},{"team":"Williams","from":2019,"to":2019},{"team":"Alfa Romeo","from":2021,"to":2021,"standIn":true}],
+      "exit": "Returned with Williams in 2019, eight years after a rally crash that badly injured his arm, and left after one season. He made two more starts for Alfa Romeo in 2021 as a stand-in.",
+      "now": "Won the 24 Hours of Le Mans in 2025 with AF Corse Ferrari and raced for the team again in 2026.",
+      "sources": [{"label":"Motorsport.com","url":"https://www.motorsport.com/wec/news/le-mans-winner-robert-kubica-to-remain-at-af-corse-ferrari-in-wec-2026/10793225/"}]
+    }
+  ]
+}
