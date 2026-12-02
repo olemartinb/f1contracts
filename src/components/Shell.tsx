@@ -1,3 +1,4 @@
+import { tx } from '../i18n/extra';
 import { ChevronRight } from 'lucide-react';
 import { data, teamPath } from '../data';
 import { formatDate, href, LANGS, lang, pagePath, t } from '../i18n';
@@ -103,6 +104,9 @@ export function SiteFooter() {
             <li><a className="hover:text-paint" href={href('/drivers')}>{f.allDrivers}</a></li>
             <li><a className="hover:text-paint" href={href('/teams')}>{f.allTeams}</a></li>
             <li><a className="hover:text-paint" href={href('/changes')}>{f.changes}</a></li>
+            <li><a className="hover:text-paint" href={href('/seasons')}>{tx().nav.seasons}</a></li>
+            <li><a className="hover:text-paint" href={href('/juniors')}>{tx().nav.juniors}</a></li>
+            <li><a className="hover:text-paint" href={href('/latin-america')}>{tx().nav.latam}</a></li>
             <li><a className="hover:text-paint" href="/changes.xml">{f.rss}</a></li>
             <li><a className="hover:text-paint" href={href('/#faq')}>{f.faq}</a></li>
             <li><a className="hover:text-paint" href="/privacy">{f.privacy}</a></li>

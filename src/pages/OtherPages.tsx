@@ -16,6 +16,8 @@ import { changeText, formatChangeDate, href, t } from '../i18n';
 import { DriverCard } from '../components/DriverCard';
 import { Eyebrow, H2, Page, PageTitle } from '../components/Shell';
 import { teamFaq, teamsIndexFaq } from '../seo';
+import { teamInfo, teamInfoSources } from '../data/history';
+import { tx } from '../i18n/extra';
 import { Faq, NewsList } from './DriverPage';
 
 const lede = 'mt-6 max-w-2xl text-lg leading-relaxed text-muted';
@@ -25,6 +27,8 @@ export function TeamPage({ team }: { team: Team }) {
   const drivers = teamDrivers(team.id);
   const others = data.teams.filter((x) => x.id !== team.id);
   const news = changes.filter((c) => c.team === team.id || drivers.some((d) => d.id === c.driver));
+  const info = teamInfo(team.id);
+  const x = tx();
   return (
     <Page
       crumbs={[
@@ -42,6 +46,35 @@ export function TeamPage({ team }: { team: Team }) {
           <DriverCard key={d.id} driver={d} showTeam={false} />
         ))}
       </div>
+
+      {info && (
+        <>
+          <H2>{x.team.infoTitle}</H2>
+          <dl className="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-3">
+            {[
+              [info.principalNote === 'advisor' ? x.team.advisor : x.team.principal, info.principal],
+              [x.team.powerUnit, info.powerUnit],
+              [x.team.base, `${info.base}, ${new Intl.DisplayNames([tr.locale], { type: 'region' }).of(info.country)}`],
+            ].map(([label, value]) => (
+              <div key={label} className="border-l-2 border-line pl-3">
+                <dt className="text-xs font-semibold uppercase tracking-widest text-muted">{label}</dt>
+                <dd className="mt-1 font-cond text-xl font-black uppercase italic">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-3 text-sm text-muted">
+            {tr.faq.sources}:{' '}
+            {teamInfoSources.map((src, i) => (
+              <span key={src.url}>
+                {i > 0 && ', '}
+                <a href={src.url} target="_blank" rel="noopener" className="underline-offset-4 hover:text-flag hover:underline">
+                  {src.label}
+                </a>
+              </span>
+            ))}
+          </p>
+        </>
+      )}
 
       {news.length > 0 && (
         <>

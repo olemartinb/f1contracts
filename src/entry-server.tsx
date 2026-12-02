@@ -6,6 +6,9 @@ import DriverPage from './pages/DriverPage';
 import { ChangesPage, DriversIndex, TeamPage, TeamsIndex } from './pages/OtherPages';
 import MarketPage from './pages/MarketPage';
 import { GridPage, OutOfContractPage } from './pages/GridPages';
+import { JuniorsPage, LatamPage, SeasonPage, SeasonsIndex } from './pages/HistoryPages';
+import { seasons } from './data/history';
+import { juniorsMeta, latamMeta, seasonMeta, seasonsIndexMeta } from './seo-extra';
 import { adsense } from './config';
 import { changes, data, driverById, driverPath, teamById, teamPath } from './data';
 import { href, LANGS, missingTranslations, setLang, setPath, t, type Lang } from './i18n';
@@ -52,6 +55,10 @@ function pageDefs(): PageDef[] {
     { meta: gridMeta, node: () => <GridPage /> },
     ...YEARS_OUT.map((y) => ({ meta: (s: string) => oocMeta(s, y), node: () => <OutOfContractPage year={y} /> })),
     { meta: changesMeta, node: () => <ChangesPage /> },
+    { meta: seasonsIndexMeta, node: () => <SeasonsIndex /> },
+    ...seasons.map((se) => ({ meta: (s: string) => seasonMeta(s, se), node: () => <SeasonPage season={se} /> })),
+    { meta: juniorsMeta, node: () => <JuniorsPage /> },
+    { meta: latamMeta, node: () => <LatamPage /> },
   ];
 }
 

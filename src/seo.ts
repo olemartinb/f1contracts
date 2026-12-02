@@ -2,10 +2,27 @@
 import { careerOf, changes, data, driverPath, stintYears, getTeam, gridDrivers, lastName, leavingDrivers, teamDrivers, teamPath, type Driver, type Team } from './data';
 import { changeText, href, noteOf, salaryOf, t } from './i18n';
 import { homeFaq, whenEnds, type FaqItem } from './faq';
+import { teamInfo } from './data/history';
+import { tx } from './i18n/extra';
+
+/** FAQ items for a team's principal and power unit (src/data/teamInfo.json). */
+export function teamInfoFaq(tm: Team): FaqItem[] {
+  const info = teamInfo(tm.id);
+  if (!info) return [];
+  const x = tx().team;
+  const y = data.currentSeason;
+  return [
+    {
+      q: x.principalQ(tm.name),
+      a: info.principalNote === 'advisor' ? x.advisorA(info.principal, tm.name, y) : x.principalA(info.principal, tm.name, y),
+    },
+    { q: x.puQ(tm.name), a: x.puA(tm.name, info.powerUnit, y) },
+  ];
+}
 import { YEARS_OUT } from './components/cells';
 
-const clip = (s: string, max = 158) => (s.length <= max ? s : `${s.slice(0, max - 1).replace(/\s+\S*$/, '')}…`);
-const titled = (s: string) => `${s} | ${t().meta.brand}`;
+export const clip = (s: string, max = 158) => (s.length <= max ? s : `${s.slice(0, max - 1).replace(/\s+\S*$/, '')}…`);
+export const titled = (s: string) => `${s} | ${t().meta.brand}`;
 
 export interface PageMeta {
   /** English (unprefixed) path; the language prefix is added when writing the page. */
@@ -75,6 +92,7 @@ export function teamFaq(tm: Team): FaqItem[] {
       q: tr.faq.teamEndsQ(d.name, tm.name),
       a: tr.faq.teamEndsA(d.name, tr.contractPhrase(d), d.basis === 'reported'),
     })),
+    ...teamInfoFaq(tm),
   ];
 }
 
@@ -137,13 +155,13 @@ export function oocFaq(y: number): FaqItem[] {
 
 // ---------- Structured data ----------
 
-const faqLd = (items: FaqItem[]) => ({
+export const faqLd = (items: FaqItem[]) => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
 });
 
-const crumbsLd = (site: string, crumbs: { name: string; path: string }[]) => ({
+export const crumbsLd = (site: string, crumbs: { name: string; path: string }[]) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
   itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: `${site}${href(c.path)}` })),

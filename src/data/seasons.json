@@ -1,0 +1,220 @@
+{
+  "_about": "Regular race drivers per team for each season (who started most races), the drivers' champion, and in-season driver changes. Stand-ins for one or two races are left out except where they started a career.",
+  "2015": {
+    "champion": "Lewis Hamilton",
+    "teams": [
+      { "team": "Mercedes", "drivers": ["Lewis Hamilton", "Nico Rosberg"] },
+      { "team": "Ferrari", "drivers": ["Sebastian Vettel", "Kimi Räikkönen"] },
+      { "team": "Williams", "drivers": ["Felipe Massa", "Valtteri Bottas"] },
+      { "team": "Red Bull", "drivers": ["Daniel Ricciardo", "Daniil Kvyat"] },
+      { "team": "Force India", "drivers": ["Sergio Pérez", "Nico Hülkenberg"] },
+      { "team": "Lotus", "drivers": ["Romain Grosjean", "Pastor Maldonado"] },
+      { "team": "Toro Rosso", "drivers": ["Max Verstappen", "Carlos Sainz"] },
+      { "team": "Sauber", "drivers": ["Marcus Ericsson", "Felipe Nasr"] },
+      { "team": "McLaren", "drivers": ["Fernando Alonso", "Jenson Button"] },
+      { "team": "Manor", "drivers": ["Will Stevens", "Roberto Merhi"] }
+    ],
+    "midSeason": [{ "team": "Manor", "in": "Alexander Rossi", "out": "Roberto Merhi" }]
+  },
+  "2016": {
+    "champion": "Nico Rosberg",
+    "teams": [
+      { "team": "Mercedes", "drivers": ["Lewis Hamilton", "Nico Rosberg"] },
+      { "team": "Red Bull", "drivers": ["Daniel Ricciardo", "Daniil Kvyat"] },
+      { "team": "Ferrari", "drivers": ["Sebastian Vettel", "Kimi Räikkönen"] },
+      { "team": "Force India", "drivers": ["Sergio Pérez", "Nico Hülkenberg"] },
+      { "team": "Williams", "drivers": ["Felipe Massa", "Valtteri Bottas"] },
+      { "team": "McLaren", "drivers": ["Fernando Alonso", "Jenson Button"] },
+      { "team": "Toro Rosso", "drivers": ["Max Verstappen", "Carlos Sainz"] },
+      { "team": "Haas", "drivers": ["Romain Grosjean", "Esteban Gutiérrez"] },
+      { "team": "Renault", "drivers": ["Kevin Magnussen", "Jolyon Palmer"] },
+      { "team": "Sauber", "drivers": ["Marcus Ericsson", "Felipe Nasr"] },
+      { "team": "Manor", "drivers": ["Pascal Wehrlein", "Rio Haryanto"] }
+    ],
+    "midSeason": [
+      { "team": "Red Bull", "in": "Max Verstappen", "out": "Daniil Kvyat" },
+      { "team": "Toro Rosso", "in": "Daniil Kvyat", "out": "Max Verstappen" },
+      { "team": "Manor", "in": "Esteban Ocon", "out": "Rio Haryanto" }
+    ]
+  },
+  "2017": {
+    "champion": "Lewis Hamilton",
+    "teams": [
+      { "team": "Mercedes", "drivers": ["Lewis Hamilton", "Valtteri Bottas"] },
+      { "team": "Ferrari", "drivers": ["Sebastian Vettel", "Kimi Räikkönen"] },
+      { "team": "Red Bull", "drivers": ["Daniel Ricciardo", "Max Verstappen"] },
+      { "team": "Force India", "drivers": ["Sergio Pérez", "Esteban Ocon"] },
+      { "team": "Williams", "drivers": ["Felipe Massa", "Lance Stroll"] },
+      { "team": "Renault", "drivers": ["Nico Hülkenberg", "Jolyon Palmer"] },
+      { "team": "Toro Rosso", "drivers": ["Carlos Sainz", "Daniil Kvyat"] },
+      { "team": "Haas", "drivers": ["Romain Grosjean", "Kevin Magnussen"] },
+      { "team": "McLaren", "drivers": ["Fernando Alonso", "Stoffel Vandoorne"] },
+      { "team": "Sauber", "drivers": ["Marcus Ericsson", "Pascal Wehrlein"] }
+    ],
+    "midSeason": [
+      { "team": "Toro Rosso", "in": "Pierre Gasly", "out": "Daniil Kvyat" },
+      { "team": "Renault", "in": "Carlos Sainz", "out": "Jolyon Palmer" },
+      { "team": "Toro Rosso", "in": "Brendon Hartley", "out": "Carlos Sainz" }
+    ]
+  },
+  "2018": {
+    "champion": "Lewis Hamilton",
+    "teams": [
+      { "team": "Mercedes", "drivers": ["Lewis Hamilton", "Valtteri Bottas"] },
+      { "team": "Ferrari", "drivers": ["Sebastian Vettel", "Kimi Räikkönen"] },
+      { "team": "Red Bull", "drivers": ["Daniel Ricciardo", "Max Verstappen"] },
+      { "team": "Renault", "drivers": ["Nico Hülkenberg", "Carlos Sainz"] },
+      { "team": "Haas", "drivers": ["Romain Grosjean", "Kevin Magnussen"] },
+      { "team": "McLaren", "drivers": ["Fernando Alonso", "Stoffel Vandoorne"] },
+      { "team": "Force India", "drivers": ["Sergio Pérez", "Esteban Ocon"] },
+      { "team": "Sauber", "drivers": ["Marcus Ericsson", "Charles Leclerc"] },
+      { "team": "Toro Rosso", "drivers": ["Pierre Gasly", "Brendon Hartley"] },
+      { "team": "Williams", "drivers": ["Lance Stroll", "Sergey Sirotkin"] }
+    ],
+    "midSeason": []
+  },
+  "2019": {
+    "champion": "Lewis Hamilton",
+    "teams": [
+      { "team": "Mercedes", "drivers": ["Lewis Hamilton", "Valtteri Bottas"] },
+      { "team": "Ferrari", "drivers": ["Sebastian Vettel", "Charles Leclerc"] },
+      { "team": "Red Bull", "drivers": ["Max Verstappen", "Pierre Gasly"] },
+      { "team": "McLaren", "drivers": ["Carlos Sainz", "Lando Norris"] },
+      { "team": "Renault", "drivers": ["Daniel Ricciardo", "Nico Hülkenberg"] },
+      { "team": "Toro Rosso", "drivers": ["Daniil Kvyat", "Alexander Albon"] },
+      { "team": "Racing Point", "drivers": ["Sergio Pérez", "Lance Stroll"] },
+      { "team": "Alfa Romeo", "drivers": ["Kimi Räikkönen", "Antonio Giovinazzi"] },
+      { "team": "Haas", "drivers": ["Romain Grosjean", "Kevin Magnussen"] },
+      { "team": "Williams", "drivers": ["George Russell", "Robert Kubica"] }
+    ],
+    "midSeason": [
+      { "team": "Red Bull", "in": "Alexander Albon", "out": "Pierre Gasly" },
+      { "team": "Toro Rosso", "in": "Pierre Gasly", "out": "Alexander Albon" }
+    ]
+  },
+  "2020": {
+    "champion": "Lewis Hamilton",
+    "teams": [
+      { "team": "Mercedes", "drivers": ["Lewis Hamilton", "Valtteri Bottas"] },
+      { "team": "Red Bull", "drivers": ["Max Verstappen", "Alexander Albon"] },
+      { "team": "McLaren", "drivers": ["Carlos Sainz", "Lando Norris"] },
+      { "team": "Racing Point", "drivers": ["Sergio Pérez", "Lance Stroll"] },
+      { "team": "Renault", "drivers": ["Daniel Ricciardo", "Esteban Ocon"] },
+      { "team": "Ferrari", "drivers": ["Sebastian Vettel", "Charles Leclerc"] },
+      { "team": "AlphaTauri", "drivers": ["Pierre Gasly", "Daniil Kvyat"] },
+      { "team": "Alfa Romeo", "drivers": ["Kimi Räikkönen", "Antonio Giovinazzi"] },
+      { "team": "Haas", "drivers": ["Romain Grosjean", "Kevin Magnussen"] },
+      { "team": "Williams", "drivers": ["George Russell", "Nicholas Latifi"] }
+    ],
+    "midSeason": []
+  },
+  "2021": {
+    "champion": "Max Verstappen",
+    "teams": [
+      { "team": "Mercedes", "drivers": ["Lewis Hamilton", "Valtteri Bottas"] },
+      { "team": "Red Bull", "drivers": ["Max Verstappen", "Sergio Pérez"] },
+      { "team": "Ferrari", "drivers": ["Charles Leclerc", "Carlos Sainz"] },
+      { "team": "McLaren", "drivers": ["Lando Norris", "Daniel Ricciardo"] },
+      { "team": "Alpine", "drivers": ["Fernando Alonso", "Esteban Ocon"] },
+      { "team": "AlphaTauri", "drivers": ["Pierre Gasly", "Yuki Tsunoda"] },
+      { "team": "Aston Martin", "drivers": ["Sebastian Vettel", "Lance Stroll"] },
+      { "team": "Williams", "drivers": ["George Russell", "Nicholas Latifi"] },
+      { "team": "Alfa Romeo", "drivers": ["Kimi Räikkönen", "Antonio Giovinazzi"] },
+      { "team": "Haas", "drivers": ["Mick Schumacher", "Nikita Mazepin"] }
+    ],
+    "midSeason": []
+  },
+  "2022": {
+    "champion": "Max Verstappen",
+    "teams": [
+      { "team": "Red Bull", "drivers": ["Max Verstappen", "Sergio Pérez"] },
+      { "team": "Ferrari", "drivers": ["Charles Leclerc", "Carlos Sainz"] },
+      { "team": "Mercedes", "drivers": ["Lewis Hamilton", "George Russell"] },
+      { "team": "Alpine", "drivers": ["Fernando Alonso", "Esteban Ocon"] },
+      { "team": "McLaren", "drivers": ["Lando Norris", "Daniel Ricciardo"] },
+      { "team": "Alfa Romeo", "drivers": ["Valtteri Bottas", "Zhou Guanyu"] },
+      { "team": "Aston Martin", "drivers": ["Sebastian Vettel", "Lance Stroll"] },
+      { "team": "Haas", "drivers": ["Kevin Magnussen", "Mick Schumacher"] },
+      { "team": "AlphaTauri", "drivers": ["Pierre Gasly", "Yuki Tsunoda"] },
+      { "team": "Williams", "drivers": ["Alexander Albon", "Nicholas Latifi"] }
+    ],
+    "midSeason": []
+  },
+  "2023": {
+    "champion": "Max Verstappen",
+    "teams": [
+      { "team": "Red Bull", "drivers": ["Max Verstappen", "Sergio Pérez"] },
+      { "team": "Mercedes", "drivers": ["Lewis Hamilton", "George Russell"] },
+      { "team": "Ferrari", "drivers": ["Charles Leclerc", "Carlos Sainz"] },
+      { "team": "McLaren", "drivers": ["Lando Norris", "Oscar Piastri"] },
+      { "team": "Aston Martin", "drivers": ["Fernando Alonso", "Lance Stroll"] },
+      { "team": "Alpine", "drivers": ["Pierre Gasly", "Esteban Ocon"] },
+      { "team": "Williams", "drivers": ["Alexander Albon", "Logan Sargeant"] },
+      { "team": "AlphaTauri", "drivers": ["Yuki Tsunoda", "Nyck de Vries"] },
+      { "team": "Alfa Romeo", "drivers": ["Valtteri Bottas", "Zhou Guanyu"] },
+      { "team": "Haas", "drivers": ["Kevin Magnussen", "Nico Hülkenberg"] }
+    ],
+    "midSeason": [
+      { "team": "AlphaTauri", "in": "Daniel Ricciardo", "out": "Nyck de Vries" },
+      { "team": "AlphaTauri", "in": "Liam Lawson", "out": "Daniel Ricciardo", "standIn": true }
+    ]
+  },
+  "2024": {
+    "champion": "Max Verstappen",
+    "teams": [
+      { "team": "McLaren", "drivers": ["Lando Norris", "Oscar Piastri"] },
+      { "team": "Ferrari", "drivers": ["Charles Leclerc", "Carlos Sainz"] },
+      { "team": "Red Bull", "drivers": ["Max Verstappen", "Sergio Pérez"] },
+      { "team": "Mercedes", "drivers": ["Lewis Hamilton", "George Russell"] },
+      { "team": "Aston Martin", "drivers": ["Fernando Alonso", "Lance Stroll"] },
+      { "team": "Alpine", "drivers": ["Pierre Gasly", "Esteban Ocon"] },
+      { "team": "Haas", "drivers": ["Kevin Magnussen", "Nico Hülkenberg"] },
+      { "team": "RB", "drivers": ["Yuki Tsunoda", "Daniel Ricciardo"] },
+      { "team": "Williams", "drivers": ["Alexander Albon", "Logan Sargeant"] },
+      { "team": "Sauber", "drivers": ["Valtteri Bottas", "Zhou Guanyu"] }
+    ],
+    "midSeason": [
+      { "team": "Williams", "in": "Franco Colapinto", "out": "Logan Sargeant" },
+      { "team": "RB", "in": "Liam Lawson", "out": "Daniel Ricciardo" },
+      { "team": "Ferrari", "in": "Oliver Bearman", "out": "Carlos Sainz", "standIn": true },
+      { "team": "Alpine", "in": "Jack Doohan", "out": "Esteban Ocon" }
+    ]
+  },
+  "2025": {
+    "champion": "Lando Norris",
+    "teams": [
+      { "team": "McLaren", "drivers": ["Lando Norris", "Oscar Piastri"] },
+      { "team": "Ferrari", "drivers": ["Charles Leclerc", "Lewis Hamilton"] },
+      { "team": "Red Bull", "drivers": ["Max Verstappen", "Yuki Tsunoda"] },
+      { "team": "Mercedes", "drivers": ["George Russell", "Kimi Antonelli"] },
+      { "team": "Aston Martin", "drivers": ["Fernando Alonso", "Lance Stroll"] },
+      { "team": "Alpine", "drivers": ["Pierre Gasly", "Franco Colapinto"] },
+      { "team": "Haas", "drivers": ["Esteban Ocon", "Oliver Bearman"] },
+      { "team": "Racing Bulls", "drivers": ["Liam Lawson", "Isack Hadjar"] },
+      { "team": "Williams", "drivers": ["Alexander Albon", "Carlos Sainz"] },
+      { "team": "Sauber", "drivers": ["Nico Hülkenberg", "Gabriel Bortoleto"] }
+    ],
+    "midSeason": [
+      { "team": "Red Bull", "in": "Yuki Tsunoda", "out": "Liam Lawson" },
+      { "team": "Racing Bulls", "in": "Liam Lawson", "out": "Yuki Tsunoda" },
+      { "team": "Alpine", "in": "Franco Colapinto", "out": "Jack Doohan" }
+    ]
+  },
+  "2026": {
+    "champion": "Kimi Antonelli",
+    "teams": [
+      { "team": "McLaren", "drivers": ["Lando Norris", "Oscar Piastri"] },
+      { "team": "Mercedes", "drivers": ["George Russell", "Kimi Antonelli"] },
+      { "team": "Red Bull", "drivers": ["Max Verstappen", "Isack Hadjar"] },
+      { "team": "Ferrari", "drivers": ["Charles Leclerc", "Lewis Hamilton"] },
+      { "team": "Williams", "drivers": ["Alexander Albon", "Carlos Sainz"] },
+      { "team": "Racing Bulls", "drivers": ["Liam Lawson", "Arvid Lindblad"] },
+      { "team": "Aston Martin", "drivers": ["Fernando Alonso", "Lance Stroll"] },
+      { "team": "Haas", "drivers": ["Esteban Ocon", "Oliver Bearman"] },
+      { "team": "Audi", "drivers": ["Nico Hülkenberg", "Gabriel Bortoleto"] },
+      { "team": "Alpine", "drivers": ["Pierre Gasly", "Franco Colapinto"] },
+      { "team": "Cadillac", "drivers": ["Sergio Pérez", "Valtteri Bottas"] }
+    ],
+    "midSeason": []
+  }
+}

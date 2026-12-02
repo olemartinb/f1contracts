@@ -1,0 +1,15 @@
+{
+  "_about": "Academy and young drivers with a confirmed programme for next season. Only entries with a clear source.",
+  "season": 2027,
+  "drivers": [
+    { "name": "Tuukka Taponen", "nationality": "FIN", "academy": "ferrari", "series": "F2", "seriesTeam": "ART Grand Prix", "source": { "label": "Ferrari", "url": "https://www.ferrari.com/en-EN/fda/articles/scuderia-fda-2027-programmes-confirmed" } },
+    { "name": "Dino Beganovic", "nationality": "SWE", "academy": "ferrari", "series": "reserve", "seriesTeam": "Ferrari", "source": { "label": "Ferrari", "url": "https://www.ferrari.com/en-EN/fda/articles/scuderia-fda-2027-programmes-confirmed" } },
+    { "name": "Alba Larsen", "nationality": "DEN", "academy": "ferrari", "series": "F1 Academy", "seriesTeam": "", "source": { "label": "Ferrari", "url": "https://www.ferrari.com/en-EN/fda/articles/scuderia-fda-2027-programmes-confirmed" } },
+    { "name": "Théophile Naël", "nationality": "FRA", "academy": "red-bull", "series": "F2", "seriesTeam": "Campos Racing", "source": { "label": "GrandPrix.com", "url": "https://www.grandprix.com/news/theophile-nael-joins-red-bull-junior-team-for-formula-2-move.html" } },
+    { "name": "Alisha Palmowski", "nationality": "GBR", "academy": "red-bull", "series": "FRECA", "seriesTeam": "Rodin Motorsport", "source": { "label": "Red Bull Racing", "url": "https://www.redbullracing.com/int-en/alisha-palmowski-joins-red-bull-junior-team" } },
+    { "name": "Freddie Slater", "nationality": "GBR", "academy": "audi", "series": "F2", "seriesTeam": "Invicta Racing", "source": { "label": "Grande Prêmio", "url": "https://grandepremio.com/en/f2/f2-2027-grid-takes-shape-as-audi-backed-slater-joins-ugochukwu-and-rising-stars/" } }
+  ],
+  "graduated": [
+    { "name": "Rafael Câmara", "id": "rafael-camara", "academy": "ferrari", "team": "haas" }
+  ]
+}
