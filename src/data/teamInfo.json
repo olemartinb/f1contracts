@@ -1,0 +1,19 @@
+{
+  "_about": "Team leadership and power unit for the current season. principalNote marks a boss who leads the team without the team principal title.",
+  "_sources": [
+    { "label": "Formula1.com: 2026 team principals", "url": "https://www.formula1.com/en/latest/article/who-are-the-2026-team-principals.2Jrw5LEJbEoX2gM5OtFL8K" },
+    { "label": "RACER: Budkowski replaces Lowdon at Cadillac", "url": "https://racer.com/2026/08/12/budkowski-replaces-lowdon-as-cadillac-f1-team-principal" },
+    { "label": "The Race: 2026 F1 team engines", "url": "https://the-race.com/formula-1/2026-f1-team-engines" }
+  ],
+  "mclaren": { "principal": "Andrea Stella", "powerUnit": "Mercedes", "base": "Woking", "country": "GB", "since": 1966 },
+  "mercedes": { "principal": "Toto Wolff", "powerUnit": "Mercedes", "base": "Brackley", "country": "GB", "since": 2010 },
+  "red-bull": { "principal": "Laurent Mekies", "powerUnit": "Red Bull Ford", "base": "Milton Keynes", "country": "GB", "since": 2005 },
+  "ferrari": { "principal": "Frédéric Vasseur", "powerUnit": "Ferrari", "base": "Maranello", "country": "IT", "since": 1950 },
+  "williams": { "principal": "James Vowles", "powerUnit": "Mercedes", "base": "Grove", "country": "GB", "since": 1977 },
+  "racing-bulls": { "principal": "Alan Permane", "powerUnit": "Red Bull Ford", "base": "Faenza", "country": "IT", "since": 2006 },
+  "aston-martin": { "principal": "Adrian Newey", "powerUnit": "Honda", "base": "Silverstone", "country": "GB", "since": 2021 },
+  "haas": { "principal": "Ayao Komatsu", "powerUnit": "Ferrari", "base": "Kannapolis", "country": "US", "since": 2016 },
+  "audi": { "principal": "Mattia Binotto", "powerUnit": "Audi", "base": "Hinwil", "country": "CH", "since": 2026 },
+  "alpine": { "principal": "Flavio Briatore", "principalNote": "advisor", "powerUnit": "Mercedes", "base": "Enstone", "country": "GB", "since": 2021 },
+  "cadillac": { "principal": "Marcin Budkowski", "powerUnit": "Ferrari", "base": "Fishers", "country": "US", "since": 2026 }
+}

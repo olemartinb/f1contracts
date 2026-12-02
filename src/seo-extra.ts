@@ -1,0 +1,117 @@
+// Page metadata and FAQs for the season archive, team facts, junior drivers and Latin America pages.
+import { data, gridDrivers } from './data';
+import {
+  juniors,
+  juniorSeason,
+  latamDrivers,
+  seasonChanges,
+  seasonPath,
+  seasons,
+  type Season,
+} from './data/history';
+import { t } from './i18n';
+import { tx } from './i18n/extra';
+import type { FaqItem } from './faq';
+import { clip, crumbsLd, faqLd, titled, type PageMeta } from './seo';
+
+export function seasonFaq(s: Season): FaqItem[] {
+  const tr = t();
+  const f = tx().seasonFaq;
+  const ch = seasonChanges(s);
+  const items: FaqItem[] = [
+    { q: f.champQ(s.year), a: f.champA(s.champion, s.year) },
+    { q: f.whoQ(s.year), a: s.teams.map((tm) => `${tm.team}: ${tr.list(tm.drivers)}.`).join(' ') },
+  ];
+  if (ch) {
+    items.push({
+      q: f.newQ(s.year),
+      a: ch.joined.length ? `${tr.list(ch.joined.map((j) => `${j.name} (${j.team})`))}.` : f.newNone(s.year),
+    });
+  }
+  return items;
+}
+
+export function seasonMeta(site: string, s: Season): PageMeta {
+  const tr = t();
+  const x = tx();
+  const n = s.teams.reduce((k, tm) => k + tm.drivers.length, 0);
+  return {
+    path: seasonPath(s.year),
+    title: titled(x.meta.seasonTitle(s.year)),
+    description: clip(x.meta.seasonDesc(s.year, n, s.champion)),
+    lastmod: data.updated,
+    priority: '0.5',
+    jsonLd: [
+      crumbsLd(site, [
+        { name: tr.crumbs.home, path: '/' },
+        { name: x.crumbs.seasons, path: '/seasons' },
+        { name: x.crumbs.season(s.year), path: seasonPath(s.year) },
+      ]),
+      faqLd(seasonFaq(s)),
+    ],
+  };
+}
+
+export function seasonsIndexMeta(site: string): PageMeta {
+  const tr = t();
+  const x = tx();
+  const first = seasons[0].year;
+  const last = seasons[seasons.length - 1].year;
+  return {
+    path: '/seasons',
+    title: titled(x.meta.seasonsTitle(first, last)),
+    description: clip(x.meta.seasonsDesc(first, last)),
+    lastmod: data.updated,
+    priority: '0.5',
+    jsonLd: [crumbsLd(site, [{ name: tr.crumbs.home, path: '/' }, { name: x.crumbs.seasons, path: '/seasons' }])],
+  };
+}
+
+export function juniorsFaq(): FaqItem[] {
+  const tr = t();
+  const j = tx().juniors;
+  const f2 = juniors.filter((d) => d.series === 'F2');
+  const items: FaqItem[] = [];
+  if (f2.length) items.push({ q: j.juniorsQ(juniorSeason), a: j.juniorsA(tr.list(f2.map((d) => `${d.name} (${d.seriesTeam})`))) });
+  const rookies = gridDrivers.filter((d) => d.rookie);
+  if (rookies.length) items.push({ q: j.nextQ(data.nextSeason), a: j.nextA(tr.list(rookies.map((d) => d.name)), data.nextSeason) });
+  return items;
+}
+
+export function juniorsMeta(site: string): PageMeta {
+  const tr = t();
+  const x = tx();
+  return {
+    path: '/juniors',
+    title: titled(x.meta.juniorsTitle(juniorSeason)),
+    description: clip(x.meta.juniorsDesc(juniorSeason)),
+    lastmod: data.updated,
+    priority: '0.6',
+    jsonLd: [crumbsLd(site, [{ name: tr.crumbs.home, path: '/' }, { name: x.crumbs.juniors, path: '/juniors' }]), faqLd(juniorsFaq())],
+  };
+}
+
+export function latamFaq(): FaqItem[] {
+  const tr = t();
+  const l = tx().latam;
+  const ds = latamDrivers();
+  return [
+    {
+      q: l.whoQ(data.nextSeason),
+      a: `${tr.list(ds.map((d) => `${d.name} (${l.countries[d.nationality] ?? d.nationality}, ${tr.contractShort(d)})`))}.`,
+    },
+  ];
+}
+
+export function latamMeta(site: string): PageMeta {
+  const tr = t();
+  const x = tx();
+  return {
+    path: '/latin-america',
+    title: titled(x.meta.latamTitle(data.nextSeason)),
+    description: clip(x.meta.latamDesc(data.nextSeason, tr.list(latamDrivers().map((d) => d.name)))),
+    lastmod: data.updated,
+    priority: '0.6',
+    jsonLd: [crumbsLd(site, [{ name: tr.crumbs.home, path: '/' }, { name: x.crumbs.latam, path: '/latin-america' }]), faqLd(latamFaq())],
+  };
+}
