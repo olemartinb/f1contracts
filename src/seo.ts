@@ -4,6 +4,8 @@ import { changeText, href, noteOf, salaryOf, t } from './i18n';
 import { homeFaq, whenEnds, type FaqItem } from './faq';
 import { teamInfo } from './data/history';
 import { tx } from './i18n/extra';
+import { salaryOfDriver, salarySeason, salarySource } from './data/salaries';
+import { salaryMoney } from './money';
 
 /** FAQ items for a team's principal and power unit (src/data/teamInfo.json). */
 export function teamInfoFaq(tm: Team): FaqItem[] {
@@ -71,7 +73,11 @@ export function driverFaq(d: Driver): FaqItem[] {
     if (d.number) items.push({ q: f.numberQ(d.name), a: f.numberA(d.name, d.number, data.currentSeason) });
     const salary = salaryOf(d);
     if (salary) items.push({ q: salary.q, a: `${salary.a} ${f.sources}: ${salary.sources.map((x) => x.label).join(', ')}.` });
-    items.push({ q: f.salaryQ(d.name), a: f.salaryA(d.name, team) });
+    const pay = salaryOfDriver(d.id);
+    items.push({
+      q: f.salaryQ(d.name),
+      a: pay ? tx().salaries.driverA(d.name, salarySeason, salaryMoney(pay), salarySource.label) : f.salaryA(d.name, team),
+    });
   }
   const career = careerOf(d);
   items.push({

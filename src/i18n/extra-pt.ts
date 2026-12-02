@@ -2,8 +2,8 @@
 import type { ExtraDict } from './extra-en';
 
 const extra: ExtraDict = {
-  nav: { seasons: 'Temporadas anteriores', juniors: 'Pilotos de base', latam: 'Pilotos latino-americanos', former: 'Ex-pilotos' },
-  crumbs: { seasons: 'Temporadas', season: (y) => `F1 ${y}`, juniors: 'Pilotos de base', latam: 'América Latina', former: 'Ex-pilotos' },
+  nav: { seasons: 'Temporadas anteriores', juniors: 'Pilotos de base', latam: 'Pilotos latino-americanos', former: 'Ex-pilotos', salaries: 'Salários dos pilotos' },
+  crumbs: { seasons: 'Temporadas', season: (y) => `F1 ${y}`, juniors: 'Pilotos de base', latam: 'América Latina', former: 'Ex-pilotos', salaries: 'Salários' },
   season: {
     eyebrow: 'Arquivo de temporadas',
     h1: (y) => `F1 ${y}`,
@@ -115,6 +115,29 @@ const extra: ExtraDict = {
     indexLink: 'Ex-pilotos de F1 →',
     lastRaced: (y, team) => `Última corrida ${y}, ${team}`,
   },
+  salaries: {
+    eyebrow: 'Salários',
+    h1: 'Salários dos pilotos de F1',
+    h1b: (y) => `temporada ${y}`,
+    lede: (y) => `Quanto cada piloto de Fórmula 1 ganha em ${y}, segundo a imprensa. As equipes não divulgam salários, então são estimativas do salário-base, sem bônus, patrocinadores pessoais ou contratos publicitários.`,
+    money: (n) => `US$ ${n} milhões`,
+    colDriver: 'Piloto',
+    colTeam: 'Equipe',
+    colSalary: 'Salário-base',
+    colUntil: 'Contrato até',
+    source: 'Fonte',
+    forbesNote: (y, name, money) => `Com os bônus incluídos, a Forbes estimou que ${name} ganhou cerca de ${money} em ${y}.`,
+    driverA: (name, y, money, source) => `Segundo ${source}, o salário-base de ${name} em ${y} é de cerca de ${money}. As equipes não divulgam salários, então é uma estimativa, sem bônus nem patrocinadores pessoais.`,
+    link: 'Todos os salários da F1 →',
+    highestQ: (y) => `Quem é o piloto mais bem pago da F1 em ${y}?`,
+    highestA: (name, team, money, second, money2) => `${name} (${team}), com salário-base de cerca de ${money}, segundo a imprensa. Em seguida vem ${second}, com cerca de ${money2}.`,
+    totalQ: (y) => `Quanto os pilotos de F1 ganham juntos em ${y}?`,
+    totalA: (y, money, n) => `Cerca de ${money} em salários-base para os ${n} pilotos titulares de ${y}, sem contar os bônus.`,
+    bonusQ: 'Os bônus estão incluídos nesses salários?',
+    bonusA: 'Não. Os valores são os salários-base divulgados pela imprensa. Bônus por vitórias e pontos, patrocinadores pessoais e publicidade são à parte e, para os principais pilotos, somam milhões.',
+    lowestQ: (y) => `Quem é o piloto com o menor salário da F1 em ${y}?`,
+    lowestA: (names, money) => `${names}, com salários-base de ${money}, segundo a imprensa. Estreantes e pilotos jovens costumam ganhar menos.`,
+  },
   builder: {
     eyebrow: 'Seu palpite',
     h1: 'Monte o',
@@ -147,6 +170,8 @@ const extra: ExtraDict = {
     pastDesc: (name, first, last, teams, exit) => `${name} correu na Fórmula 1 de ${first} a ${last} por ${teams}. ${exit}`,
     formerTitle: (first) => `Ex-pilotos de F1 desde ${first}: o que fazem agora?`,
     formerDesc: (n, first, names) => `${n} pilotos que correram na F1 desde ${first} e deixaram o grid, incluindo ${names}: carreiras, saídas e o que fazem agora.`,
+    salariesTitle: (y) => `Salários dos pilotos de F1 ${y}: quanto ganha cada um`,
+    salariesDesc: (y, top) => `Salários-base de todos os pilotos de F1 em ${y}, do maior para o menor: ${top}. Com fontes, fim de contrato e o que não está incluído.`,
   },
 };
 

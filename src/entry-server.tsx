@@ -10,9 +10,10 @@ import { GridPage, OutOfContractPage } from './pages/GridPages';
 import { JuniorsPage, LatamPage, RumoursPage, SeasonPage, SeasonsIndex } from './pages/HistoryPages';
 import GridBuilderPage from './pages/GridBuilder';
 import { FormerDriversIndex, PastDriverPage } from './pages/PastPages';
+import { SalariesPage } from './pages/SalariesPage';
 import { pastDrivers } from './data/past';
 import { rumours, seasons } from './data/history';
-import { builderMeta, formerIndexMeta, juniorsMeta, latamMeta, pastMeta, rumoursMeta, seasonMeta, seasonsIndexMeta } from './seo-extra';
+import { builderMeta, formerIndexMeta, salariesMeta, juniorsMeta, latamMeta, pastMeta, rumoursMeta, seasonMeta, seasonsIndexMeta } from './seo-extra';
 import { adsense } from './config';
 import { changes, data, driverById, driverPath, teamById, teamPath } from './data';
 import { href, LANGS, missingTranslations, setLang, setPath, t, type Lang } from './i18n';
@@ -57,6 +58,7 @@ function pageDefs(): PageDef[] {
     { meta: driversIndexMeta, node: () => <DriversIndex /> },
     { meta: formerIndexMeta, node: () => <FormerDriversIndex /> },
     ...pastDrivers.map((p) => ({ meta: (s: string) => pastMeta(s, p), node: () => <PastDriverPage driver={p} /> })),
+    { meta: salariesMeta, node: () => <SalariesPage /> },
     { meta: teamsIndexMeta, node: () => <TeamsIndex /> },
     { meta: marketMeta, node: () => <MarketPage /> },
     { meta: gridMeta, node: () => <GridPage /> },
