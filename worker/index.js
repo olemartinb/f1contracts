@@ -51,7 +51,7 @@ export default {
     }
 
     // English-only pages have no language versions; send /es/privacy etc. to the English page.
-    const englishOnly = url.pathname.match(/^\/(es|pt|de|nl)(\/privacy)\/?$/);
+    const englishOnly = url.pathname.match(/^\/(es|pt|de|nl|it|fr)(\/privacy)\/?$/);
     if (englishOnly) {
       url.pathname = englishOnly[2];
       return Response.redirect(url.toString(), 301);

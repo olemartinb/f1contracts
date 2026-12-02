@@ -6,12 +6,16 @@ import es from './es';
 import pt from './pt';
 import de from './de';
 import nl from './nl';
+import it from './it';
+import fr from './fr';
 import esContent from './content/es.json';
 import ptContent from './content/pt.json';
 import deContent from './content/de.json';
 import nlContent from './content/nl.json';
+import itContent from './content/it.json';
+import frContent from './content/fr.json';
 
-export type Lang = 'en' | 'es' | 'pt' | 'de' | 'nl';
+export type Lang = 'en' | 'es' | 'pt' | 'de' | 'nl' | 'it' | 'fr';
 
 export const LANGS: { code: Lang; name: string }[] = [
   { code: 'en', name: 'English' },
@@ -19,16 +23,18 @@ export const LANGS: { code: Lang; name: string }[] = [
   { code: 'pt', name: 'Português' },
   { code: 'de', name: 'Deutsch' },
   { code: 'nl', name: 'Nederlands' },
+  { code: 'it', name: 'Italiano' },
+  { code: 'fr', name: 'Français' },
 ];
 
-const DICTS: Record<Lang, Dict> = { en, es, pt, de, nl };
+const DICTS: Record<Lang, Dict> = { en, es, pt, de, nl, it, fr };
 
 interface Content {
   notes: Record<string, string>;
   changes: Record<string, string>;
   salary?: Record<string, { q: string; a: string }>;
 }
-const CONTENT: Partial<Record<Lang, Content>> = { es: esContent, pt: ptContent, de: deContent, nl: nlContent };
+const CONTENT: Partial<Record<Lang, Content>> = { es: esContent, pt: ptContent, de: deContent, nl: nlContent, it: itContent, fr: frContent };
 
 let current: Lang = 'en';
 
