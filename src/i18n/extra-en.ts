@@ -6,6 +6,7 @@ const en = {
     juniors: 'Junior drivers',
     latam: 'Latin American drivers',
     former: 'Former drivers',
+    salaries: 'Driver salaries',
   },
   crumbs: {
     seasons: 'Seasons',
@@ -13,6 +14,7 @@ const en = {
     juniors: 'Junior drivers',
     latam: 'Latin America',
     former: 'Former drivers',
+    salaries: 'Salaries',
   },
   season: {
     eyebrow: 'Season archive',
@@ -131,6 +133,34 @@ const en = {
     indexLink: 'Former F1 drivers →',
     lastRaced: (y: number, team: string) => `Last raced ${y}, ${team}`,
   },
+  salaries: {
+    eyebrow: 'Driver pay',
+    h1: 'F1 driver salaries',
+    h1b: (y: number) => `${y} season`,
+    lede: (y: number) =>
+      `What each Formula 1 driver is reported to earn in ${y}. Teams do not publish salaries, so these are media estimates of the base salary, without bonuses, personal sponsors or endorsements.`,
+    money: (n: string) => `$${n} million`,
+    colDriver: 'Driver',
+    colTeam: 'Team',
+    colSalary: 'Base salary',
+    colUntil: 'Contract until',
+    source: 'Source',
+    forbesNote: (y: number, name: string, money: string) => `With bonuses included, Forbes estimated that ${name} earned about ${money} in ${y}.`,
+    driverA: (name: string, y: number, money: string, source: string) =>
+      `${name}'s base salary for ${y} is reported at about ${money} (${source}). Teams do not publish salaries, so this is an estimate, without bonuses or personal sponsors.`,
+    link: 'All F1 driver salaries →',
+    highestQ: (y: number) => `Who is the highest-paid F1 driver in ${y}?`,
+    highestA: (name: string, team: string, money: string, second: string, money2: string) =>
+      `${name} (${team}), with a reported base salary of about ${money}. Next is ${second} at about ${money2}.`,
+    totalQ: (y: number) => `How much do all F1 drivers earn together in ${y}?`,
+    totalA: (y: number, money: string, n: number) => `About ${money} in reported base salaries for the ${n} race drivers in ${y}, before bonuses.`,
+    bonusQ: 'Are bonuses included in these F1 salaries?',
+    bonusA:
+      'No. The figures are the reported base salaries. Win and points bonuses, personal sponsors and endorsements come on top, and for the top drivers they are worth millions.',
+    lowestQ: (y: number) => `Who is the lowest-paid F1 driver in ${y}?`,
+    lowestA: (names: string, money: string) =>
+      `${names}, with reported base salaries of ${money}. Rookies and young drivers usually earn the least.`,
+  },
   builder: {
     eyebrow: 'Your prediction',
     h1: 'Build the',
@@ -169,6 +199,9 @@ const en = {
     formerTitle: (first: number) => `Former F1 Drivers Since ${first}: Where Are They Now?`,
     formerDesc: (n: number, first: number, names: string) =>
       `${n} drivers who raced in F1 since ${first} and left the grid, including ${names}: careers, exits and what they do now.`,
+    salariesTitle: (y: number) => `F1 Driver Salaries ${y}: What Every Driver Earns`,
+    salariesDesc: (y: number, top: string) =>
+      `Reported base salaries of all F1 drivers in ${y}, from highest to lowest: ${top}. With sources, contract end dates and what is not included.`,
   },
 };
 

@@ -1,5 +1,5 @@
 // Page metadata and FAQs for the season archive, team facts, junior drivers and Latin America pages.
-import { data, gridDrivers } from './data';
+import { data, getTeam, gridDrivers } from './data';
 import {
   juniors,
   juniorSeason,
@@ -11,6 +11,8 @@ import {
   type Season,
 } from './data/history';
 import { lastTeam, pastDrivers, pastPath, pastSpan, pastTeams, pastUpdated, type PastDriver } from './data/past';
+import { salaries, salariesUpdated, salarySeason, salaryTotal } from './data/salaries';
+import { salaryMoney } from './money';
 import { pastText, rumourText, t } from './i18n';
 import { tx } from './i18n/extra';
 import type { FaqItem } from './faq';
@@ -207,5 +209,35 @@ export function formerIndexMeta(site: string): PageMeta {
     lastmod: pastUpdated,
     priority: '0.5',
     jsonLd: [crumbsLd(site, [{ name: tr.crumbs.home, path: '/' }, { name: x.crumbs.former, path: '/drivers/former' }])],
+  };
+}
+
+export function salariesFaq(): FaqItem[] {
+  const tr = t();
+  const s = tx().salaries;
+  const y = salarySeason;
+  if (salaries.length < 2) return [];
+  const [first, second] = salaries;
+  const low = salaries[salaries.length - 1];
+  const lowest = salaries.filter((r) => r.min === low.min && r.max === low.max);
+  return [
+    { q: s.highestQ(y), a: s.highestA(first.driver.name, getTeam(first.driver.team).name, salaryMoney(first), second.driver.name, salaryMoney(second)) },
+    { q: s.totalQ(y), a: s.totalA(y, salaryMoney({ min: salaryTotal }), salaries.length) },
+    { q: s.bonusQ, a: s.bonusA },
+    { q: s.lowestQ(y), a: s.lowestA(tr.list(lowest.map((r) => r.driver.name)), salaryMoney(low)) },
+  ];
+}
+
+export function salariesMeta(site: string): PageMeta {
+  const tr = t();
+  const x = tx();
+  const top = salaries.slice(0, 2).map((r) => `${r.driver.name} ${salaryMoney(r)}`);
+  return {
+    path: '/salaries',
+    title: titled(x.meta.salariesTitle(salarySeason)),
+    description: clip(x.meta.salariesDesc(salarySeason, tr.list(top))),
+    lastmod: salariesUpdated,
+    priority: '0.7',
+    jsonLd: [crumbsLd(site, [{ name: tr.crumbs.home, path: '/' }, { name: x.crumbs.salaries, path: '/salaries' }]), faqLd(salariesFaq())],
   };
 }

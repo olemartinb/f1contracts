@@ -1,0 +1,31 @@
+{
+  "_about": "Reported base salaries (US$ millions) for one season. Teams do not publish salaries: these are media estimates without bonuses, personal sponsors or endorsements. min/max: a range when the source gives one. Feeds /salaries and a salary question on each driver page. Update when a new full-grid estimate is published by a major outlet; never mix figures from different sources in one table.",
+  "season": 2026,
+  "updated": "2026-12-02",
+  "source": { "label": "RacingNews365, via NBC", "url": "https://www.nbcnewyork.com/news/sports/f1-driver-salaries-how-much-paid-2026-season/6472776/" },
+  "forbes": { "year": 2025, "driver": "max-verstappen", "amount": 76, "source": { "label": "Motorsport.com", "url": "https://www.motorsport.com/f1/news/highest-paid-f1-drivers-in-2025-max-verstappen-still-leads-as-lando-norris-chases/10783754/" } },
+  "drivers": [
+    { "id": "max-verstappen", "min": 70 },
+    { "id": "lewis-hamilton", "min": 60 },
+    { "id": "charles-leclerc", "min": 34 },
+    { "id": "george-russell", "min": 34 },
+    { "id": "lando-norris", "min": 30 },
+    { "id": "fernando-alonso", "min": 20 },
+    { "id": "carlos-sainz", "min": 13 },
+    { "id": "oscar-piastri", "min": 13 },
+    { "id": "alexander-albon", "min": 12 },
+    { "id": "pierre-gasly", "min": 12 },
+    { "id": "lance-stroll", "min": 12 },
+    { "id": "sergio-perez", "min": 8 },
+    { "id": "esteban-ocon", "min": 7 },
+    { "id": "nico-hulkenberg", "min": 7 },
+    { "id": "isack-hadjar", "min": 5 },
+    { "id": "valtteri-bottas", "min": 5 },
+    { "id": "gabriel-bortoleto", "min": 2 },
+    { "id": "kimi-antonelli", "min": 2 },
+    { "id": "oliver-bearman", "min": 1 },
+    { "id": "liam-lawson", "min": 1 },
+    { "id": "franco-colapinto", "min": 0.5, "max": 1 },
+    { "id": "arvid-lindblad", "min": 0.5, "max": 1 }
+  ]
+}

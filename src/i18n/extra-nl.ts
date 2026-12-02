@@ -2,8 +2,8 @@
 import type { ExtraDict } from './extra-en';
 
 const extra: ExtraDict = {
-  nav: { seasons: 'Eerdere seizoenen', juniors: 'Juniorcoureurs', latam: 'Latijns-Amerikaanse coureurs', former: 'Oud-coureurs' },
-  crumbs: { seasons: 'Seizoenen', season: (y) => `F1 ${y}`, juniors: 'Juniorcoureurs', latam: 'Latijns-Amerika', former: 'Oud-coureurs' },
+  nav: { seasons: 'Eerdere seizoenen', juniors: 'Juniorcoureurs', latam: 'Latijns-Amerikaanse coureurs', former: 'Oud-coureurs', salaries: 'Salarissen van coureurs' },
+  crumbs: { seasons: 'Seizoenen', season: (y) => `F1 ${y}`, juniors: 'Juniorcoureurs', latam: 'Latijns-Amerika', former: 'Oud-coureurs', salaries: 'Salarissen' },
   season: {
     eyebrow: 'Seizoensarchief',
     h1: (y) => `F1 ${y}`,
@@ -115,6 +115,29 @@ const extra: ExtraDict = {
     indexLink: 'Oud-F1-coureurs →',
     lastRaced: (y, team) => `Laatste race ${y}, ${team}`,
   },
+  salaries: {
+    eyebrow: 'Salarissen',
+    h1: 'Salarissen van F1-coureurs',
+    h1b: (y) => `seizoen ${y}`,
+    lede: (y) => `Wat elke Formule 1-coureur in ${y} volgens de media verdient. Teams maken salarissen niet bekend: dit zijn schattingen van het basissalaris, zonder bonussen, persoonlijke sponsors of reclamedeals.`,
+    money: (n) => `$${n} miljoen`,
+    colDriver: 'Coureur',
+    colTeam: 'Team',
+    colSalary: 'Basissalaris',
+    colUntil: 'Contract tot',
+    source: 'Bron',
+    forbesNote: (y, name, money) => `Inclusief bonussen schatte Forbes dat ${name} in ${y} zo'n ${money} verdiende.`,
+    driverA: (name, y, money, source) => `Volgens ${source} is het basissalaris van ${name} voor ${y} zo'n ${money}. Teams maken salarissen niet bekend, dus dit is een schatting, zonder bonussen of persoonlijke sponsors.`,
+    link: 'Alle F1-salarissen →',
+    highestQ: (y) => `Wie is de best betaalde F1-coureur in ${y}?`,
+    highestA: (name, team, money, second, money2) => `${name} (${team}), met een gemeld basissalaris van zo'n ${money}. Daarna volgt ${second} met zo'n ${money2}.`,
+    totalQ: (y) => `Hoeveel verdienen alle F1-coureurs samen in ${y}?`,
+    totalA: (y, money, n) => `Zo'n ${money} aan basissalarissen voor de ${n} vaste coureurs in ${y}, zonder bonussen.`,
+    bonusQ: 'Zijn bonussen inbegrepen in deze F1-salarissen?',
+    bonusA: 'Nee. Het gaat om de gemelde basissalarissen. Bonussen voor zeges en punten, persoonlijke sponsors en reclamedeals komen erbovenop en zijn voor de topcoureurs miljoenen waard.',
+    lowestQ: (y) => `Wie is de laagst betaalde F1-coureur in ${y}?`,
+    lowestA: (names, money) => `${names}, met een gemeld basissalaris van ${money}. Rookies en jonge coureurs verdienen meestal het minst.`,
+  },
   builder: {
     eyebrow: 'Jouw voorspelling',
     h1: 'Bouw de',
@@ -147,6 +170,8 @@ const extra: ExtraDict = {
     pastDesc: (name, first, last, teams, exit) => `${name} reed van ${first} tot ${last} in de Formule 1 voor ${teams}. ${exit}`,
     formerTitle: (first) => `Oud-F1-coureurs sinds ${first}: wat doen ze nu?`,
     formerDesc: (n, first, names) => `${n} coureurs die sinds ${first} in de F1 reden en de grid verlieten, onder wie ${names}: carrières, vertrek en wat ze nu doen.`,
+    salariesTitle: (y) => `F1-salarissen ${y}: wat elke coureur verdient`,
+    salariesDesc: (y, top) => `De gemelde basissalarissen van alle F1-coureurs in ${y}, van hoog naar laag: ${top}. Met bronnen, contracteinde en wat er niet in zit.`,
   },
 };
 

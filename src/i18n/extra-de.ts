@@ -2,8 +2,8 @@
 import type { ExtraDict } from './extra-en';
 
 const extra: ExtraDict = {
-  nav: { seasons: 'Frühere Saisons', juniors: 'Nachwuchsfahrer', latam: 'Lateinamerikanische Fahrer', former: 'Ehemalige Fahrer' },
-  crumbs: { seasons: 'Saisons', season: (y) => `F1 ${y}`, juniors: 'Nachwuchsfahrer', latam: 'Lateinamerika', former: 'Ehemalige Fahrer' },
+  nav: { seasons: 'Frühere Saisons', juniors: 'Nachwuchsfahrer', latam: 'Lateinamerikanische Fahrer', former: 'Ehemalige Fahrer', salaries: 'Fahrergehälter' },
+  crumbs: { seasons: 'Saisons', season: (y) => `F1 ${y}`, juniors: 'Nachwuchsfahrer', latam: 'Lateinamerika', former: 'Ehemalige Fahrer', salaries: 'Gehälter' },
   season: {
     eyebrow: 'Saisonarchiv',
     h1: (y) => `F1 ${y}`,
@@ -115,6 +115,29 @@ const extra: ExtraDict = {
     indexLink: 'Ehemalige F1-Fahrer →',
     lastRaced: (y, team) => `Zuletzt ${y}, ${team}`,
   },
+  salaries: {
+    eyebrow: 'Gehälter',
+    h1: 'Gehälter der F1-Fahrer',
+    h1b: (y) => `Saison ${y}`,
+    lede: (y) => `Was jeder Formel-1-Fahrer ${y} laut Medienberichten verdient. Die Teams veröffentlichen keine Gehälter: Es sind Schätzungen des Grundgehalts, ohne Prämien, persönliche Sponsoren oder Werbeverträge.`,
+    money: (n) => `${n} Mio. US-Dollar`,
+    colDriver: 'Fahrer',
+    colTeam: 'Team',
+    colSalary: 'Grundgehalt',
+    colUntil: 'Vertrag bis',
+    source: 'Quelle',
+    forbesNote: (y, name, money) => `Mit Prämien schätzte Forbes, dass ${name} ${y} rund ${money} verdient hat.`,
+    driverA: (name, y, money, source) => `Laut ${source} liegt das Grundgehalt von ${name} für ${y} bei rund ${money}. Die Teams veröffentlichen keine Gehälter, es ist also eine Schätzung, ohne Prämien oder persönliche Sponsoren.`,
+    link: 'Alle F1-Gehälter →',
+    highestQ: (y) => `Wer ist ${y} der bestbezahlte F1-Fahrer?`,
+    highestA: (name, team, money, second, money2) => `${name} (${team}), mit einem berichteten Grundgehalt von rund ${money}. Dahinter folgt ${second} mit rund ${money2}.`,
+    totalQ: (y) => `Wie viel verdienen alle F1-Fahrer ${y} zusammen?`,
+    totalA: (y, money, n) => `Rund ${money} an Grundgehältern für die ${n} Stammfahrer ${y}, ohne Prämien.`,
+    bonusQ: 'Sind Prämien in diesen F1-Gehältern enthalten?',
+    bonusA: 'Nein. Die Zahlen sind die berichteten Grundgehälter. Sieg- und Punkteprämien, persönliche Sponsoren und Werbeverträge kommen dazu und bringen den Topfahrern Millionen.',
+    lowestQ: (y) => `Wer ist ${y} der am schlechtesten bezahlte F1-Fahrer?`,
+    lowestA: (names, money) => `${names}, mit einem berichteten Grundgehalt von ${money}. Rookies und junge Fahrer verdienen meist am wenigsten.`,
+  },
   builder: {
     eyebrow: 'Dein Tipp',
     h1: 'Bau das',
@@ -147,6 +170,8 @@ const extra: ExtraDict = {
     pastDesc: (name, first, last, teams, exit) => `${name} fuhr von ${first} bis ${last} in der Formel 1 für ${teams}. ${exit}`,
     formerTitle: (first) => `Ehemalige F1-Fahrer seit ${first}: Was machen sie heute?`,
     formerDesc: (n, first, names) => `${n} Fahrer, die seit ${first} in der F1 gefahren sind und das Startfeld verlassen haben, darunter ${names}: Karrieren, Abschiede und was sie heute machen.`,
+    salariesTitle: (y) => `F1-Gehälter ${y}: Was jeder Fahrer verdient`,
+    salariesDesc: (y, top) => `Die berichteten Grundgehälter aller F1-Fahrer ${y}, vom höchsten zum niedrigsten: ${top}. Mit Quellen, Vertragsende und was nicht enthalten ist.`,
   },
 };
 
