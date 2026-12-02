@@ -104,6 +104,8 @@ export function SiteFooter() {
             <li><a className="hover:text-paint" href={href('/drivers')}>{f.allDrivers}</a></li>
             <li><a className="hover:text-paint" href={href('/teams')}>{f.allTeams}</a></li>
             <li><a className="hover:text-paint" href={href('/changes')}>{f.changes}</a></li>
+            <li><a className="hover:text-paint" href={href('/rumours')}>{tx().rumours.h1}</a></li>
+            <li><a className="hover:text-paint" href={href('/grid-builder')}>{tx().builder.cta(data.nextSeason + 1).replace(' →', '')}</a></li>
             <li><a className="hover:text-paint" href={href('/seasons')}>{tx().nav.seasons}</a></li>
             <li><a className="hover:text-paint" href={href('/juniors')}>{tx().nav.juniors}</a></li>
             <li><a className="hover:text-paint" href={href('/latin-america')}>{tx().nav.latam}</a></li>

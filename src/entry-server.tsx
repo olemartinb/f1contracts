@@ -6,9 +6,10 @@ import DriverPage from './pages/DriverPage';
 import { ChangesPage, DriversIndex, TeamPage, TeamsIndex } from './pages/OtherPages';
 import MarketPage from './pages/MarketPage';
 import { GridPage, OutOfContractPage } from './pages/GridPages';
-import { JuniorsPage, LatamPage, SeasonPage, SeasonsIndex } from './pages/HistoryPages';
-import { seasons } from './data/history';
-import { juniorsMeta, latamMeta, seasonMeta, seasonsIndexMeta } from './seo-extra';
+import { JuniorsPage, LatamPage, RumoursPage, SeasonPage, SeasonsIndex } from './pages/HistoryPages';
+import GridBuilderPage from './pages/GridBuilder';
+import { rumours, seasons } from './data/history';
+import { builderMeta, juniorsMeta, latamMeta, rumoursMeta, seasonMeta, seasonsIndexMeta } from './seo-extra';
 import { adsense } from './config';
 import { changes, data, driverById, driverPath, teamById, teamPath } from './data';
 import { href, LANGS, missingTranslations, setLang, setPath, t, type Lang } from './i18n';
@@ -34,19 +35,20 @@ export interface RenderedPage extends PageMeta {
   /** Final URL path including the language prefix. */
   url: string;
   html: string;
-  /** Only the home page is interactive; the rest ship as plain HTML. */
-  hydrate: boolean;
+  /** Client app for interactive pages (home, grid builder); the rest ship as plain HTML. */
+  hydrate: 'home' | 'builder' | false;
   /** English paths of translated versions (all languages), or none for English-only pages. */
   translated: boolean;
 }
 
 const html = (node: React.ReactNode) => renderToString(<StrictMode>{node}</StrictMode>);
 
-type PageDef = { meta: (site: string) => PageMeta; node: () => React.ReactNode; hydrate?: boolean };
+/** Pages with a client app name are hydrated in the browser by src/main.tsx. */
+type PageDef = { meta: (site: string) => PageMeta; node: () => React.ReactNode; hydrate?: 'home' | 'builder' };
 
 function pageDefs(): PageDef[] {
   return [
-    { meta: homeMeta, node: () => <App />, hydrate: true },
+    { meta: homeMeta, node: () => <App />, hydrate: 'home' },
     ...data.drivers.map((d) => ({ meta: (s: string) => driverMeta(s, d), node: () => <DriverPage driver={d} /> })),
     ...data.teams.map((tm) => ({ meta: (s: string) => teamMeta(s, tm), node: () => <TeamPage team={tm} /> })),
     { meta: driversIndexMeta, node: () => <DriversIndex /> },
@@ -59,6 +61,8 @@ function pageDefs(): PageDef[] {
     ...seasons.map((se) => ({ meta: (s: string) => seasonMeta(s, se), node: () => <SeasonPage season={se} /> })),
     { meta: juniorsMeta, node: () => <JuniorsPage /> },
     { meta: latamMeta, node: () => <LatamPage /> },
+    { meta: rumoursMeta, node: () => <RumoursPage /> },
+    { meta: builderMeta, node: () => <GridBuilderPage />, hydrate: 'builder' },
   ];
 }
 
@@ -67,7 +71,7 @@ function renderIn(lang: Lang, def: PageDef, site: string, translated: boolean): 
   const meta = def.meta(site);
   // The language switcher links to this page in each language; English-only pages link to each language's home page.
   setPath(translated ? meta.path : '/');
-  return { ...meta, lang, url: href(meta.path), html: html(def.node()), hydrate: !!def.hydrate, translated };
+  return { ...meta, lang, url: href(meta.path), html: html(def.node()), hydrate: def.hydrate ?? false, translated };
 }
 
 export function pages(site: string): RenderedPage[] {
@@ -85,7 +89,7 @@ export const htmlLang = (lang: Lang) => {
   return locale;
 };
 
-export const missing = () => missingTranslations(data.drivers, changes);
+export const missing = () => missingTranslations(data.drivers, changes, rumours.map((r) => r.id));
 
 /** Items for the /changes.xml RSS feed (English), newest first. */
 export function feedItems(site: string) {

@@ -2,6 +2,7 @@
 import seasonsJson from './seasons.json';
 import teamInfoJson from './teamInfo.json';
 import juniorsJson from './juniors.json';
+import rumoursJson from './rumours.json';
 import { data, gridDrivers, type Driver } from './index';
 
 export interface SeasonTeam {
@@ -83,3 +84,18 @@ export const graduated = juniorsJson.graduated
 
 export const LATAM = ['MEX', 'ARG', 'BRA'];
 export const latamDrivers = () => gridDrivers.filter((d) => LATAM.includes(d.nationality));
+
+export interface Rumour {
+  id: string;
+  date: string;
+  driver: string;
+  driverId?: string;
+  to: string | null;
+  year: number;
+  status: 'rumour' | 'denied' | 'cooled' | 'confirmed';
+  text: string;
+  sources: { label: string; url: string }[];
+}
+/** Driver market rumours, newest first (src/data/rumours.json). */
+export const rumours = ([...rumoursJson.rumours] as Rumour[]).sort((a, b) => b.date.localeCompare(a.date));
+export const rumoursFor = (driverId: string) => rumours.filter((r) => r.driverId === driverId);

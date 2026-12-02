@@ -85,7 +85,10 @@ for (const page of all) {
     ...shared,
   ];
   let out = base
-    .replace(/<html lang="[^"]*">/, `<html lang="${htmlLang(page.lang)}" data-lang="${page.lang}">`)
+    .replace(
+      /<html lang="[^"]*">/,
+      `<html lang="${htmlLang(page.lang)}" data-lang="${page.lang}"${page.hydrate ? ` data-app="${page.hydrate}"` : ''}>`,
+    )
     .replace('<!--seo-head-->', head.join('\n    '))
     .replace('<!--app-html-->', page.html);
   if (!page.hydrate) out = out.replace(appScript, '');

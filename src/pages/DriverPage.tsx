@@ -1,4 +1,7 @@
 import { ArrowUpRight, Plus } from 'lucide-react';
+import { rumoursFor } from '../data/history';
+import { tx } from '../i18n/extra';
+import { RumourList } from './HistoryPages';
 import { careerOf, changesFor, data, driverPath, driverUpdated, getTeam, gridDrivers, stintYears, teamPath, type Change, type Driver } from '../data';
 import { changeText, formatChangeDate, formatDate, href, noteOf, t } from '../i18n';
 import { Flag, Meter } from '../components/Grid';
@@ -144,6 +147,18 @@ export default function DriverPage({ driver: d }: { driver: Driver }) {
         <>
           <H2>{dr.newsTitle}</H2>
           <NewsList items={history} />
+        </>
+      )}
+
+      {rumoursFor(d.id).length > 0 && (
+        <>
+          <H2>{tx().rumours.driverTitle}</H2>
+          <RumourList items={rumoursFor(d.id)} />
+          <p className="mt-4">
+            <a href={href('/rumours')} className="font-semibold text-flag hover:underline">
+              {tx().rumours.seeAll}
+            </a>
+          </p>
         </>
       )}
 

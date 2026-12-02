@@ -85,6 +85,36 @@ const en = {
     whoQ: (y: number) => `Which Latin American drivers are in F1 in ${y}?`,
     countryQ: (country: string, y: number) => `Which drivers from ${country} are in F1 in ${y}?`,
   },
+  rumours: {
+    eyebrow: 'Silly season',
+    h1: 'F1 rumours',
+    h1b: (y: number) => `${y} driver market`,
+    lede: (y: number) =>
+      `Driver market rumours for ${y} and beyond, each with its sources and status. Rumours are not facts: the contract pages only change when a deal is confirmed.`,
+    status: { rumour: 'Rumour', denied: 'Denied', cooled: 'Cooled', confirmed: 'Confirmed' } as Record<string, string>,
+    statusHelp: 'Rumour: reported, not confirmed. Denied: the driver or team said no. Cooled: overtaken by events. Confirmed: it became a deal.',
+    title: (driver: string, to: string | null, y: number) => (to ? `${driver} → ${to} (${y})` : `${driver} (${y})`),
+    q: (driver: string, to: string, y: number) => `Is ${driver} moving to ${to} in ${y}?`,
+    latestQ: (y: number) => `What are the latest F1 driver market rumours for ${y}?`,
+    driverTitle: 'Rumours',
+    seeAll: 'All F1 rumours →',
+  },
+  builder: {
+    eyebrow: 'Your prediction',
+    h1: 'Build the',
+    h1b: (y: number) => `${y} F1 grid`,
+    lede: (y: number) =>
+      `Tap a driver, then tap a seat. Drivers already signed for ${y} start in their seats. Change anything you like.`,
+    pool: 'Drivers',
+    empty: 'Empty seat',
+    pick: (name: string) => `Now tap a seat for ${name}`,
+    reset: 'Start again',
+    signed: (y: number) => `Signed for ${y}`,
+    others: 'Other drivers',
+    juniors: 'Juniors and reserves',
+    noscript: 'The grid builder needs JavaScript. Without it you see the drivers already signed for each seat.',
+    cta: (y: number) => `Build your own ${y} grid →`,
+  },
   meta: {
     seasonTitle: (y: number) => `F1 ${y} Drivers and Teams: Full Line-up and Champion`,
     seasonDesc: (y: number, n: number, champ: string) =>
@@ -97,6 +127,10 @@ const en = {
       `Ferrari, Red Bull, Audi and other F1 academy drivers for ${y}: who races in F2, F3 and F1 Academy, and who is next for a race seat.`,
     latamTitle: (y: number) => `Latin American F1 Drivers ${y}: Contracts and Careers`,
     latamDesc: (y: number, names: string) => `Every Latin American driver in Formula 1 in ${y}: ${names}. Contracts, teams and careers.`,
+    rumoursTitle: (y: number) => `F1 ${y} Driver Market Rumours: Who Could Move, With Sources`,
+    rumoursDesc: (y: number, names: string) => `The latest F1 driver market rumours for ${y}: ${names}. Each rumour with its sources and whether it was denied or confirmed.`,
+    builderTitle: (y: number) => `Build Your ${y} F1 Grid: Predict Every Seat`,
+    builderDesc: (y: number) => `Make your own ${y} Formula 1 grid prediction: put every driver in a seat for next season.`,
   },
 };
 

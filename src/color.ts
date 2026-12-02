@@ -31,3 +31,9 @@ export function textColor(color: string): string {
   cache.set(color, result);
   return result;
 }
+
+/** Black or white, whichever reads better on a solid team-colour background. */
+export function inkOn(color: string): string {
+  const rgb = [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16));
+  return contrast(rgb, [0, 0, 0]) >= contrast(rgb, [255, 255, 255]) ? '#111111' : '#ffffff';
+}
