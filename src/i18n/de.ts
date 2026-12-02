@@ -183,6 +183,8 @@ const de: Dict = {
     gridTeamsA: (teams: number, drivers: number, y: number) => `${teams} Teams und ${drivers} Fahrer sind für die Saison ${y} bestätigt.`,
     gridRookiesQ: (y: number) => `Wer sind die Rookies im F1-Startfeld ${y}?`,
     gridRookiesNone: (y: number) => `Für ${y} ist noch kein Rookie bestätigt.`,
+    newTeamsQ: (y: number) => `Gibt es ${y} neue Teams in der Formel 1?`,
+    newTeamsA: (y: number, n: number) => `Für ${y} ist kein neues Team bestätigt. Das Feld bleibt bei ${n} Teams wie 2026, als Cadillac als 11. Team dazukam und Audi Sauber übernahm.`,
   },
 
   driver: {
@@ -293,7 +295,7 @@ const de: Dict = {
     changesDesc: (items: string) => `Alle Änderungen an F1-Fahrerverträgen, die neuesten zuerst: ${items}.`,
     driversTitle: (y: number) => `Alle F1-Fahrer und ihre Verträge (${y})`,
     driversDesc: (n: number, y: number) => `Vertragsende aller ${n} Fahrer im F1-Startfeld ${y}, von A bis Z, mit Optionen und Quellen.`,
-    teamsTitle: (y: number) => `Formel 1 Teams ${y}: Fahrer und Verträge`,
+    teamsTitle: (y: number) => `Formel 1 Teams ${y}: alle Teams und Fahrer`,
     teamsDesc: (n: number, y: number) => `Alle ${n} Formel-1-Teams ${y}, ihre Fahrer und wann jeder Vertrag endet.`,
     marketTitle: (y2: number, y: number) => `Formel 1 Fahrermarkt ${y2}: alle Fahrer ohne Vertrag nach ${y}`,
     marketDesc: (n: number, y: number, names: string, y2: number) =>

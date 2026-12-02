@@ -183,6 +183,8 @@ const nl: Dict = {
     gridTeamsA: (teams: number, drivers: number, y: number) => `${teams} teams en ${drivers} coureurs zijn bevestigd voor het seizoen ${y}.`,
     gridRookiesQ: (y: number) => `Wie zijn de rookies op de F1-grid van ${y}?`,
     gridRookiesNone: (y: number) => `Er is nog geen rookie bevestigd voor ${y}.`,
+    newTeamsQ: (y: number) => `Komen er in ${y} nieuwe teams in de Formule 1?`,
+    newTeamsA: (y: number, n: number) => `Voor ${y} is geen nieuw team bevestigd. Het veld blijft op ${n} teams, net als in 2026, toen Cadillac als 11e team instapte en Audi Sauber overnam.`,
   },
 
   driver: {
@@ -293,7 +295,7 @@ const nl: Dict = {
     changesDesc: (items: string) => `Elke wijziging in F1-coureurscontracten, de nieuwste eerst: ${items}.`,
     driversTitle: (y: number) => `Alle F1-coureurs en hun contracten (${y})`,
     driversDesc: (n: number, y: number) => `Einde contract van alle ${n} coureurs op de F1-grid van ${y}, van A tot Z, met opties en bronnen.`,
-    teamsTitle: (y: number) => `Formule 1 teams ${y}: line-ups en contracten`,
+    teamsTitle: (y: number) => `Formule 1 teams ${y}: alle teams en coureurs`,
     teamsDesc: (n: number, y: number) => `Alle ${n} Formule 1-teams in ${y}, hun coureurs en wanneer elk contract afloopt.`,
     marketTitle: (y2: number, y: number) => `Formule 1 rijdersmarkt ${y2}: alle coureurs zonder contract na ${y}`,
     marketDesc: (n: number, y: number, names: string, y2: number) =>
