@@ -96,6 +96,7 @@ export function gridFaq(): FaqItem[] {
   const rookies = gridDrivers.filter((d) => d.rookie);
   return [
     { q: f.gridTeamsQ(y), a: f.gridTeamsA(data.teams.length, gridDrivers.length, y) },
+    { q: f.newTeamsQ(y), a: f.newTeamsA(y, data.teams.length) },
     {
       q: f.gridRookiesQ(y),
       a: rookies.length ? `${tr.list(rookies.map((d) => `${d.name} (${getTeam(d.team).name})`))}.` : f.gridRookiesNone(y),
@@ -104,6 +105,15 @@ export function gridFaq(): FaqItem[] {
       q: f.leavingQ(data.currentSeason),
       a: leavingDrivers.length ? leavingDrivers.map((d) => `${d.name}: ${noteOf(d)}`).join(' ') : f.noLeaving(data.currentSeason),
     },
+  ];
+}
+
+export function teamsIndexFaq(): FaqItem[] {
+  const f = t().faq;
+  const y = data.nextSeason;
+  return [
+    { q: f.newTeamsQ(y), a: f.newTeamsA(y, data.teams.length) },
+    { q: f.gridTeamsQ(y), a: f.gridTeamsA(data.teams.length, gridDrivers.length, y) },
   ];
 }
 
@@ -283,6 +293,7 @@ export function teamsIndexMeta(site: string): PageMeta {
         { name: tr.crumbs.home, path: '/' },
         { name: tr.crumbs.teams, path: '/teams' },
       ]),
+      faqLd(teamsIndexFaq()),
     ],
   };
 }

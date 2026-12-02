@@ -183,6 +183,8 @@ const pt: Dict = {
     gridTeamsA: (teams: number, drivers: number, y: number) => `${teams} equipes e ${drivers} pilotos estão confirmados para a temporada ${y}.`,
     gridRookiesQ: (y: number) => `Quem são os estreantes do grid da F1 de ${y}?`,
     gridRookiesNone: (y: number) => `Nenhum estreante foi confirmado para ${y} ainda.`,
+    newTeamsQ: (y: number) => `Há equipes novas na F1 em ${y}?`,
+    newTeamsA: (y: number, n: number) => `Nenhuma equipe nova foi confirmada para ${y}. O grid continua com ${n} equipes, como em 2026, quando a Cadillac entrou como 11ª equipe e a Audi assumiu a Sauber.`,
   },
 
   driver: {
@@ -293,7 +295,7 @@ const pt: Dict = {
     changesDesc: (items: string) => `Todas as mudanças de contratos de pilotos de F1, das mais recentes: ${items}.`,
     driversTitle: (y: number) => `Todos os pilotos de F1 e seus contratos (${y})`,
     driversDesc: (n: number, y: number) => `Fim de contrato dos ${n} pilotos do grid da F1 de ${y}, de A a Z, com opções e fontes.`,
-    teamsTitle: (y: number) => `Equipes da F1 ${y}: duplas e contratos`,
+    teamsTitle: (y: number) => `Equipes da F1 ${y}: todas as equipes e pilotos`,
     teamsDesc: (n: number, y: number) => `As ${n} equipes da Fórmula 1 em ${y}, seus pilotos e quando termina cada contrato.`,
     marketTitle: (y2: number, y: number) => `Mercado de pilotos da F1 ${y2}: todos sem contrato após ${y}`,
     marketDesc: (n: number, y: number, names: string, y2: number) =>

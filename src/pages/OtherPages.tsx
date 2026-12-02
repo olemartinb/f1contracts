@@ -15,7 +15,7 @@ import {
 import { changeText, formatChangeDate, href, t } from '../i18n';
 import { DriverCard } from '../components/DriverCard';
 import { Eyebrow, H2, Page, PageTitle } from '../components/Shell';
-import { teamFaq } from '../seo';
+import { teamFaq, teamsIndexFaq } from '../seo';
 import { Faq, NewsList } from './DriverPage';
 
 const lede = 'mt-6 max-w-2xl text-lg leading-relaxed text-muted';
@@ -101,6 +101,7 @@ export function TeamsIndex() {
           </a>
         ))}
       </div>
+      <Faq items={teamsIndexFaq()} />
     </Page>
   );
 }
