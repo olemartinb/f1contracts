@@ -289,7 +289,7 @@ const pt: Dict = {
     driverTitle: (d: Driver, team: string) =>
       d.status === 'leaving'
         ? `Contrato de ${d.name}: sai da ${team} após ${d.contractEnd}`
-        : `Contrato de ${d.name}: ${team} ${pt.contractShort(d)}`,
+        : `${d.salary ? 'Contrato e salário' : 'Contrato'} de ${d.name}: ${team} ${pt.contractShort(d)}`,
     driverDesc: (d: Driver, team: string, note: string) =>
       d.status === 'leaving'
         ? `${d.name} deixa a ${team} após a temporada ${d.contractEnd}. ${note}`
@@ -300,12 +300,12 @@ const pt: Dict = {
     changesDesc: (items: string) => `Todas as mudanças de contratos de pilotos de F1, das mais recentes: ${items}.`,
     driversTitle: (y: number) => `Todos os pilotos de F1 e seus contratos (${y})`,
     driversDesc: (n: number, y: number) => `Fim de contrato dos ${n} pilotos do grid da F1 de ${y}, de A a Z, com opções e fontes.`,
-    teamsTitle: (y: number) => `Equipes da F1 ${y}: todas as equipes e pilotos`,
+    teamsTitle: (y: number, n: number, m: number) => `Equipes da F1 ${y}: as ${n} equipes e ${m} pilotos, com contratos`,
     teamsDesc: (n: number, y: number) => `As ${n} equipes da Fórmula 1 em ${y}, seus pilotos e quando termina cada contrato.`,
     marketTitle: (y2: number, y: number) => `Mercado de pilotos da F1 ${y2}: todos sem contrato após ${y}`,
     marketDesc: (n: number, y: number, names: string, y2: number) =>
       `${n} pilotos de F1 ficam sem contrato após ${y}, entre eles ${names}. Quem fica livre, quem já assinou para ${y2} e as opções a acompanhar.`,
-    gridTitle: (y: number) => `Grid da F1 ${y}: todas as equipes e pilotos confirmados`,
+    gridTitle: (y: number, n: number, m: number) => `Grid da F1 ${y}: os ${m} pilotos e ${n} equipes confirmados`,
     gridDesc: (y: number, n: number) => `O grid completo da Fórmula 1 em ${y}: os ${n} pilotos por equipe, números, estreantes e o fim de cada contrato.`,
     oocTitle: (y: number) => `Pilotos de F1 sem contrato após ${y}`,
     oocDesc: (n: number, y: number, names: string) => `${n} piloto${n === 1 ? '' : 's'} de F1 com contrato até ${y}: ${names}. Com opções e fontes.`,

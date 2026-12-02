@@ -289,7 +289,7 @@ const it: Dict = {
     driverTitle: (d: Driver, team: string) =>
       d.status === 'leaving'
         ? `Contratto di ${d.name}: lascia ${team} dopo il ${d.contractEnd}`
-        : `Contratto di ${d.name}: ${team} ${it.contractShort(d)}`,
+        : `${d.salary ? 'Contratto e stipendio' : 'Contratto'} di ${d.name}: ${team} ${it.contractShort(d)}`,
     driverDesc: (d: Driver, team: string, note: string) =>
       d.status === 'leaving'
         ? `${d.name} lascia ${team} dopo la stagione ${d.contractEnd}. ${note}`
@@ -300,12 +300,12 @@ const it: Dict = {
     changesDesc: (items: string) => `Tutti i cambi di contratto dei piloti di F1, dal più recente: ${items}.`,
     driversTitle: (y: number) => `Tutti i piloti di F1 e i loro contratti (${y})`,
     driversDesc: (n: number, y: number) => `Scadenza del contratto dei ${n} piloti della griglia di F1 ${y}, dalla A alla Z, con opzioni e fonti.`,
-    teamsTitle: (y: number) => `Team di F1 ${y}: tutti i team e i piloti`,
+    teamsTitle: (y: number, n: number, m: number) => `Team di F1 ${y}: tutti gli ${n} team e i ${m} piloti, con contratti`,
     teamsDesc: (n: number, y: number) => `I ${n} team di Formula 1 del ${y}, i loro piloti e quando scade ogni contratto.`,
     marketTitle: (y2: number, y: number) => `Mercato piloti F1 ${y2}: tutti i piloti senza contratto dopo il ${y}`,
     marketDesc: (n: number, y: number, names: string, y2: number) =>
       `${n} piloti di F1 restano senza contratto dopo il ${y}, tra cui ${names}. Chi è libero, chi ha già firmato per il ${y2} e le opzioni da seguire.`,
-    gridTitle: (y: number) => `Griglia di F1 ${y}: tutti i team e i piloti confermati`,
+    gridTitle: (y: number, n: number, m: number) => `Griglia di F1 ${y}: tutti i ${m} piloti e gli ${n} team confermati`,
     gridDesc: (y: number, n: number) => `La griglia completa di Formula 1 ${y}: i ${n} piloti per team, numeri, esordienti e scadenza di ogni contratto.`,
     oocTitle: (y: number) => `Piloti di F1 senza contratto dopo il ${y}`,
     oocDesc: (n: number, y: number, names: string) => `${n} pilot${n === 1 ? 'a' : 'i'} di F1 con contratto fino al ${y}: ${names}. Con opzioni e fonti.`,

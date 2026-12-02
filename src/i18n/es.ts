@@ -289,7 +289,7 @@ const es: Dict = {
     driverTitle: (d: Driver, team: string) =>
       d.status === 'leaving'
         ? `Contrato de ${d.name}: deja ${team} tras ${d.contractEnd}`
-        : `Contrato de ${d.name}: ${team} ${es.contractShort(d)}`,
+        : `${d.salary ? 'Contrato y salario' : 'Contrato'} de ${d.name}: ${team} ${es.contractShort(d)}`,
     driverDesc: (d: Driver, team: string, note: string) =>
       d.status === 'leaving'
         ? `${d.name} deja ${team} tras la temporada ${d.contractEnd}. ${note}`
@@ -300,12 +300,12 @@ const es: Dict = {
     changesDesc: (items: string) => `Todos los cambios de contratos de pilotos de F1, del más reciente: ${items}.`,
     driversTitle: (y: number) => `Todos los pilotos de F1 y sus contratos (${y})`,
     driversDesc: (n: number, y: number) => `Fin de contrato de los ${n} pilotos de la parrilla de F1 ${y}, de la A a la Z, con opciones y fuentes.`,
-    teamsTitle: (y: number) => `Equipos de F1 ${y}: todos los equipos y pilotos`,
+    teamsTitle: (y: number, n: number, m: number) => `Equipos de F1 ${y}: los ${n} equipos y ${m} pilotos, con contratos`,
     teamsDesc: (n: number, y: number) => `Los ${n} equipos de Fórmula 1 de ${y}, sus pilotos y cuándo termina cada contrato.`,
     marketTitle: (y2: number, y: number) => `Mercado de pilotos de F1 ${y2}: todos los pilotos sin contrato tras ${y}`,
     marketDesc: (n: number, y: number, names: string, y2: number) =>
       `${n} pilotos de F1 se quedan sin contrato tras ${y}, entre ellos ${names}. Quién queda libre, quién ya firmó para ${y2} y las opciones a seguir.`,
-    gridTitle: (y: number) => `Parrilla de F1 ${y}: todos los equipos y pilotos confirmados`,
+    gridTitle: (y: number, n: number, m: number) => `Parrilla de F1 ${y}: los ${m} pilotos y ${n} equipos confirmados`,
     gridDesc: (y: number, n: number) => `La parrilla completa de Fórmula 1 ${y}: los ${n} pilotos por equipo, dorsales, novatos y el fin de cada contrato.`,
     oocTitle: (y: number) => `Pilotos de F1 sin contrato tras ${y}`,
     oocDesc: (n: number, y: number, names: string) => `${n} piloto${n === 1 ? '' : 's'} de F1 con contrato hasta ${y}: ${names}. Con opciones y fuentes.`,
