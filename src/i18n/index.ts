@@ -2,18 +2,6 @@
 // current language is a module-level setting rather than React context.
 import type { Change, Driver } from '../data';
 import en, { type Dict } from './en';
-import es from './es';
-import pt from './pt';
-import de from './de';
-import nl from './nl';
-import it from './it';
-import fr from './fr';
-import esContent from './content/es.json';
-import ptContent from './content/pt.json';
-import deContent from './content/de.json';
-import nlContent from './content/nl.json';
-import itContent from './content/it.json';
-import frContent from './content/fr.json';
 
 export type Lang = 'en' | 'es' | 'pt' | 'de' | 'nl' | 'it' | 'fr';
 
@@ -27,15 +15,22 @@ export const LANGS: { code: Lang; name: string }[] = [
   { code: 'fr', name: 'Français' },
 ];
 
-const DICTS: Record<Lang, Dict> = { en, es, pt, de, nl, it, fr };
+// English is built in. Other languages are registered from src/i18n/packs: all of them when
+// pre-rendering (packs/all.ts), only the page's language in the browser (packs/load.ts).
+const DICTS: Partial<Record<Lang, Dict>> = { en };
 
-interface Content {
+export interface Content {
   notes: Record<string, string>;
   changes: Record<string, string>;
   salary?: Record<string, { q: string; a: string }>;
   rumours?: Record<string, string>;
 }
-const CONTENT: Partial<Record<Lang, Content>> = { es: esContent, pt: ptContent, de: deContent, nl: nlContent, it: itContent, fr: frContent };
+const CONTENT: Partial<Record<Lang, Content>> = {};
+
+export function registerLang(l: Lang, dict: Dict, content: Content) {
+  DICTS[l] = dict;
+  CONTENT[l] = content;
+}
 
 let current: Lang = 'en';
 
@@ -44,7 +39,7 @@ export function setLang(lang: Lang) {
   current = lang;
 }
 export const lang = () => current;
-export const t = () => DICTS[current];
+export const t = () => DICTS[current] ?? en;
 
 /** Prefix a site path with the current language: "/drivers/x" -> "/es/drivers/x", "/#grid" -> "/es#grid". */
 export function href(path: string, to: Lang = current) {
