@@ -1,3 +1,4 @@
+import careersJson from './careers.json';
 import changesRaw from './changes.json';
 import raw from './f1data.json';
 
@@ -8,6 +9,13 @@ export interface Team {
   id: string;
   name: string;
   color: string;
+}
+
+export interface Stint {
+  team: string;
+  from: number;
+  to: number;
+  standIn?: boolean;
 }
 
 export interface Driver {
@@ -90,3 +98,8 @@ export const changesFor = (driverId: string) =>
 
 /** When a driver's entry was last updated, falling back to the data file's date. */
 export const driverUpdated = (d: Driver) => d.updated ?? data.updated;
+
+const careers = careersJson as unknown as Record<string, Stint[]>;
+/** Teams and seasons a driver has raced for, oldest first (src/data/careers.json). */
+export const careerOf = (d: Driver): Stint[] => careers[d.id] ?? [];
+export const stintYears = (s: Stint) => (s.from === s.to ? `${s.from}` : `${s.from}–${s.to}`);

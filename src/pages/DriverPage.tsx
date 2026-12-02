@@ -1,5 +1,5 @@
 import { ArrowUpRight, Plus } from 'lucide-react';
-import { changesFor, data, driverPath, driverUpdated, getTeam, gridDrivers, teamPath, type Change, type Driver } from '../data';
+import { careerOf, changesFor, data, driverPath, driverUpdated, getTeam, gridDrivers, stintYears, teamPath, type Change, type Driver } from '../data';
 import { changeText, formatChangeDate, formatDate, href, noteOf, t } from '../i18n';
 import { Flag, Meter } from '../components/Grid';
 import { cellsFor } from '../components/cells';
@@ -122,6 +122,23 @@ export default function DriverPage({ driver: d }: { driver: Driver }) {
         {tr.source}: {d.source.label}
         <ArrowUpRight className="h-4 w-4" aria-hidden />
       </a>
+
+      {careerOf(d).length > 0 && (
+        <>
+          <H2>{dr.careerTitle}</H2>
+          <ol className="max-w-2xl divide-y divide-line border-y border-line">
+            {careerOf(d).map((s) => (
+              <li key={`${s.team}-${s.from}-${s.standIn ?? ''}`} className="flex items-baseline gap-4 py-3">
+                <span className="w-28 shrink-0 font-cond text-lg font-black italic tabular-nums">{stintYears(s)}</span>
+                <span className="font-semibold">
+                  {s.team}
+                  {s.standIn && <span className="ml-2 text-sm font-normal text-muted">({dr.standIn})</span>}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
 
       {history.length > 0 && (
         <>

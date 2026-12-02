@@ -23,6 +23,7 @@ All data lives in [`src/data/f1data.json`](src/data/f1data.json). For each drive
 | `rookie` | `true` for a driver's first season |
 | `source` | Link shown next to the note. Always add one. |
 | `updated` | Date the entry was last changed or re-checked (`YYYY-MM-DD`). Shown as "Updated …" on the site. |
+| `careers.json` | Teams and seasons each driver has raced for, in `src/data/careers.json` (`standIn` marks stand-in drives). Shown as "F1 career" and a FAQ on the driver page. |
 | `salary` | Optional: a salary story in the news, as `{ q, a, sources, date }`. Shown as a question on the driver page; translate `q` and `a` under `salary` in `src/i18n/content/<lang>.json`. Say what is reported and what is confirmed; the site does not publish salary figures as fact. |
 
 Bump `updated` whenever you change the data, and add a dated entry to [`src/data/changes.json`](src/data/changes.json) (newest first is not required; the site sorts them). Each entry has a `date` (`YYYY-MM-DD`, or `YYYY-MM` if only the month is known), a `driver` or `team` id, the `text` and a `source`. Changes show on the home page, on `/changes` and on the driver and team pages.

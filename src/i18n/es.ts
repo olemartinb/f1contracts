@@ -185,6 +185,9 @@ const es: Dict = {
     gridRookiesNone: (y: number) => `Aún no se ha confirmado ningún novato para ${y}.`,
     newTeamsQ: (y: number) => `¿Hay equipos nuevos en la F1 en ${y}?`,
     newTeamsA: (y: number, n: number) => `No se ha confirmado ningún equipo nuevo para ${y}. La parrilla sigue con ${n} equipos, igual que en 2026, cuando Cadillac entró como el 11.º equipo y Audi se hizo cargo de Sauber.`,
+    careerQ: (name: string) => `¿En qué equipos de F1 ha corrido ${name}?`,
+    careerA: (name: string, list: string) => `${name} ha corrido en la F1 con ${list}.`,
+    careerNone: (name: string, team: string, y: number) => `${name} debuta en la F1 con ${team} en ${y}.`,
   },
 
   driver: {
@@ -208,6 +211,8 @@ const es: Dict = {
     alsoOut: (y: number) => `También sin contrato tras ${y}`,
     questions: 'Preguntas',
     seeGrid: (y: number) => `Ver toda la parrilla ${y}`,
+    careerTitle: 'Trayectoria en F1',
+    standIn: 'sustituto',
   },
   team: {
     h1b: (y: number) => `pilotos ${y}`,
