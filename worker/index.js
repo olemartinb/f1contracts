@@ -12,6 +12,16 @@ const SECURITY_HEADERS = {
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
 };
 
+// Share images live in the public repo instead of the Worker bundle (scripts/embed-assets.mjs).
+const OG_ORIGIN = 'https://raw.githubusercontent.com/olemartinb/f1contracts/main/public';
+async function ogImage(pathname, method) {
+  const upstream = await fetch(OG_ORIGIN + pathname, { cf: { cacheTtl: 86400, cacheEverything: true } });
+  if (!upstream.ok) return new Response('Not found', { status: 404, headers: SECURITY_HEADERS });
+  const type = pathname.endsWith('.png') ? 'image/png' : 'image/jpeg';
+  const headers = { 'Content-Type': type, 'Cache-Control': 'public, max-age=86400', ...SECURITY_HEADERS };
+  return new Response(method === 'HEAD' ? null : upstream.body, { headers });
+}
+
 const decoded = new Map();
 const encoder = new TextEncoder();
 function bytes(path) {
@@ -64,6 +74,8 @@ export default {
       url.pathname = clean;
       return Response.redirect(url.toString(), 301);
     }
+
+    if (/^\/og\/[\w/-]+\.(jpg|png)$/.test(pathname)) return ogImage(pathname, request.method);
 
     const path = resolve(pathname);
     if (!path) {
