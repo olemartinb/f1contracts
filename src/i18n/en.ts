@@ -185,6 +185,9 @@ const en = {
     gridRookiesNone: (y: number) => `No rookie has been confirmed for ${y} yet.`,
     newTeamsQ: (y: number) => `Are there new F1 teams in ${y}?`,
     newTeamsA: (y: number, n: number) => `No new team has been confirmed for ${y}. The grid stays at ${n} teams, the same as in 2026, when Cadillac joined as the 11th team and Audi took over Sauber.`,
+    careerQ: (name: string) => `Which F1 teams has ${name} driven for?`,
+    careerA: (name: string, list: string) => `${name} has raced in F1 for ${list}.`,
+    careerNone: (name: string, team: string, y: number) => `${name}'s F1 debut comes with ${team} in ${y}.`,
   },
 
   driver: {
@@ -208,6 +211,8 @@ const en = {
     alsoOut: (y: number) => `Also out of contract after ${y}`,
     questions: 'Questions',
     seeGrid: (y: number) => `See the whole ${y} grid`,
+    careerTitle: 'F1 career',
+    standIn: 'stand-in',
   },
   team: {
     h1b: (y: number) => `drivers ${y}`,

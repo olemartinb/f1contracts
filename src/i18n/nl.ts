@@ -185,6 +185,9 @@ const nl: Dict = {
     gridRookiesNone: (y: number) => `Er is nog geen rookie bevestigd voor ${y}.`,
     newTeamsQ: (y: number) => `Komen er in ${y} nieuwe teams in de Formule 1?`,
     newTeamsA: (y: number, n: number) => `Voor ${y} is geen nieuw team bevestigd. Het veld blijft op ${n} teams, net als in 2026, toen Cadillac als 11e team instapte en Audi Sauber overnam.`,
+    careerQ: (name: string) => `Voor welke F1-teams heeft ${name} gereden?`,
+    careerA: (name: string, list: string) => `${name} heeft in de F1 gereden voor ${list}.`,
+    careerNone: (name: string, team: string, y: number) => `${name} maakt in ${y} het F1-debuut bij ${team}.`,
   },
 
   driver: {
@@ -208,6 +211,8 @@ const nl: Dict = {
     alsoOut: (y: number) => `Ook zonder contract na ${y}`,
     questions: 'Vragen',
     seeGrid: (y: number) => `Bekijk de hele grid van ${y}`,
+    careerTitle: 'F1-carrière',
+    standIn: 'invaller',
   },
   team: {
     h1b: (y: number) => `coureurs ${y}`,
