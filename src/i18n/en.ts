@@ -276,7 +276,7 @@ const en = {
 
   meta: {
     brand: 'F1 Contracts',
-    homeTitle: (y: number) => `F1 Driver Contracts ${y}: When Every Formula 1 Contract Expires`,
+    homeTitle: (c: number, n: number) => `F1 Driver Contracts ${c} & ${n}: When Every Formula 1 Contract Expires`,
     homeDesc: (y: number) =>
       `Every F1 driver contract for ${y} and beyond: Verstappen, Hamilton, Norris, Leclerc, Antonelli and the full grid. Who is out of contract, option years and sources.`,
     driverTitle: (d: Driver, team: string) =>
@@ -286,7 +286,7 @@ const en = {
     driverDesc: (d: Driver, team: string, note: string) =>
       d.status === 'leaving'
         ? `${d.name} leaves ${team} after the ${d.contractEnd} season. ${note}`
-        : `${d.name}'s ${team} contract runs ${en.contractPhrase(d)}. ${note}`,
+        : `When does ${d.name}'s contract end? With ${team} ${en.contractPhrase(d)}. ${note}`,
     teamTitle: (team: string, y: number, names: string) => `${team} Drivers ${y}: ${names} Contracts`,
     teamDesc: (team: string, y: number, parts: string) => `${team}'s ${y} line-up: ${parts}. Sources for every deal.`,
     changesTitle: 'F1 Contract News: Latest Signings, Extensions and Exits',
@@ -295,7 +295,7 @@ const en = {
     driversDesc: (n: number, y: number) => `Contract end dates for all ${n} Formula 1 drivers on the ${y} grid, A to Z, with options and sources.`,
     teamsTitle: (y: number) => `F1 Teams ${y}: Driver Line-ups and Contracts`,
     teamsDesc: (n: number, y: number) => `All ${n} Formula 1 teams for ${y}, their drivers and when each contract ends.`,
-    marketTitle: (y2: number, y: number) => `F1 ${y2} Driver Market: Every Driver Out of Contract After ${y}`,
+    marketTitle: (y2: number, y: number) => `F1 ${y2} Driver Market and Free Agents: Who Is Out of Contract After ${y}`,
     marketDesc: (n: number, y: number, names: string, y2: number) =>
       `${n} F1 drivers are out of contract after ${y}, including ${names}. Who is free, who is signed for ${y2}, and the options to watch.`,
     gridTitle: (y: number) => `F1 ${y} Grid: All Confirmed Teams and Drivers`,

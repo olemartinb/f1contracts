@@ -1,6 +1,7 @@
 import type { Driver } from '../data';
 import type { Dict } from './en';
 
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const list = (items: string[]) =>
   items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} e ${items[items.length - 1]}`;
 
@@ -275,7 +276,7 @@ const pt: Dict = {
 
   meta: {
     brand: 'F1 Contracts',
-    homeTitle: (y: number) => `Contratos dos pilotos de F1 ${y}: quando termina cada contrato`,
+    homeTitle: (c: number, n: number) => `Contratos dos pilotos de F1 ${c} e ${n}: quando termina cada contrato`,
     homeDesc: (y: number) =>
       `Todos os contratos dos pilotos de F1 para ${y} e além: Verstappen, Hamilton, Norris, Leclerc, Antonelli e todo o grid. Quem fica sem contrato, opções e fontes.`,
     driverTitle: (d: Driver, team: string) =>
@@ -285,7 +286,7 @@ const pt: Dict = {
     driverDesc: (d: Driver, team: string, note: string) =>
       d.status === 'leaving'
         ? `${d.name} deixa a ${team} após a temporada ${d.contractEnd}. ${note}`
-        : `O contrato de ${d.name} com a ${team} vai ${pt.contractPhrase(d)}. ${note}`,
+        : `Até quando vai o contrato de ${d.name} com a ${team}? ${cap(pt.contractPhrase(d))}. ${note}`,
     teamTitle: (team: string, y: number, names: string) => `Pilotos da ${team} ${y}: contratos de ${names}`,
     teamDesc: (team: string, y: number, parts: string) => `Dupla da ${team} para ${y}: ${parts}. Com fontes para cada contrato.`,
     changesTitle: 'Notícias de contratos da F1: contratações, renovações e saídas',

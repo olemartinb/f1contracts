@@ -1,6 +1,7 @@
 import type { Driver } from '../data';
 import type { Dict } from './en';
 
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const list = (items: string[]) =>
   items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} en ${items[items.length - 1]}`;
 
@@ -275,7 +276,7 @@ const nl: Dict = {
 
   meta: {
     brand: 'F1 Contracts',
-    homeTitle: (y: number) => `F1-coureurscontracten ${y}: wanneer elk contract afloopt`,
+    homeTitle: (c: number, n: number) => `Formule 1 contracten ${c} & ${n}: wanneer elk contract afloopt`,
     homeDesc: (y: number) =>
       `Alle F1-coureurscontracten voor ${y} en verder: Verstappen, Hamilton, Norris, Leclerc, Antonelli en de hele grid. Wie vrij komt, opties en bronnen.`,
     driverTitle: (d: Driver, team: string) =>
@@ -285,19 +286,19 @@ const nl: Dict = {
     driverDesc: (d: Driver, team: string, note: string) =>
       d.status === 'leaving'
         ? `${d.name} verlaat ${team} na het seizoen ${d.contractEnd}. ${note}`
-        : `Het contract van ${d.name} bij ${team} loopt ${nl.contractPhrase(d)}. ${note}`,
+        : `Hoe lang heeft ${d.name} nog contract bij ${team}? ${cap(nl.contractPhrase(d))}. ${note}`,
     teamTitle: (team: string, y: number, names: string) => `${team} coureurs ${y}: contracten van ${names}`,
     teamDesc: (team: string, y: number, parts: string) => `De line-up van ${team} voor ${y}: ${parts}. Met bronnen voor elk contract.`,
     changesTitle: 'F1-contractnieuws: transfers, verlengingen en vertrekken',
     changesDesc: (items: string) => `Elke wijziging in F1-coureurscontracten, de nieuwste eerst: ${items}.`,
     driversTitle: (y: number) => `Alle F1-coureurs en hun contracten (${y})`,
     driversDesc: (n: number, y: number) => `Einde contract van alle ${n} coureurs op de F1-grid van ${y}, van A tot Z, met opties en bronnen.`,
-    teamsTitle: (y: number) => `F1-teams ${y}: line-ups en contracten`,
+    teamsTitle: (y: number) => `Formule 1 teams ${y}: line-ups en contracten`,
     teamsDesc: (n: number, y: number) => `Alle ${n} Formule 1-teams in ${y}, hun coureurs en wanneer elk contract afloopt.`,
-    marketTitle: (y2: number, y: number) => `F1-rijdersmarkt ${y2}: alle coureurs zonder contract na ${y}`,
+    marketTitle: (y2: number, y: number) => `Formule 1 rijdersmarkt ${y2}: alle coureurs zonder contract na ${y}`,
     marketDesc: (n: number, y: number, names: string, y2: number) =>
       `${n} F1-coureurs hebben na ${y} geen contract, onder wie ${names}. Wie vrij komt, wie al getekend heeft voor ${y2} en welke opties open staan.`,
-    gridTitle: (y: number) => `F1-grid ${y}: alle bevestigde teams en coureurs`,
+    gridTitle: (y: number) => `Formule 1 grid ${y}: alle teams en coureurs`,
     gridDesc: (y: number, n: number) => `De volledige Formule 1-grid van ${y}: alle ${n} coureurs per team, startnummers, rookies en het einde van elk contract.`,
     oocTitle: (y: number) => `F1-coureurs zonder contract na ${y}`,
     oocDesc: (n: number, y: number, names: string) => `${n} F1-coureur${n === 1 ? '' : 's'} met een contract tot ${y}: ${names}. Met opties en bronnen.`,

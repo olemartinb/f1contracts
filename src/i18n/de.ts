@@ -1,6 +1,7 @@
 import type { Driver } from '../data';
 import type { Dict } from './en';
 
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const list = (items: string[]) =>
   items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} und ${items[items.length - 1]}`;
 
@@ -275,7 +276,7 @@ const de: Dict = {
 
   meta: {
     brand: 'F1 Contracts',
-    homeTitle: (y: number) => `F1-Fahrerverträge ${y}: Wann jeder Vertrag ausläuft`,
+    homeTitle: (c: number, n: number) => `Formel 1 Fahrerverträge ${c} & ${n}: Wann jeder Vertrag ausläuft`,
     homeDesc: (y: number) =>
       `Alle F1-Fahrerverträge für ${y} und danach: Verstappen, Hamilton, Norris, Leclerc, Antonelli und das ganze Feld. Wer frei wird, Optionen und Quellen.`,
     driverTitle: (d: Driver, team: string) =>
@@ -285,19 +286,19 @@ const de: Dict = {
     driverDesc: (d: Driver, team: string, note: string) =>
       d.status === 'leaving'
         ? `${d.name} verlässt ${team} nach der Saison ${d.contractEnd}. ${note}`
-        : `Der Vertrag von ${d.name} bei ${team} läuft ${de.contractPhrase(d)}. ${note}`,
+        : `Wie lange hat ${d.name} noch Vertrag bei ${team}? ${cap(de.contractPhrase(d))}. ${note}`,
     teamTitle: (team: string, y: number, names: string) => `${team} Fahrer ${y}: Verträge von ${names}`,
     teamDesc: (team: string, y: number, parts: string) => `Die Fahrer von ${team} für ${y}: ${parts}. Mit Quellen zu jedem Vertrag.`,
     changesTitle: 'F1-Vertrags-News: Verpflichtungen, Verlängerungen und Abschiede',
     changesDesc: (items: string) => `Alle Änderungen an F1-Fahrerverträgen, die neuesten zuerst: ${items}.`,
     driversTitle: (y: number) => `Alle F1-Fahrer und ihre Verträge (${y})`,
     driversDesc: (n: number, y: number) => `Vertragsende aller ${n} Fahrer im F1-Startfeld ${y}, von A bis Z, mit Optionen und Quellen.`,
-    teamsTitle: (y: number) => `F1-Teams ${y}: Fahrer und Verträge`,
+    teamsTitle: (y: number) => `Formel 1 Teams ${y}: Fahrer und Verträge`,
     teamsDesc: (n: number, y: number) => `Alle ${n} Formel-1-Teams ${y}, ihre Fahrer und wann jeder Vertrag endet.`,
-    marketTitle: (y2: number, y: number) => `F1-Fahrermarkt ${y2}: alle Fahrer ohne Vertrag nach ${y}`,
+    marketTitle: (y2: number, y: number) => `Formel 1 Fahrermarkt ${y2}: alle Fahrer ohne Vertrag nach ${y}`,
     marketDesc: (n: number, y: number, names: string, y2: number) =>
       `${n} F1-Fahrer haben nach ${y} keinen Vertrag, darunter ${names}. Wer frei wird, wer für ${y2} unterschrieben hat und welche Optionen offen sind.`,
-    gridTitle: (y: number) => `F1-Startfeld ${y}: alle bestätigten Teams und Fahrer`,
+    gridTitle: (y: number) => `Formel 1 Startfeld ${y}: alle Teams und Fahrer`,
     gridDesc: (y: number, n: number) => `Das komplette Formel-1-Startfeld ${y}: alle ${n} Fahrer nach Team, Startnummern, Rookies und Vertragsende.`,
     oocTitle: (y: number) => `F1-Fahrer ohne Vertrag nach ${y}`,
     oocDesc: (n: number, y: number, names: string) => `${n} F1-Fahrer mit Vertragsende ${y}: ${names}. Mit Optionen und Quellen.`,
