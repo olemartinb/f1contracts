@@ -54,6 +54,9 @@ if (adsense.client) {
   );
 }
 
+// The browser downloads only the page's language (src/i18n/packs/load.ts); start fetching it early.
+const langChunk = (code) => (code === 'en' ? undefined : assetFiles.find((f) => f.startsWith(`${code}-`) && f.endsWith('.js')));
+
 const all = pages(siteUrl);
 const prefixed = (code, p) => (code === 'en' ? p : `/${code}${p === '/' ? '' : p}`);
 const seen = new Set();
@@ -83,6 +86,7 @@ for (const page of all) {
     `<meta property="article:modified_time" content="${page.lastmod}" />`,
     ...page.jsonLd.map((block) => `<script type="application/ld+json">${jsonLd(block)}</script>`),
     ...shared,
+    ...(page.hydrate && langChunk(page.lang) ? [`<link rel="modulepreload" href="/assets/${langChunk(page.lang)}" />`] : []),
   ];
   let out = base
     .replace(

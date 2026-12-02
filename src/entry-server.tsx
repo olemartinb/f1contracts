@@ -1,3 +1,4 @@
+import './i18n/packs/all';
 import { StrictMode } from 'react';
 import { renderToString } from 'react-dom/server';
 import App from './App';
