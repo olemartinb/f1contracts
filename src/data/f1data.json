@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-27",
+  "updated": "2026-12-03",
   "currentSeason": 2026,
   "nextSeason": 2027,
   "teams": [
@@ -74,7 +74,7 @@
         "label": "Red Bull",
         "url": "https://www.redbull.com/in-en/max-verstappen-red-bull-contract-extension-2030"
       },
-      "updated": "2026-11-23"
+      "updated": "2026-12-03"
     },
     {
       "id": "isack-hadjar",
@@ -90,7 +90,7 @@
         "label": "ESPN",
         "url": "https://www.espn.com/f1/story/_/id/50011696/isack-hadjar-signs-red-bull-extension-race-alongside-max-verstappen-2027"
       },
-      "updated": "2026-11-23"
+      "updated": "2026-12-03"
     },
     {
       "id": "lando-norris",
@@ -107,7 +107,7 @@
         "label": "Formula1.com",
         "url": "https://www.formula1.com/en/latest/article/lando-norris-commits-future-to-mclaren-as-he-signs-new-deal-until-the-end-of-2030.7ErHTktjoW2mAo5zEEtuA0"
       },
-      "updated": "2026-11-23"
+      "updated": "2026-12-03"
     },
     {
       "id": "oscar-piastri",
@@ -123,7 +123,7 @@
         "label": "Sky Sports",
         "url": "https://www.skysports.com/f1/news/12433/13326165/oscar-piastri-mclaren-driver-signs-new-contract-extension-until-at-least-2028"
       },
-      "updated": "2026-11-23"
+      "updated": "2026-12-03"
     },
     {
       "id": "charles-leclerc",
@@ -139,7 +139,7 @@
         "label": "Sky Sports",
         "url": "https://www.skysports.com/f1/news/12433/13550326/charles-leclerc-ferrari-driver-extends-contract-with-team-ahead-of-home-monaco-grand-prix"
       },
-      "updated": "2026-11-23"
+      "updated": "2026-12-03"
     },
     {
       "id": "lewis-hamilton",
@@ -156,7 +156,7 @@
         "label": "PlanetF1",
         "url": "https://www.planetf1.com/news/lewis-hamilton-ferrari-contract-2028-option-martin-brundle"
       },
-      "updated": "2026-11-23",
+      "updated": "2026-12-03",
       "salary": {
         "q": "Is Lewis Hamilton taking a pay cut in 2027?",
         "a": "In December 2026 several outlets reported that a performance clause in his Ferrari contract could cut his fixed 2027 salary by around €20 million, because Ferrari did not win the constructors' title in his first two seasons. Ferrari denied the figures, and the contract terms have not been published. The report does not change the length of his deal: it runs through 2027, with a reported 2028 option.",
@@ -187,7 +187,7 @@
         "label": "Motorsport.com",
         "url": "https://www.motorsport.com/f1/news/mercedes-to-keep-driver-line-up-for-f1-2027-says-toto-wolff/10833944/"
       },
-      "updated": "2026-11-23"
+      "updated": "2026-12-03"
     },
     {
       "id": "kimi-antonelli",
@@ -203,7 +203,7 @@
         "label": "GrandPrix.com",
         "url": "https://www.grandprix.com/news/antonelli-has-2027-mercedes-deal-as-wolff-promises-appropriate-reward.html"
       },
-      "updated": "2026-11-23"
+      "updated": "2026-12-03"
     },
     {
       "id": "fernando-alonso",
@@ -219,7 +219,7 @@
         "label": "F1-Fansite",
         "url": "https://www.f1-fansite.com/f1-news/alonso-still-doubts-this-is-his-final-f1-deal/"
       },
-      "updated": "2026-11-23"
+      "updated": "2026-12-03"
     },
     {
       "id": "lance-stroll",
@@ -235,7 +235,7 @@
         "label": "Honda",
         "url": "https://global.honda/en/F1/AstonMartin/2027-season-release/"
       },
-      "updated": "2026-11-23"
+      "updated": "2026-12-03"
     },
     {
       "id": "alexander-albon",
@@ -251,7 +251,7 @@
         "label": "Formula1.com",
         "url": "https://www.formula1.com/en/latest/article/williams-confirm-albon-will-remain-with-the-team-in-2027.3ZwdrAmEY4MGL5Ce1eXHIQ"
       },
-      "updated": "2026-11-23"
+      "updated": "2026-12-03"
     },
     {
       "id": "carlos-sainz",
@@ -267,7 +267,7 @@
         "label": "Sky Sports",
         "url": "https://www.skysports.com/f1/news/12433/13574716/carlos-sainz-williams-driver-signs-multi-year-contract-extension-to-remain-with-team-in-2027-and-beyond"
       },
-      "updated": "2026-11-23"
+      "updated": "2026-12-03"
     },
     {
       "id": "liam-lawson",
@@ -283,7 +283,7 @@
         "label": "Formula1.com",
         "url": "https://www.formula1.com/en/latest/article/lawson-and-lindblad-to-remain-at-racing-bulls-for-2027-as-team-confirm-unchanged-line-up.1vwKafZKAx8zw2Tb4B8fPx"
       },
-      "updated": "2026-11-23"
+      "updated": "2026-12-03"
     },
     {
       "id": "arvid-lindblad",
@@ -299,7 +299,7 @@
         "label": "Formula1.com",
         "url": "https://www.formula1.com/en/latest/article/lawson-and-lindblad-to-remain-at-racing-bulls-for-2027-as-team-confirm-unchanged-line-up.1vwKafZKAx8zw2Tb4B8fPx"
       },
-      "updated": "2026-11-23"
+      "updated": "2026-12-03"
     },
     {
       "id": "nico-hulkenberg",
@@ -315,7 +315,7 @@
         "label": "GrandPrix.com",
         "url": "https://www.grandprix.com/news/audi-confirms-hulkenberg-and-bortoleto-for-2027.html"
       },
-      "updated": "2026-11-23"
+      "updated": "2026-12-03"
     },
     {
       "id": "gabriel-bortoleto",
@@ -331,7 +331,7 @@
         "label": "GrandPrix.com",
         "url": "https://www.grandprix.com/news/audi-confirms-hulkenberg-and-bortoleto-for-2027.html"
       },
-      "updated": "2026-11-23"
+      "updated": "2026-12-03"
     },
     {
       "id": "pierre-gasly",
@@ -347,7 +347,7 @@
         "label": "Formula1.com",
         "url": "https://www.formula1.com/en/latest/article/gasly-commits-long-term-future-to-alpine-as-he-signs-new-contract-extension.wgdUGA4Xzo6fWpo6JK7eg"
       },
-      "updated": "2026-11-23"
+      "updated": "2026-12-03"
     },
     {
       "id": "franco-colapinto",
@@ -363,7 +363,7 @@
         "label": "ESPN",
         "url": "https://www.espn.co.uk/f1/story/_/id/49740685/franco-colapinto-signs-new-contract-stay-alpine-2027-formula-1"
       },
-      "updated": "2026-11-23"
+      "updated": "2026-12-03"
     },
     {
       "id": "oliver-bearman",
@@ -379,7 +379,7 @@
         "label": "Formula1.com",
         "url": "https://www.formula1.com/en/latest/article/bearman-to-continue-with-haas-for-2027-as-he-completes-next-years-grid.dRq9fWh9OGjhXuShgGnqE"
       },
-      "updated": "2026-11-27"
+      "updated": "2026-12-03"
     },
     {
       "id": "rafael-camara",
@@ -396,7 +396,7 @@
         "label": "RACER",
         "url": "https://racer.com/2026/10/15/haas-f1-signs-rookie-camara-to-multi-year-contract-from-2027"
       },
-      "updated": "2026-11-23"
+      "updated": "2026-12-03"
     },
     {
       "id": "sergio-perez",
@@ -412,7 +412,7 @@
         "label": "Grande Prêmio",
         "url": "https://grandepremio.com/en/f1/cadillac-confirms-perez-on-new-f1-contract-through-2029-as-bottas-seat-remains-uncertain/"
       },
-      "updated": "2026-11-23"
+      "updated": "2026-12-03"
     },
     {
       "id": "valtteri-bottas",
@@ -428,7 +428,7 @@
         "label": "Yahoo Sports",
         "url": "https://sports.yahoo.com/articles/bottas-cadillac-deal-2027-cadillac-205835600.html"
       },
-      "updated": "2026-11-23"
+      "updated": "2026-12-03"
     },
     {
       "id": "esteban-ocon",
@@ -444,7 +444,7 @@
         "label": "Formula1.com",
         "url": "https://www.formula1.com/en/latest/article/ocon-confirms-he-will-leave-haas-at-end-of-2026-season.cJjg9W9Om5ZW6Mn9GZ75v"
       },
-      "updated": "2026-11-23"
+      "updated": "2026-12-03"
     }
   ]
 }
