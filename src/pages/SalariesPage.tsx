@@ -21,8 +21,20 @@ export function SalariesPage() {
       <Eyebrow>{s.eyebrow}</Eyebrow>
       <PageTitle main={s.h1} outline={s.h1b(salarySeason)} />
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{s.lede(salarySeason)}</p>
-      <p className="mt-2 text-sm text-muted">
-        <time dateTime={salariesUpdated}>{tr.updatedOn(formatDate(salariesUpdated))}</time>
+      <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1">
+        <span className="text-muted">{s.source}:</span>
+        <a
+          href={salarySource.url}
+          target="_blank"
+          rel="noopener"
+          className="inline-flex items-center gap-1 font-semibold text-flag underline-offset-4 hover:underline"
+        >
+          {salarySource.label}
+          <ArrowUpRight className="h-4 w-4" aria-hidden />
+        </a>
+        <span className="text-sm text-muted">
+          <time dateTime={salariesUpdated}>{tr.updatedOn(formatDate(salariesUpdated))}</time>
+        </span>
       </p>
 
       <table className="mt-10 w-full border-collapse border-2 border-line text-left">
@@ -82,15 +94,8 @@ export function SalariesPage() {
         </tbody>
       </table>
 
-      <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-        <span className="text-muted">{s.source}:</span>
-        <a href={salarySource.url} target="_blank" rel="noopener" className="inline-flex items-center gap-1 font-semibold text-flag hover:underline">
-          {salarySource.label}
-          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-        </a>
-      </p>
       {forbesDriver && (
-        <p className="mt-2 max-w-2xl text-sm text-muted">
+        <p className="mt-4 max-w-2xl text-sm text-muted">
           {s.forbesNote(forbes.year, forbesDriver.name, salaryMoney({ min: forbes.amount }))}{' '}
           <a href={forbes.source.url} target="_blank" rel="noopener" className="font-semibold text-flag hover:underline">
             {forbes.source.label}

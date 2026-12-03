@@ -1,7 +1,7 @@
 import { ArrowUpRight, Plus } from 'lucide-react';
 import { rumoursFor } from '../data/history';
 import { tx } from '../i18n/extra';
-import { salaryOfDriver } from '../data/salaries';
+import { salaryOfDriver, salarySource } from '../data/salaries';
 import { RumourList } from './HistoryPages';
 import { careerOf, changesFor, data, driverPath, driverUpdated, getTeam, gridDrivers, stintYears, teamPath, type Change, type Driver } from '../data';
 import { changeText, formatChangeDate, formatDate, href, noteOf, t } from '../i18n';
@@ -188,9 +188,13 @@ export default function DriverPage({ driver: d }: { driver: Driver }) {
       <H2>{dr.questions}</H2>
       <Faq items={driverFaq(d)} />
       {salaryOfDriver(d.id) && (
-        <p className="mt-4">
+        <p className="mt-4 flex flex-wrap gap-x-6 gap-y-1">
           <a href={href('/salaries')} className="font-semibold text-flag hover:underline">
             {tx().salaries.link}
+          </a>
+          <a href={salarySource.url} target="_blank" rel="noopener" className="inline-flex items-center gap-1 text-sm font-semibold text-flag hover:underline">
+            {tx().salaries.source}: {salarySource.label}
+            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
           </a>
         </p>
       )}
