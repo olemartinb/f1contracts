@@ -286,10 +286,10 @@ const nl: Dict = {
     homeTitle: (c: number, n: number) => `Formule 1 contracten ${c} & ${n}: wanneer elk contract afloopt`,
     homeDesc: (y: number) =>
       `Alle F1-coureurscontracten voor ${y} en verder: Verstappen, Hamilton, Norris, Leclerc, Antonelli en de hele grid. Wie vrij komt, opties en bronnen.`,
-    driverTitle: (d: Driver, team: string) =>
+    driverTitle: (d: Driver, team: string, pay = false) =>
       d.status === 'leaving'
         ? `Contract ${d.name}: vertrekt bij ${team} na ${d.contractEnd}`
-        : `${d.salary ? 'Contract en salaris' : 'Contract'} ${d.name}: ${team} ${nl.contractShort(d)}`,
+        : `${d.salary || pay ? 'Contract en salaris' : 'Contract'} ${d.name}: ${team} ${nl.contractShort(d)}`,
     driverDesc: (d: Driver, team: string, note: string) =>
       d.status === 'leaving'
         ? `${d.name} verlaat ${team} na het seizoen ${d.contractEnd}. ${note}`

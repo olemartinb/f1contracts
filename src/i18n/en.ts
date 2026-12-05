@@ -286,10 +286,10 @@ const en = {
     homeTitle: (c: number, n: number) => `F1 Driver Contracts ${c} & ${n}: When Every Formula 1 Contract Expires`,
     homeDesc: (y: number) =>
       `Every F1 driver contract for ${y} and beyond: Verstappen, Hamilton, Norris, Leclerc, Antonelli and the full grid. Who is out of contract, option years and sources.`,
-    driverTitle: (d: Driver, team: string) =>
+    driverTitle: (d: Driver, team: string, pay = false) =>
       d.status === 'leaving'
         ? `${d.name} Contract: Leaving ${team} After ${d.contractEnd}`
-        : `${d.name} Contract${d.salary ? ' & Salary' : ''}: ${team} ${en.contractShort(d).replace(/^until/, 'Until')}`,
+        : `${d.name} Contract${d.salary || pay ? ' & Salary' : ''}: ${team} ${en.contractShort(d).replace(/^until/, 'Until')}`,
     driverDesc: (d: Driver, team: string, note: string) =>
       d.status === 'leaving'
         ? `${d.name} leaves ${team} after the ${d.contractEnd} season. ${note}`

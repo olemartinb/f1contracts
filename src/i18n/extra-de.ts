@@ -121,6 +121,7 @@ const extra: ExtraDict = {
     h1b: (y) => `Saison ${y}`,
     lede: (y) => `Was jeder Formel-1-Fahrer ${y} laut Medienberichten verdient. Die Teams veröffentlichen keine Gehälter: Es sind Schätzungen des Grundgehalts, ohne Prämien, persönliche Sponsoren oder Werbeverträge.`,
     money: (n) => `${n} Mio. US-Dollar`,
+    descSalary: (y, money) => `Berichtetes Grundgehalt ${y}: rund ${money}.`,
     colDriver: 'Fahrer',
     colTeam: 'Team',
     colSalary: 'Grundgehalt',

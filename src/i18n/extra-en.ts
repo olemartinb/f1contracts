@@ -140,6 +140,7 @@ const en = {
     lede: (y: number) =>
       `What each Formula 1 driver is reported to earn in ${y}. Teams do not publish salaries, so these are media estimates of the base salary, without bonuses, personal sponsors or endorsements.`,
     money: (n: string) => `$${n} million`,
+    descSalary: (y: number, money: string) => `Reported ${y} base salary: about ${money}.`,
     colDriver: 'Driver',
     colTeam: 'Team',
     colSalary: 'Base salary',

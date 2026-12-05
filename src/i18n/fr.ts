@@ -1,6 +1,9 @@
 import type { Driver } from '../data';
 import type { Dict } from './en';
 
+/** "de Max" but "d'Oscar": French elides before a vowel. */
+const deN = (n: string) => (/^[AEIOUÀÂÉÈÊÎÔ]/i.test(n) ? `d'${n}` : `de ${n}`);
+
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const list = (items: string[]) =>
   items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} et ${items[items.length - 1]}`;
@@ -51,7 +54,7 @@ const fr: Dict = {
   option: (y: number) => `Option ${y}`,
   source: 'Source',
   details: 'Détails',
-  closeDetails: (name: string) => `Fermer les détails de ${name}`,
+  closeDetails: (name: string) => `Fermer les détails ${deN(name)}`,
   fullPage: 'Fiche complète du contrat →',
   updatedOn: (date: string) => `Mis à jour : ${date}`,
   advertisement: 'Publicité',
@@ -138,7 +141,7 @@ const fr: Dict = {
   faq: {
     salaryQ: (name: string) => `Combien gagne ${name} ?`,
     salaryA: (name: string, team: string) =>
-      `${team} n'a pas publié le salaire de ${name}, et les chiffres des médias sont des estimations. Ce site suit la durée des contrats et les options, pas les salaires, car ce sont les données vérifiables.`,
+      `${team} n'a pas publié le salaire ${deN(name)}, et les chiffres des médias sont des estimations. Ce site suit la durée des contrats et les options, pas les salaires, car ce sont les données vérifiables.`,
     sources: 'Sources',
     outAfterQ: (y: number) => `Quels pilotes de F1 sont en fin de contrat après ${y} ?`,
     outAfterA: (n: number, y: number, names: string) =>
@@ -150,7 +153,7 @@ const fr: Dict = {
     leavingQ: (y: number) => `Qui quitte la F1 après la saison ${y} ?`,
     rookiesJoin: (names: string, count: number) => `${names} ${count === 1 ? 'arrive sur la grille comme rookie' : 'arrivent sur la grille comme rookies'}.`,
     noLeaving: (y: number) => `Aucun pilote n'a confirmé son départ après la saison ${y}.`,
-    whenEndsQ: (name: string) => `Quand se termine le contrat de ${name} ?`,
+    whenEndsQ: (name: string) => `Quand se termine le contrat ${deN(name)} ?`,
     whenEndsA: (name: string, team: string, phrase: string) => `${name} est sous contrat avec ${team} ${phrase}.`,
     reportedNote: "La durée exacte n'a pas été confirmée officiellement, elle se base donc sur des informations de presse.",
     longestQ: 'Qui a le plus long contrat en F1 ?',
@@ -161,15 +164,15 @@ const fr: Dict = {
       "Chaque donnée renvoie à sa source : communiqués des écuries quand ils existent, sinon informations des principaux médias de F1. Les écuries publient rarement la durée, donc ce qui est marqué « selon la presse » est la meilleure information publique, pas une donnée confirmée. Ce site n'a aucun lien avec la Formule 1 ou les écuries.",
     isLeavingQ: (name: string, team: string) => `${name} quitte-t-il ${team} ?`,
     yes: 'Oui.',
-    officialQ: (name: string) => `La durée du contrat de ${name} est-elle officielle ?`,
+    officialQ: (name: string) => `La durée du contrat ${deN(name)} est-elle officielle ?`,
     officialYes: (team: string, last: string) => `Oui. L'année de fin a été confirmée par ${team} ou par ${last}.`,
     officialNo: (team: string, src: string) => `Non. ${team} n'a pas publié la durée, l'année de fin vient donc de la presse (${src}).`,
-    teammateQ: (name: string, y: number) => `Qui est le coéquipier de ${name} en ${y} ?`,
+    teammateQ: (name: string, y: number) => `Qui est le coéquipier ${deN(name)} en ${y} ?`,
     contractIn: (name: string, short: string) => `${name} (contrat ${short})`,
     numberQ: (name: string) => `Quel numéro porte ${name} ?`,
     numberA: (name: string, n: number, y: number) => `${name} a couru avec le numéro ${n} en ${y}.`,
     whoDrivesQ: (team: string, y: number) => `Qui pilote pour ${team} en ${y} ?`,
-    teamEndsQ: (name: string, team: string) => `Quand se termine le contrat de ${name} avec ${team} ?`,
+    teamEndsQ: (name: string, team: string) => `Quand se termine le contrat ${deN(name)} avec ${team} ?`,
     teamEndsA: (name: string, phrase: string, reported: boolean) =>
       `${name} est sous contrat ${phrase}. ${reported ? 'La durée vient de la presse.' : "L'année de fin est officielle."}`,
     seatsQ: (y: number) => `Combien de baquets de F1 sont libres pour ${y} ?`,
@@ -286,10 +289,10 @@ const fr: Dict = {
     homeTitle: (c: number, n: number) => `Contrats des pilotes de F1 ${c} et ${n} : quand chaque contrat se termine`,
     homeDesc: (y: number) =>
       `Tous les contrats des pilotes de F1 pour ${y} et au-delà : Verstappen, Hamilton, Norris, Leclerc, Antonelli et toute la grille. Qui est libre, options et sources.`,
-    driverTitle: (d: Driver, team: string) =>
+    driverTitle: (d: Driver, team: string, pay = false) =>
       d.status === 'leaving'
-        ? `Contrat de ${d.name} : quitte ${team} après ${d.contractEnd}`
-        : `${d.salary ? 'Contrat et salaire' : 'Contrat'} de ${d.name} : ${team} ${fr.contractShort(d)}`,
+        ? `Contrat ${deN(d.name)} : quitte ${team} après ${d.contractEnd}`
+        : `${d.salary || pay ? 'Contrat et salaire' : 'Contrat'} ${deN(d.name)} : ${team} ${fr.contractShort(d)}`,
     driverDesc: (d: Driver, team: string, note: string) =>
       d.status === 'leaving'
         ? `${d.name} quitte ${team} après la saison ${d.contractEnd}. ${note}`

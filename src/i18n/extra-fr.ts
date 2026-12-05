@@ -1,6 +1,9 @@
 // French translations for the season archive, team facts, juniors, Latin America, rumours and grid builder pages.
 import type { ExtraDict } from './extra-en';
 
+/** "de Max" but "d'Oscar": French elides before a vowel. */
+const deN = (n: string) => (/^[AEIOUÀÂÉÈÊÎÔ]/i.test(n) ? `d'${n}` : `de ${n}`);
+
 const extra: ExtraDict = {
   nav: { seasons: 'Saisons passées', juniors: 'Pilotes juniors', latam: "Pilotes d'Amérique latine", former: 'Anciens pilotes', salaries: 'Salaires des pilotes' },
   crumbs: { seasons: 'Saisons', season: (y) => `F1 ${y}`, juniors: 'Pilotes juniors', latam: 'Amérique latine', former: 'Anciens pilotes', salaries: 'Salaires' },
@@ -121,13 +124,14 @@ const extra: ExtraDict = {
     h1b: (y) => `saison ${y}`,
     lede: (y) => `Ce que gagne chaque pilote de Formule 1 en ${y} selon les médias. Les écuries ne publient pas les salaires : ce sont des estimations du salaire de base, sans primes, sponsors personnels ni contrats publicitaires.`,
     money: (n) => `${n} millions de dollars`,
+    descSalary: (y, money) => `Salaire de base ${y} selon les médias : environ ${money}.`,
     colDriver: 'Pilote',
     colTeam: 'Écurie',
     colSalary: 'Salaire de base',
     colUntil: "Contrat jusqu'en",
     source: 'Source',
     forbesNote: (y, name, money) => `Primes comprises, Forbes a estimé que ${name} a gagné environ ${money} en ${y}.`,
-    driverA: (name, y, money, source) => `Selon ${source}, le salaire de base de ${name} pour ${y} est d'environ ${money}. Les écuries ne publient pas les salaires : c'est une estimation, sans primes ni sponsors personnels.`,
+    driverA: (name, y, money, source) => `Selon ${source}, le salaire de base ${deN(name)} pour ${y} est d'environ ${money}. Les écuries ne publient pas les salaires : c'est une estimation, sans primes ni sponsors personnels.`,
     link: 'Tous les salaires de la F1 →',
     highestQ: (y) => `Qui est le pilote le mieux payé de la F1 en ${y} ?`,
     highestA: (name, team, money, second, money2) => `${name} (${team}), avec un salaire de base d'environ ${money} selon les médias. Suit ${second}, avec environ ${money2}.`,

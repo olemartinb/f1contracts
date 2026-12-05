@@ -216,10 +216,11 @@ export function homeMeta(site: string): PageMeta {
 export function driverMeta(site: string, d: Driver): PageMeta {
   const tr = t();
   const team = getTeam(d.team);
+  const pay = d.status === 'leaving' ? undefined : salaryOfDriver(d.id);
   return {
     path: driverPath(d),
-    title: titled(tr.meta.driverTitle(d, team.name)),
-    description: clip(tr.meta.driverDesc(d, team.name, noteOf(d))),
+    title: titled(tr.meta.driverTitle(d, team.name, !!pay)),
+    description: clip(tr.meta.driverDesc(d, team.name, pay ? `${tx().salaries.descSalary(salarySeason, salaryMoney(pay))} ${noteOf(d)}` : noteOf(d))),
     lastmod: latestChangeFor((c) => c.driver === d.id || c.team === d.team),
     priority: d.status === 'leaving' ? '0.5' : '0.8',
     image: `/og/drivers/${d.id}.jpg`,
