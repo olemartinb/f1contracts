@@ -286,10 +286,10 @@ const it: Dict = {
     homeTitle: (c: number, n: number) => `Contratti piloti F1 ${c} e ${n}: quando scade ogni contratto`,
     homeDesc: (y: number) =>
       `Tutti i contratti dei piloti di F1 per il ${y} e oltre: Verstappen, Hamilton, Norris, Leclerc, Antonelli e tutta la griglia. Chi è libero, opzioni e fonti.`,
-    driverTitle: (d: Driver, team: string) =>
+    driverTitle: (d: Driver, team: string, pay = false) =>
       d.status === 'leaving'
         ? `Contratto di ${d.name}: lascia ${team} dopo il ${d.contractEnd}`
-        : `${d.salary ? 'Contratto e stipendio' : 'Contratto'} di ${d.name}: ${team} ${it.contractShort(d)}`,
+        : `${d.salary || pay ? 'Contratto e stipendio' : 'Contratto'} di ${d.name}: ${team} ${it.contractShort(d)}`,
     driverDesc: (d: Driver, team: string, note: string) =>
       d.status === 'leaving'
         ? `${d.name} lascia ${team} dopo la stagione ${d.contractEnd}. ${note}`

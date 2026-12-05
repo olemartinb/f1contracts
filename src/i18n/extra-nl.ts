@@ -121,6 +121,7 @@ const extra: ExtraDict = {
     h1b: (y) => `seizoen ${y}`,
     lede: (y) => `Wat elke Formule 1-coureur in ${y} volgens de media verdient. Teams maken salarissen niet bekend: dit zijn schattingen van het basissalaris, zonder bonussen, persoonlijke sponsors of reclamedeals.`,
     money: (n) => `$${n} miljoen`,
+    descSalary: (y, money) => `Gemeld basissalaris ${y}: zo'n ${money}.`,
     colDriver: 'Coureur',
     colTeam: 'Team',
     colSalary: 'Basissalaris',

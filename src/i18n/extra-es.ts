@@ -121,6 +121,7 @@ const extra: ExtraDict = {
     h1b: (y) => `temporada ${y}`,
     lede: (y) => `Lo que cobra cada piloto de Fórmula 1 en ${y} según la prensa. Los equipos no publican los salarios, así que son estimaciones del sueldo base, sin primas, patrocinadores personales ni contratos publicitarios.`,
     money: (n) => `${n} millones de dólares`,
+    descSalary: (y, money) => `Sueldo base ${y} según la prensa: unos ${money}.`,
     colDriver: 'Piloto',
     colTeam: 'Equipo',
     colSalary: 'Sueldo base',
