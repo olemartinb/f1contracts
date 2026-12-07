@@ -1,7 +1,13 @@
 {
   "_about": "Former F1 race drivers since 2015 who are not on the current grid. career: full F1 career by team (standIn: one-off or partial stand-in drives). exit: how their F1 career ended. now: what they do now (optional, only with a source). Translations of exit and now in src/i18n/content/<lang>.json under \"past\" keyed by id. When a former driver returns to a race seat, move them to f1data.json and remove them here.",
-  "updated": "2026-12-02",
+  "updated": "2026-12-07",
   "drivers": [
+    {
+      "id": "esteban-ocon", "name": "Esteban Ocon", "nationality": "FRA", "titles": 0,
+      "career": [{"team":"Manor","from":2016,"to":2016},{"team":"Force India","from":2017,"to":2018},{"team":"Renault","from":2020,"to":2020},{"team":"Alpine","from":2021,"to":2024},{"team":"Haas","from":2025,"to":2026}],
+      "exit": "Haas announced in September 2026 that he would leave the team after the 2026 season, and Rafael Câmara took his seat for 2027. He has said he wants to stay in F1, but no 2027 race seat has been announced.",
+      "sources": [{"label":"Formula1.com","url":"https://www.formula1.com/en/latest/article/ocon-confirms-he-will-leave-haas-at-end-of-2026-season.cJjg9W9Om5ZW6Mn9GZ75v"},{"label":"Formula1.com","url":"https://www.formula1.com/en/latest/article/dont-write-me-off-yet-ocon-confirms-his-goal-is-to-remain-in-f1-after-haas-exit.1zmmzN3SyofnCfZKiggyXh"}]
+    },
     {
       "id": "yuki-tsunoda", "name": "Yuki Tsunoda", "nationality": "JPN", "titles": 0,
       "career": [{"team":"AlphaTauri","from":2021,"to":2023},{"team":"RB","from":2024,"to":2024},{"team":"Racing Bulls","from":2025,"to":2025},{"team":"Red Bull","from":2025,"to":2025}],
