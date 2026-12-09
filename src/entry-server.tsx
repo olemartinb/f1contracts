@@ -12,10 +12,12 @@ import GridBuilderPage from './pages/GridBuilder';
 import { FormerDriversIndex, PastDriverPage } from './pages/PastPages';
 import { SalariesPage } from './pages/SalariesPage';
 import { PrincipalPage, PrincipalsIndex } from './pages/PrincipalPages';
+import { CompareIndex, ComparePage } from './pages/ComparePages';
 import { principals } from './data/principals';
+import { pairs } from './data/compare';
 import { pastDrivers } from './data/past';
 import { rumours, seasons } from './data/history';
-import { builderMeta, formerIndexMeta, principalMeta, principalsMeta, salariesMeta, juniorsMeta, latamMeta, pastMeta, rumoursMeta, seasonMeta, seasonsIndexMeta } from './seo-extra';
+import { builderMeta, compareIndexMeta, compareMeta, formerIndexMeta, principalMeta, principalsMeta, salariesMeta, juniorsMeta, latamMeta, pastMeta, rumoursMeta, seasonMeta, seasonsIndexMeta } from './seo-extra';
 import { adsense } from './config';
 import { changes, data, driverById, driverPath, teamById, teamPath } from './data';
 import { href, LANGS, missingTranslations, setLang, setPath, t, type Lang } from './i18n';
@@ -63,6 +65,8 @@ function pageDefs(): PageDef[] {
     { meta: salariesMeta, node: () => <SalariesPage /> },
     { meta: principalsMeta, node: () => <PrincipalsIndex /> },
     ...principals.map((p) => ({ meta: (s: string) => principalMeta(s, p), node: () => <PrincipalPage principal={p} /> })),
+    { meta: compareIndexMeta, node: () => <CompareIndex /> },
+    ...pairs.map((p) => ({ meta: (s: string) => compareMeta(s, p), node: () => <ComparePage pair={p} /> })),
     { meta: teamsIndexMeta, node: () => <TeamsIndex /> },
     { meta: marketMeta, node: () => <MarketPage /> },
     { meta: gridMeta, node: () => <GridPage /> },
