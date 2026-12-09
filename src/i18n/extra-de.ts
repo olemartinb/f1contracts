@@ -2,8 +2,8 @@
 import type { ExtraDict } from './extra-en';
 
 const extra: ExtraDict = {
-  nav: { seasons: 'Frühere Saisons', juniors: 'Nachwuchsfahrer', latam: 'Lateinamerikanische Fahrer', former: 'Ehemalige Fahrer', salaries: 'Fahrergehälter', principals: 'Teamchefs', compare: 'Teamkollegen im Vergleich' },
-  crumbs: { seasons: 'Saisons', season: (y) => `F1 ${y}`, juniors: 'Nachwuchsfahrer', latam: 'Lateinamerika', former: 'Ehemalige Fahrer', salaries: 'Gehälter', principals: 'Teamchefs', compare: 'Teamkollegen' },
+  nav: { seasons: 'Frühere Saisons', juniors: 'Nachwuchsfahrer', latam: 'Lateinamerikanische Fahrer', former: 'Ehemalige Fahrer', salaries: 'Fahrergehälter', principals: 'Teamchefs', compare: 'Teamkollegen im Vergleich', rookies: 'F1-Rookies' },
+  crumbs: { seasons: 'Saisons', season: (y) => `F1 ${y}`, juniors: 'Nachwuchsfahrer', latam: 'Lateinamerika', former: 'Ehemalige Fahrer', salaries: 'Gehälter', principals: 'Teamchefs', compare: 'Teamkollegen', rookies: 'Rookies' },
   season: {
     eyebrow: 'Saisonarchiv',
     h1: (y) => `F1 ${y}`,
@@ -228,6 +228,28 @@ const extra: ExtraDict = {
     changesQ: (prev, y) => `Was ändert sich im F1-Feld von ${prev} auf ${y}?`,
     compare: 'Fahrer vergleichen',
   },
+  rookies: {
+    eyebrow: 'Neu im Feld',
+    h1: 'F1-Rookies',
+    h1b: (y) => `Saison ${y}`,
+    lede: (y, from) => `Die Fahrer, die ${y} ihr Vollzeit-Debüt in der Formel 1 geben, die Fahrer in ihrer zweiten Saison, die Nachwuchsfahrer, die als Nächste dran sind, und alle F1-Rookies seit ${from}.`,
+    nextTitle: (y) => `Rookies ${y}`,
+    nextNone: (y) => `Noch hat kein Rookie ein bestätigtes Cockpit für ${y}.`,
+    secondTitle: (y) => `Zweite Saison ${y}`,
+    juniorsTitle: 'Als Nächste dran',
+    juniorsLede: (y) => `Nachwuchsfahrer mit bestätigtem Programm für ${y}, die wahrscheinlichsten künftigen Rookies.`,
+    juniorsLink: 'Alle Nachwuchsfahrer →',
+    bySeasonTitle: 'F1-Rookies nach Saison',
+    colSeason: 'Saison',
+    colRookies: 'Vollzeit-Rookies',
+    noneSeason: 'Keiner',
+    note: 'Als Rookie zählt hier ein Stammfahrer in der Saison seines ersten F1-Rennens. Wer schon in einer früheren Saison als Ersatzfahrer gestartet ist, wird nicht mitgezählt.',
+    countQ: (from) => `Wie viele F1-Rookies gab es seit ${from}?`,
+    countA: (n, from, to, max, years) => `${n} Vollzeit-Rookies bestritten zwischen ${from} und ${to} ihre erste F1-Saison. Die meisten in einer Saison waren ${max}, im Jahr ${years}.`,
+    secondQ: (y) => `Welche F1-Fahrer gehen ${y} in ihre zweite Saison?`,
+    secondA: (list, y) => `${list}, nach der Rookie-Saison ${y}.`,
+    link: (y) => `F1-Rookies ${y} →`,
+  },
   builder: {
     eyebrow: 'Dein Tipp',
     h1: 'Bau das',
@@ -271,6 +293,8 @@ const extra: ExtraDict = {
     compareIndexDesc: (y, n, names, y2) => `Alle ${n} F1-Fahrerpaarungen für ${y} im Vergleich: ${names} und mehr. Vertragsende, Gehälter und wer für ${y2} sicherer ist.`,
     compareTitle: (A, B, y) => `${A} vs. ${B}: Verträge und Gehälter im Vergleich (${y})`,
     compareDesc: (A, B, text) => `${A} vs. ${B}: ${text}`,
+    rookiesTitle: (y, from) => `F1-Rookies ${y}: Wer debütiert, und alle Rookies seit ${from}`,
+    rookiesDesc: (y, names, from) => `Die F1-Rookies ${y} (${names}), Fahrer in ihrer zweiten Saison, der Nachwuchs in Wartestellung und alle Vollzeit-Rookies seit ${from}.`,
   },
 };
 

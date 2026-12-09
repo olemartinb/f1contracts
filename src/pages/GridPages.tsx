@@ -117,6 +117,11 @@ export function GridPage() {
       ) : (
         <p className="text-muted">{g.noChanges}</p>
       )}
+      <p className="mt-4">
+        <a href={href('/rookies')} className="font-semibold text-flag hover:underline">
+          {tx().rookies.link(y)}
+        </a>
+      </p>
 
       <H2>{tr.home.marketTitle(out.length, y)}</H2>
       <p className="max-w-2xl text-lg leading-relaxed text-muted">
