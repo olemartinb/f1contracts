@@ -10,6 +10,8 @@ import { cellsFor } from '../components/cells';
 import { DriverCard } from '../components/DriverCard';
 import { Eyebrow, H2, Page, PageTitle } from '../components/Shell';
 import { driverFaq, teammatesOf } from '../seo';
+import { pairOf } from '../data/compare';
+import { CompareLink } from './ComparePages';
 
 export function Faq({ items }: { items: { q: string; a: string }[] }) {
   return (
@@ -171,6 +173,7 @@ export default function DriverPage({ driver: d }: { driver: Driver }) {
               <DriverCard key={m.id} driver={m} />
             ))}
           </div>
+          {!leaving && pairOf(d) && <CompareLink pair={pairOf(d)!} />}
         </>
       )}
 

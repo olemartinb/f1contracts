@@ -1,5 +1,5 @@
 // Page metadata and FAQs for the season archive, team facts, junior drivers and Latin America pages.
-import { data, getTeam, gridDrivers } from './data';
+import { data, getTeam, gridDrivers, lastName } from './data';
 import {
   juniors,
   juniorSeason,
@@ -12,7 +12,8 @@ import {
 } from './data/history';
 import { lastTeam, pastDrivers, pastPath, pastSpan, pastTeams, pastUpdated, type PastDriver } from './data/past';
 import { dealExpired, principalPath, principals, principalsUpdated, principalTeam, type Principal } from './data/principals';
-import { salaries, salariesUpdated, salarySeason, salaryTotal } from './data/salaries';
+import { salaries, salariesUpdated, salaryOfDriver, salarySeason, salarySource, salaryTotal } from './data/salaries';
+import { coveredFor, pairPath, pairs, safeSeason, teammatesSince, verdict, type Pair } from './data/compare';
 import { salaryMoney } from './money';
 import { pastText, rumourText, t } from './i18n';
 import { tx } from './i18n/extra';
@@ -338,6 +339,99 @@ export function principalMeta(site: string, p: Principal): PageMeta {
         worksFor: { '@type': 'SportsTeam', name: team, sport: 'Formula 1' },
       },
       faqLd(bossFaq(p)),
+    ],
+  };
+}
+
+/** Who is safer for the season after next, with option and "reported" caveats. */
+export function compareVerdict(p: Pair): string {
+  const c = tx().compare;
+  const v = verdict(p);
+  const y = data.nextSeason;
+  const parts: string[] = [];
+  if (v.kind === 'none') parts.push(c.verdictNone(p.a.name, p.b.name, y, safeSeason));
+  else if (v.kind === 'same') parts.push(c.verdictSame(p.a.name, p.b.name, p.a.contractEnd, safeSeason));
+  else if (v.kind === 'one') parts.push(c.verdictOne(v.safe.name, v.safe.contractEnd, v.other.name, v.other.contractEnd, safeSeason));
+  else parts.push(c.verdictBoth(v.safe.name, v.safe.contractEnd, v.other.name, v.other.contractEnd, safeSeason));
+  for (const d of [p.a, p.b]) if (!coveredFor(d) && d.optionYear && d.optionYear >= safeSeason) parts.push(c.optionNote(d.name, d.optionYear));
+  const rep = [p.a, p.b].filter((d) => d.basis === 'reported').map((d) => d.name);
+  if (rep.length) parts.push(c.reportedNote(t().list(rep), rep.length));
+  return parts.join(' ');
+}
+
+export function teammatesText(p: Pair): string {
+  const c = tx().compare;
+  const since = teammatesSince(p);
+  return since < data.nextSeason
+    ? c.teammatesA(p.a.name, p.b.name, since)
+    : c.teammatesNew(p.a.name, p.b.name, p.team.name, data.nextSeason);
+}
+
+export function compareFaq(p: Pair): FaqItem[] {
+  const c = tx().compare;
+  const A = lastName(p.a.name);
+  const B = lastName(p.b.name);
+  const items: FaqItem[] = [{ q: c.saferQ(A, B, safeSeason), a: compareVerdict(p) }];
+  const [hi, lo] = p.a.contractEnd >= p.b.contractEnd ? [p.a, p.b] : [p.b, p.a];
+  items.push({
+    q: c.longerQ(A, B),
+    a: hi.contractEnd === lo.contractEnd ? c.sameEndA(p.a.name, p.b.name, hi.contractEnd) : c.longerA(hi.name, hi.contractEnd, lo.name, lo.contractEnd),
+  });
+  const sa = salaryOfDriver(p.a.id);
+  const sb = salaryOfDriver(p.b.id);
+  if (sa && sb) {
+    const [top, low] = sa.min >= sb.min ? [sa, sb] : [sb, sa];
+    items.push({ q: c.earnsQ(A, B), a: c.earnsA(top.driver.name, salaryMoney(top), low.driver.name, salaryMoney(low), salarySeason, salarySource.label) });
+  }
+  items.push({ q: c.teammatesQ(A, B), a: teammatesText(p) });
+  return items;
+}
+
+export function compareIndexFaq(): FaqItem[] {
+  const c = tx().compare;
+  const tr = t();
+  const items: FaqItem[] = [];
+  const both = pairs.filter((p) => coveredFor(p.a) && coveredFor(p.b));
+  const none = pairs.filter((p) => verdict(p).kind === 'none');
+  if (both.length) items.push({ q: c.bothQ(safeSeason), a: c.bothA(tr.list(both.map((p) => `${p.team.name} (${p.a.name}, ${p.b.name})`)), safeSeason) });
+  if (none.length) items.push({ q: c.noneQ(data.nextSeason), a: c.noneA(tr.list(none.map((p) => p.team.name)), data.nextSeason) });
+  return items;
+}
+
+export function compareIndexMeta(site: string): PageMeta {
+  const tr = t();
+  const x = tx();
+  const y = data.nextSeason;
+  const names = pairs.slice(0, 3).map((p) => `${lastName(p.a.name)} vs ${lastName(p.b.name)}`);
+  return {
+    path: '/compare',
+    title: titled(x.meta.compareIndexTitle(y)),
+    description: clip(x.meta.compareIndexDesc(y, pairs.length, names.join(", "), safeSeason)),
+    lastmod: data.updated,
+    priority: '0.7',
+    jsonLd: [crumbsLd(site, [{ name: tr.crumbs.home, path: '/' }, { name: x.crumbs.compare, path: '/compare' }]), faqLd(compareIndexFaq())],
+  };
+}
+
+export function compareMeta(site: string, p: Pair): PageMeta {
+  const tr = t();
+  const x = tx();
+  const A = lastName(p.a.name);
+  const B = lastName(p.b.name);
+  const lastmod = [p.a, p.b].map((d) => d.updated ?? data.updated).sort().reverse()[0];
+  return {
+    path: pairPath(p),
+    title: titled(x.meta.compareTitle(A, B, data.nextSeason)),
+    description: clip(x.meta.compareDesc(A, B, compareVerdict(p))),
+    lastmod,
+    priority: '0.6',
+    jsonLd: [
+      crumbsLd(site, [
+        { name: tr.crumbs.home, path: '/' },
+        { name: x.crumbs.compare, path: '/compare' },
+        { name: `${A} vs ${B}`, path: pairPath(p) },
+      ]),
+      faqLd(compareFaq(p)),
     ],
   };
 }

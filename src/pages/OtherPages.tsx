@@ -20,6 +20,8 @@ import { teamInfo, teamInfoSources } from '../data/history';
 import { principalOfTeam, principalPath } from '../data/principals';
 import { tx } from '../i18n/extra';
 import { Faq, NewsList } from './DriverPage';
+import { pairs } from '../data/compare';
+import { CompareLink } from './ComparePages';
 
 const lede = 'mt-6 max-w-2xl text-lg leading-relaxed text-muted';
 
@@ -47,6 +49,7 @@ export function TeamPage({ team }: { team: Team }) {
           <DriverCard key={d.id} driver={d} showTeam={false} />
         ))}
       </div>
+      {pairs.find((p) => p.team.id === team.id) && <CompareLink pair={pairs.find((p) => p.team.id === team.id)!} />}
 
       {info && (
         <>
