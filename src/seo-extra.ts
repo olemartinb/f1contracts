@@ -11,6 +11,7 @@ import {
   type Season,
 } from './data/history';
 import { lastTeam, pastDrivers, pastPath, pastSpan, pastTeams, pastUpdated, type PastDriver } from './data/past';
+import { dealExpired, principalPath, principals, principalsUpdated, principalTeam, type Principal } from './data/principals';
 import { salaries, salariesUpdated, salarySeason, salaryTotal } from './data/salaries';
 import { salaryMoney } from './money';
 import { pastText, rumourText, t } from './i18n';
@@ -239,5 +240,104 @@ export function salariesMeta(site: string): PageMeta {
     lastmod: salariesUpdated,
     priority: '0.7',
     jsonLd: [crumbsLd(site, [{ name: tr.crumbs.home, path: '/' }, { name: x.crumbs.salaries, path: '/salaries' }]), faqLd(salariesFaq())],
+  };
+}
+
+/** "August 2024" in the page's language, from YYYY-MM. */
+export function monthYear(ym: string): string {
+  const [y, m] = ym.split('-').map(Number);
+  return new Intl.DateTimeFormat(t().locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(Date.UTC(y, m - 1, 15)));
+}
+
+/** Plain-language contract notes for a team principal, most important first. */
+export function bossNotes(p: Principal): string[] {
+  const b = tx().bosses;
+  const team = principalTeam(p).name;
+  const d = p.deal;
+  const signed = d.signed ? monthYear(d.signed) : '';
+  const notes: string[] = [];
+  if (d.kind === 'years' && d.end !== undefined) {
+    notes.push(dealExpired(p) ? b.dealYearsPast(p.name, team, signed, d.end) : b.dealYears(p.name, team, signed, d.end));
+  } else if (d.kind === 'multi') notes.push(b.dealMulti(p.name, team, signed));
+  else if (d.kind === 'long') notes.push(b.dealLong(p.name, team, signed));
+  else notes.push(b.dealNone(p.name, team, monthYear(p.since)));
+  if (p.title === 'advisor') notes.push(b.advisorNote(p.name, team));
+  if (p.shareholder) notes.push(b.shareholderNote(p.name, team));
+  if (p.successor) notes.push(b.successorNote(p.successor.name, team, p.successor.season));
+  return notes;
+}
+
+export function bossFaq(p: Principal): FaqItem[] {
+  const x = tx();
+  const b = x.bosses;
+  const team = principalTeam(p).name;
+  const notes = bossNotes(p);
+  const y = data.nextSeason;
+  return [
+    { q: b.untilQ(p.name), a: notes.join(' ') },
+    { q: b.sinceQ(p.name, team), a: b.sinceA(p.name, team, monthYear(p.since)) },
+    {
+      q: x.team.principalQ(team),
+      a: p.title === 'advisor' ? x.team.advisorA(p.name, team, y) : x.team.principalA(p.name, team, y),
+    },
+  ];
+}
+
+export function bossesFaq(): FaqItem[] {
+  const tr = t();
+  const b = tx().bosses;
+  const items: FaqItem[] = [];
+  const live = principals.filter((p) => p.deal.end !== undefined && !dealExpired(p));
+  const maxEnd = Math.max(...live.map((p) => p.deal.end!));
+  if (live.length) {
+    const top = live.filter((p) => p.deal.end === maxEnd);
+    items.push({ q: b.longestQ, a: b.longestA(tr.list(top.map((p) => `${p.name} (${principalTeam(p).name})`)), maxEnd) });
+  }
+  const longest = [...principals].sort((a, c) => a.since.localeCompare(c.since))[0];
+  if (longest) items.push({ q: b.longestServingQ, a: b.longestServingA(longest.name, principalTeam(longest).name, monthYear(longest.since)) });
+  items.push({ q: b.publishedQ, a: b.publishedA(live.length, principals.length) });
+  return items;
+}
+
+export function principalsMeta(site: string): PageMeta {
+  const tr = t();
+  const x = tx();
+  const y = data.nextSeason;
+  return {
+    path: '/team-principals',
+    title: titled(x.meta.principalsTitle(y)),
+    description: clip(x.meta.principalsDesc(y, principals.length, tr.list(principals.slice(0, 4).map((p) => p.name)))),
+    lastmod: principalsUpdated,
+    priority: '0.7',
+    jsonLd: [crumbsLd(site, [{ name: tr.crumbs.home, path: '/' }, { name: x.crumbs.principals, path: '/team-principals' }]), faqLd(bossesFaq())],
+  };
+}
+
+export function principalMeta(site: string, p: Principal): PageMeta {
+  const tr = t();
+  const x = tx();
+  const team = principalTeam(p).name;
+  const end = p.deal.end !== undefined && !dealExpired(p) ? p.deal.end : undefined;
+  return {
+    path: principalPath(p),
+    title: titled(end ? x.meta.principalTitleEnd(p.name, team, end) : x.meta.principalTitle(p.name, team)),
+    description: clip(x.meta.principalDesc(p.name, team, bossNotes(p).join(' '))),
+    lastmod: principalsUpdated,
+    priority: '0.6',
+    jsonLd: [
+      crumbsLd(site, [
+        { name: tr.crumbs.home, path: '/' },
+        { name: x.crumbs.principals, path: '/team-principals' },
+        { name: p.name, path: principalPath(p) },
+      ]),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: p.name,
+        jobTitle: 'Formula 1 team principal',
+        worksFor: { '@type': 'SportsTeam', name: team, sport: 'Formula 1' },
+      },
+      faqLd(bossFaq(p)),
+    ],
   };
 }

@@ -17,6 +17,7 @@ import { DriverCard } from '../components/DriverCard';
 import { Eyebrow, H2, Page, PageTitle } from '../components/Shell';
 import { teamFaq, teamsIndexFaq } from '../seo';
 import { teamInfo, teamInfoSources } from '../data/history';
+import { principalOfTeam, principalPath } from '../data/principals';
 import { tx } from '../i18n/extra';
 import { Faq, NewsList } from './DriverPage';
 
@@ -51,11 +52,20 @@ export function TeamPage({ team }: { team: Team }) {
         <>
           <H2>{x.team.infoTitle}</H2>
           <dl className="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-3">
-            {[
-              [info.principalNote === 'advisor' ? x.team.advisor : x.team.principal, info.principal],
+            {([
+              [
+                info.principalNote === 'advisor' ? x.team.advisor : x.team.principal,
+                principalOfTeam(team.id) ? (
+                  <a href={href(principalPath(principalOfTeam(team.id)!))} className="hover:text-flag">
+                    {info.principal}
+                  </a>
+                ) : (
+                  info.principal
+                ),
+              ],
               [x.team.powerUnit, info.powerUnit],
               [x.team.base, `${info.base}, ${new Intl.DisplayNames([tr.locale], { type: 'region' }).of(info.country)}`],
-            ].map(([label, value]) => (
+            ] as [string, React.ReactNode][]).map(([label, value]) => (
               <div key={label} className="border-l-2 border-line pl-3">
                 <dt className="text-xs font-semibold uppercase tracking-widest text-muted">{label}</dt>
                 <dd className="mt-1 font-cond text-xl font-black uppercase italic">{value}</dd>

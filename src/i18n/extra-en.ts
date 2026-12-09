@@ -7,6 +7,7 @@ const en = {
     latam: 'Latin American drivers',
     former: 'Former drivers',
     salaries: 'Driver salaries',
+    principals: 'Team principals',
   },
   crumbs: {
     seasons: 'Seasons',
@@ -15,6 +16,7 @@ const en = {
     latam: 'Latin America',
     former: 'Former drivers',
     salaries: 'Salaries',
+    principals: 'Team principals',
   },
   season: {
     eyebrow: 'Season archive',
@@ -162,6 +164,51 @@ const en = {
     lowestA: (names: string, money: string) =>
       `${names}, with reported base salaries of ${money}. Rookies and young drivers usually earn the least.`,
   },
+  bosses: {
+    eyebrow: 'Team bosses',
+    indexH1: 'F1 team principals',
+    indexH1b: (y: number) => `${y} contracts`,
+    indexLede: (y: number) =>
+      `Who runs each Formula 1 team in ${y}, since when, and how long their contract runs. Teams rarely publish the length of a team principal's deal; where they have not, we say so.`,
+    colTeam: 'Team',
+    colBoss: 'Team principal',
+    colSince: 'In charge since',
+    colUntil: 'Contract until',
+    undisclosed: 'Not published',
+    advisorTag: 'executive advisor',
+    expiredShort: 'no new deal announced',
+    eyebrowOne: (team: string) => `${team} team principal`,
+    h1b: 'contract',
+    factNationality: 'Nationality',
+    contractTitle: 'Contract',
+    dealYears: (name: string, team: string, signed: string, end: number) =>
+      `${team} announced a new contract for ${name} in ${signed}. It runs until the end of the ${end} season.`,
+    dealYearsPast: (name: string, team: string, signed: string, end: number) =>
+      `${team} announced a new contract for ${name} in ${signed}, running until the end of the ${end} season. No new contract has been announced since.`,
+    dealMulti: (name: string, team: string, signed: string) =>
+      `${name} signed a new multi-year contract with ${team} in ${signed}. The team has not said how long it runs.`,
+    dealLong: (name: string, team: string, signed: string) =>
+      `${name} signed a new long-term contract with ${team} in ${signed}. The team has not said how long it runs.`,
+    dealNone: (name: string, team: string, since: string) =>
+      `${name} has led ${team} since ${since}. The length of the contract has not been published.`,
+    advisorNote: (name: string, team: string) =>
+      `${name} is ${team}'s executive advisor and leads the team without the team principal title.`,
+    shareholderNote: (name: string, team: string) => `${name} is also a shareholder in ${team}.`,
+    successorNote: (name: string, team: string, y: number) =>
+      `Reports say ${name} will take over as ${team} team principal for ${y}. ${team} has not confirmed it yet.`,
+    untilQ: (name: string) => `When does ${name}'s contract end?`,
+    sinceQ: (name: string, team: string) => `How long has ${name} led ${team}?`,
+    sinceA: (name: string, team: string, since: string) => `${name} has led ${team} since ${since}.`,
+    longestQ: 'Which F1 team principal has the longest contract?',
+    longestA: (list: string, end: number) => `${list}, with contracts until the end of ${end}.`,
+    longestServingQ: 'Who is the longest-serving F1 team principal?',
+    longestServingA: (name: string, team: string, since: string) => `${name}, who has led ${team} since ${since}.`,
+    publishedQ: 'Do F1 teams publish team principal contracts?',
+    publishedA: (n: number, total: number) =>
+      `Rarely in full. Of the ${total} teams, ${n} have published an end date for their team principal's current deal. The others only say "multi-year" or "long-term", or nothing at all.`,
+    indexLink: 'All F1 team principals →',
+    otherBosses: 'Other team principals',
+  },
   builder: {
     eyebrow: 'Your prediction',
     h1: 'Build the',
@@ -203,6 +250,12 @@ const en = {
     salariesTitle: (y: number) => `F1 Driver Salaries ${y}: What Every Driver Earns`,
     salariesDesc: (y: number, top: string) =>
       `Reported base salaries of all F1 drivers in ${y}, from highest to lowest: ${top}. With sources, contract end dates and what is not included.`,
+    principalsTitle: (y: number) => `F1 Team Principals ${y}: Who Runs Each Team and Their Contracts`,
+    principalsDesc: (y: number, n: number, names: string) =>
+      `All ${n} F1 team bosses for ${y} and how long their contracts run: ${names}. With sources.`,
+    principalTitleEnd: (name: string, team: string, end: number) => `${name} Contract: ${team} Team Principal Until ${end}`,
+    principalTitle: (name: string, team: string) => `${name} Contract as ${team} Team Principal`,
+    principalDesc: (name: string, team: string, text: string) => `When does ${name}'s contract as ${team} team principal end? ${text}`,
   },
 };
 
