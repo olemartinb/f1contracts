@@ -3,6 +3,7 @@ import { careerOf, changes, data, driverPath, stintYears, getTeam, gridDrivers, 
 import { changeText, href, noteOf, salaryOf, t } from './i18n';
 import { homeFaq, whenEnds, type FaqItem } from './faq';
 import { currentDriver, nextSeasonChanges, teamInfo } from './data/history';
+import { reserveOf } from './data/reserves';
 import { pastByName, pastPath } from './data/past';
 import { tx } from './i18n/extra';
 import { salaryOfDriver, salarySeason, salarySource } from './data/salaries';
@@ -20,7 +21,20 @@ export function teamInfoFaq(tm: Team): FaqItem[] {
       a: info.principalNote === 'advisor' ? x.advisorA(info.principal, tm.name, y) : x.principalA(info.principal, tm.name, y),
     },
     { q: x.puQ(tm.name), a: x.puA(tm.name, info.powerUnit, y) },
+    ...reserveFaq(tm),
   ];
+}
+
+/** "Who is the X reserve driver?" for next season, saying so when only the current season's reserve is known. */
+export function reserveFaq(tm: Team): FaqItem[] {
+  const r = reserveOf(tm.id);
+  if (!r) return [];
+  const x = tx().team;
+  const y = data.nextSeason;
+  const names = t().list(r.drivers);
+  const n = r.drivers.length;
+  const a = !n ? x.reserveNoneA(tm.name, y) : r.season >= y ? x.reserveA(names, tm.name, y, n) : x.reserveOldA(names, tm.name, r.season, y, n);
+  return [{ q: x.reserveQ(tm.name, y), a }];
 }
 import { YEARS_OUT } from './components/cells';
 

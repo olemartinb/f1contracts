@@ -1,0 +1,61 @@
+{
+  "_about": "Official F1 reserve drivers per team. season: the season the listed drivers hold the role (next season once announced, otherwise the current one). drivers: empty when the team has named no official reserve. Only names confirmed by the team or several major outlets; development, simulator and test-only roles are left out.",
+  "updated": "2026-12-09",
+  "teams": {
+    "mclaren": {
+      "season": 2026,
+      "drivers": ["Leonardo Fornaroli", "Pato O'Ward"],
+      "sources": [{ "label": "McLaren", "url": "https://www.mclaren.com/racing/formula-1/2026/reserve-drivers-and-driver-development-programme-line-up/" }]
+    },
+    "mercedes": {
+      "season": 2026,
+      "drivers": ["Frederik Vesti"],
+      "sources": [{ "label": "Formula 1", "url": "https://www.formula1.com/en/latest/article/who-are-the-reserve-drivers-for-each-f1-team-in-2026.Ce8YvwuVJGLkVNgERX21U" }]
+    },
+    "red-bull": {
+      "season": 2027,
+      "drivers": ["Nikola Tsolov"],
+      "sources": [{ "label": "FIA Formula 2", "url": "https://www.fiaformula2.com/en/latest/article/nikola-tsolov-confirmed-as-red-bull-reserve-driver-for-the-2027-formula-1-season.62tsmKhHWnFXozjG0GU4v3" }]
+    },
+    "ferrari": {
+      "season": 2027,
+      "drivers": ["Antonio Giovinazzi", "Dino Beganovic"],
+      "sources": [{ "label": "Crash.net", "url": "https://www.crash.net/f1/news/1107614/1/ferrari-give-f2-driver-huge-opportunity-promotion-f1-reserve-role" }]
+    },
+    "williams": {
+      "season": 2026,
+      "drivers": ["Luke Browning"],
+      "sources": [{ "label": "Formula 1", "url": "https://www.formula1.com/en/latest/article/williams-confirm-browning-as-reserve-driver-for-2026-f1-season.6qyk1ZpS8qVgkXMkPQc4Ue" }]
+    },
+    "racing-bulls": {
+      "season": 2027,
+      "drivers": ["Nikola Tsolov"],
+      "sources": [{ "label": "The Race", "url": "https://www.the-race.com/formula-1/tsolov-gets-twin-f1-2027-reserve-role-to-prepare-him-for-race-seat/" }]
+    },
+    "aston-martin": {
+      "season": 2026,
+      "drivers": ["Jak Crawford"],
+      "sources": [{ "label": "Formula 1", "url": "https://www.formula1.com/en/latest/article/who-are-the-reserve-drivers-for-each-f1-team-in-2026.Ce8YvwuVJGLkVNgERX21U" }]
+    },
+    "haas": {
+      "season": 2026,
+      "drivers": ["Ryo Hirakawa"],
+      "sources": [{ "label": "Formula 1", "url": "https://www.formula1.com/en/latest/article/who-are-the-reserve-drivers-for-each-f1-team-in-2026.Ce8YvwuVJGLkVNgERX21U" }]
+    },
+    "audi": {
+      "season": 2026,
+      "drivers": [],
+      "sources": [{ "label": "PlanetF1", "url": "https://www.planetf1.com/news/audi-f1-2026-austrian-grand-prix" }]
+    },
+    "alpine": {
+      "season": 2026,
+      "drivers": ["Frederik Vesti"],
+      "sources": [{ "label": "Formula 1", "url": "https://www.formula1.com/en/latest/article/aron-leaves-alpine-as-vesti-doubles-up-in-reserve-role-for-enstone-squad.78ZKSJQKTokE51DkFvRY2B" }]
+    },
+    "cadillac": {
+      "season": 2026,
+      "drivers": ["Zhou Guanyu"],
+      "sources": [{ "label": "Formula 1", "url": "https://www.formula1.com/en/latest/article/who-are-the-reserve-drivers-for-each-f1-team-in-2026.Ce8YvwuVJGLkVNgERX21U" }]
+    }
+  }
+}
