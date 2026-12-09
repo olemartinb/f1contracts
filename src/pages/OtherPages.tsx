@@ -21,6 +21,7 @@ import { principalOfTeam, principalPath } from '../data/principals';
 import { tx } from '../i18n/extra';
 import { Faq, NewsList } from './DriverPage';
 import { pairs } from '../data/compare';
+import { reserveOf } from '../data/reserves';
 import { CompareLink } from './ComparePages';
 
 const lede = 'mt-6 max-w-2xl text-lg leading-relaxed text-muted';
@@ -31,6 +32,7 @@ export function TeamPage({ team }: { team: Team }) {
   const others = data.teams.filter((x) => x.id !== team.id);
   const news = changes.filter((c) => c.team === team.id || drivers.some((d) => d.id === c.driver));
   const info = teamInfo(team.id);
+  const reserve = reserveOf(team.id);
   const x = tx();
   return (
     <Page
@@ -54,7 +56,7 @@ export function TeamPage({ team }: { team: Team }) {
       {info && (
         <>
           <H2>{x.team.infoTitle}</H2>
-          <dl className="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-3">
+          <dl className="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
             {([
               [
                 info.principalNote === 'advisor' ? x.team.advisor : x.team.principal,
@@ -68,6 +70,21 @@ export function TeamPage({ team }: { team: Team }) {
               ],
               [x.team.powerUnit, info.powerUnit],
               [x.team.base, `${info.base}, ${new Intl.DisplayNames([tr.locale], { type: 'region' }).of(info.country)}`],
+              ...(reserve
+                ? [
+                    [
+                      reserve.drivers.length > 1 ? x.team.reserves : x.team.reserve,
+                      <>
+                        {reserve.drivers.length ? tr.list(reserve.drivers) : x.team.reserveNone}
+                        {reserve.season < data.nextSeason && (
+                          <span className="block font-body text-xs font-normal normal-case not-italic text-muted">
+                            {x.team.reserveOld(reserve.season, data.nextSeason)}
+                          </span>
+                        )}
+                      </>,
+                    ],
+                  ]
+                : []),
             ] as [string, React.ReactNode][]).map(([label, value]) => (
               <div key={label} className="border-l-2 border-line pl-3">
                 <dt className="text-xs font-semibold uppercase tracking-widest text-muted">{label}</dt>
@@ -77,7 +94,7 @@ export function TeamPage({ team }: { team: Team }) {
           </dl>
           <p className="mt-3 text-sm text-muted">
             {tr.faq.sources}:{' '}
-            {teamInfoSources.map((src, i) => (
+            {[...teamInfoSources, ...(reserve?.sources ?? [])].map((src, i) => (
               <span key={src.url}>
                 {i > 0 && ', '}
                 <a href={src.url} target="_blank" rel="noopener" className="underline-offset-4 hover:text-flag hover:underline">
