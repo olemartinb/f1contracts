@@ -3,7 +3,7 @@ import seasonsJson from './seasons.json';
 import teamInfoJson from './teamInfo.json';
 import juniorsJson from './juniors.json';
 import rumoursJson from './rumours.json';
-import { data, gridDrivers, type Driver } from './index';
+import { data, getTeam, gridDrivers, type Driver } from './index';
 
 export interface SeasonTeam {
   team: string;
@@ -99,3 +99,22 @@ export interface Rumour {
 /** Driver market rumours, newest first (src/data/rumours.json). */
 export const rumours = ([...rumoursJson.rumours] as Rumour[]).sort((a, b) => b.date.localeCompare(a.date));
 export const rumoursFor = (driverId: string) => rumours.filter((r) => r.driverId === driverId);
+
+const sameTeamName = (a: string, b: string) => a === b || a.startsWith(`${b} `) || b.startsWith(`${a} `);
+
+/** How next season's grid (f1data.json) differs from the current season's regular line-ups (seasons.json). */
+export function nextSeasonChanges() {
+  const prev = seasonByYear(data.currentSeason);
+  if (!prev) return undefined;
+  const before = teamOf(prev);
+  const joined: Driver[] = [];
+  const moved: { driver: Driver; from: string }[] = [];
+  for (const d of gridDrivers) {
+    const old = before.get(d.name);
+    if (!old) joined.push(d);
+    else if (!sameTeamName(getTeam(d.team).name, old)) moved.push({ driver: d, from: old });
+  }
+  const names = new Set(gridDrivers.map((d) => d.name));
+  const left = [...before].filter(([name]) => !names.has(name)).map(([name, team]) => ({ name, team }));
+  return { joined, moved, left };
+}

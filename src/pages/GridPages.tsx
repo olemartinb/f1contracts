@@ -1,19 +1,48 @@
-import { data, driverPath, getTeam, gridDrivers, leavingDrivers, teamPath } from '../data';
+import { data, driverPath, getTeam, gridDrivers, teamPath } from '../data';
 import { href, t } from '../i18n';
 import { DriverCard } from '../components/DriverCard';
 import { Flag } from '../components/Grid';
 import { Eyebrow, H2, Page, PageTitle } from '../components/Shell';
-import { endingAfter, gridFaq, oocFaq } from '../seo';
+import { endingAfter, gridChangeLines, gridFaq, oocFaq, outAfterNext } from '../seo';
+import { pairPath, pairs } from '../data/compare';
+import { principalOfTeam, principalPath } from '../data/principals';
+import { tx } from '../i18n/extra';
 import { Faq } from './DriverPage';
 import { YearLinks } from './MarketPage';
 import { textColor } from '../color';
+
+/** Team principal and teammate comparison links under a team's name in the grid table. */
+function TeamExtras({ teamId }: { teamId: string }) {
+  const x = tx();
+  const boss = principalOfTeam(teamId);
+  const pair = pairs.find((p) => p.team.id === teamId);
+  if (!boss && !pair) return null;
+  return (
+    <span className="mt-0.5 flex flex-wrap gap-x-3 text-sm font-normal text-muted">
+      {boss && (
+        <span>
+          {boss.title === 'advisor' ? x.team.advisor : x.team.principal}:{' '}
+          <a href={href(principalPath(boss))} className="font-semibold text-paint hover:text-flag">
+            {boss.name}
+          </a>
+        </span>
+      )}
+      {pair && (
+        <a href={href(pairPath(pair))} className="font-semibold text-flag hover:underline">
+          {x.gridMore.compare} →
+        </a>
+      )}
+    </span>
+  );
+}
 
 /** /grid: the confirmed line-up for next season as a table. */
 export function GridPage() {
   const tr = t();
   const g = tr.gridPage;
   const y = data.nextSeason;
-  const rookies = gridDrivers.filter((d) => d.rookie);
+  const changeLines = gridChangeLines();
+  const out = outAfterNext;
   return (
     <Page
       crumbs={[
@@ -39,6 +68,7 @@ export function GridPage() {
                 <a href={href(teamPath(team))} className="font-cond text-xl font-black uppercase italic hover:text-flag">
                   {team.name}
                 </a>
+                <TeamExtras teamId={team.id} />
               </th>
             </tr>
             {gridDrivers
@@ -67,27 +97,47 @@ export function GridPage() {
         ))}
       </table>
 
+      <p className="mt-3 text-sm text-muted">{tr.home.numbersNote(data.currentSeason)}</p>
+
       <H2>{g.newTitle(y)}</H2>
-      {rookies.length || leavingDrivers.length ? (
+      {changeLines.length ? (
         <ul className="space-y-2 text-lg leading-relaxed">
-          {rookies.map((d) => (
-            <li key={d.id}>
-              <a href={href(driverPath(d))} className="font-semibold hover:text-flag">
-                {g.joins(d.name, getTeam(d.team).name)}
-              </a>
-            </li>
-          ))}
-          {leavingDrivers.map((d) => (
-            <li key={d.id}>
-              <a href={href(driverPath(d))} className="font-semibold hover:text-flag">
-                {g.leavesTeam(d.name, getTeam(d.team).name)}
-              </a>
+          {changeLines.map((l) => (
+            <li key={l.text}>
+              {l.path ? (
+                <a href={href(l.path)} className="font-semibold hover:text-flag">
+                  {l.text}
+                </a>
+              ) : (
+                <span className="font-semibold">{l.text}</span>
+              )}
             </li>
           ))}
         </ul>
       ) : (
         <p className="text-muted">{g.noChanges}</p>
       )}
+
+      <H2>{tr.home.marketTitle(out.length, y)}</H2>
+      <p className="max-w-2xl text-lg leading-relaxed text-muted">
+        {tr.home.marketLede(y)}{' '}
+        <a href={href('/driver-market')} className="font-semibold text-flag underline-offset-4 hover:underline">
+          {tr.home.marketLink(y + 1)}
+        </a>
+      </p>
+      <ul className="mt-6 grid gap-x-8 sm:grid-cols-2">
+        {out.map((d) => (
+          <li key={d.id} className="flex items-baseline justify-between gap-3 border-b border-line py-2">
+            <a href={href(driverPath(d))} className="font-semibold hover:text-flag">
+              {d.name}
+            </a>
+            <span className="text-sm text-muted">
+              {getTeam(d.team).name}
+              {d.optionYear && ` · ${tr.option(d.optionYear)}`}
+            </span>
+          </li>
+        ))}
+      </ul>
 
       <H2>{tr.driver.questions}</H2>
       <Faq items={gridFaq()} />

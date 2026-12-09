@@ -2,7 +2,8 @@
 import { careerOf, changes, data, driverPath, stintYears, getTeam, gridDrivers, lastName, leavingDrivers, teamDrivers, teamPath, type Driver, type Team } from './data';
 import { changeText, href, noteOf, salaryOf, t } from './i18n';
 import { homeFaq, whenEnds, type FaqItem } from './faq';
-import { teamInfo } from './data/history';
+import { currentDriver, nextSeasonChanges, teamInfo } from './data/history';
+import { pastByName, pastPath } from './data/past';
 import { tx } from './i18n/extra';
 import { salaryOfDriver, salarySeason, salarySource } from './data/salaries';
 import { salaryMoney } from './money';
@@ -120,12 +121,42 @@ export function marketFaq(): FaqItem[] {
   ];
 }
 
+/** One line per driver change from the current season to next season's grid, with a link where we have a page. */
+export function gridChangeLines(): { text: string; path?: string }[] {
+  const tr = t();
+  const g = tr.gridPage;
+  const m = tx().gridMore;
+  const c = nextSeasonChanges();
+  if (!c) return [];
+  const pathOf = (name: string) => {
+    const d = currentDriver(name);
+    if (d) return driverPath(d);
+    const p = pastByName.get(name);
+    return p ? pastPath(p) : undefined;
+  };
+  return [
+    ...c.joined.map((d) => ({
+      text: !d.rookie && careerOf(d).length ? m.returns(d.name, getTeam(d.team).name) : g.joins(d.name, getTeam(d.team).name),
+      path: driverPath(d),
+    })),
+    ...c.moved.map(({ driver: d, from }) => ({ text: m.moves(d.name, from, getTeam(d.team).name), path: driverPath(d) })),
+    ...c.left.map(({ name, team }) => ({ text: g.leavesTeam(name, team), path: pathOf(name) })),
+  ];
+}
+
 export function gridFaq(): FaqItem[] {
   const tr = t();
   const f = tr.faq;
   const y = data.nextSeason;
   const rookies = gridDrivers.filter((d) => d.rookie);
+  const lines = gridChangeLines();
+  const out = outAfterNext;
+  const max = Math.max(...gridDrivers.map((d) => d.contractEnd));
+  const longest = gridDrivers.filter((d) => d.contractEnd === max).map((d) => `${d.name} (${getTeam(d.team).name})`);
   return [
+    { q: tx().gridMore.changesQ(data.currentSeason, y), a: lines.length ? lines.map((l) => l.text).join(' ') : tr.gridPage.noChanges },
+    { q: f.outAfterQ(y), a: f.outAfterA(out.length, y, tr.list(out.map((d) => `${d.name} (${getTeam(d.team).name})`))) },
+    { q: f.longestQ, a: f.longestA(tr.list(longest), longest.length, max) },
     { q: f.gridTeamsQ(y), a: f.gridTeamsA(data.teams.length, gridDrivers.length, y) },
     { q: f.newTeamsQ(y), a: f.newTeamsA(y, data.teams.length) },
     {

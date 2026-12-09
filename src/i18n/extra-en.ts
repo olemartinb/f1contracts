@@ -258,6 +258,12 @@ const en = {
     indexLink: 'All F1 teammate comparisons →',
     link: (A: string, B: string) => `Compare ${A} and ${B} →`,
   },
+  gridMore: {
+    moves: (name: string, from: string, to: string) => `${name} moves from ${from} to ${to}.`,
+    returns: (name: string, team: string) => `${name} returns to F1 with ${team}.`,
+    changesQ: (prev: number, y: number) => `What changes on the F1 grid from ${prev} to ${y}?`,
+    compare: 'Compare drivers',
+  },
   builder: {
     eyebrow: 'Your prediction',
     h1: 'Build the',

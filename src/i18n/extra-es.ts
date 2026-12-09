@@ -222,6 +222,12 @@ const extra: ExtraDict = {
     indexLink: 'Todas las comparativas de compañeros →',
     link: (A, B) => `Comparar a ${A} y ${B} →`,
   },
+  gridMore: {
+    moves: (name, from, to) => `${name} pasa de ${from} a ${to}.`,
+    returns: (name, team) => `${name} vuelve a la F1 con ${team}.`,
+    changesQ: (prev, y) => `¿Qué cambia en la parrilla de F1 de ${prev} a ${y}?`,
+    compare: 'Comparar pilotos',
+  },
   builder: {
     eyebrow: 'Tu predicción',
     h1: 'Crea la',
