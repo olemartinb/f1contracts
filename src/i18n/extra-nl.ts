@@ -2,8 +2,8 @@
 import type { ExtraDict } from './extra-en';
 
 const extra: ExtraDict = {
-  nav: { seasons: 'Eerdere seizoenen', juniors: 'Juniorcoureurs', latam: 'Latijns-Amerikaanse coureurs', former: 'Oud-coureurs', salaries: 'Salarissen van coureurs', principals: 'Teambazen', compare: 'Teamgenoten vergeleken' },
-  crumbs: { seasons: 'Seizoenen', season: (y) => `F1 ${y}`, juniors: 'Juniorcoureurs', latam: 'Latijns-Amerika', former: 'Oud-coureurs', salaries: 'Salarissen', principals: 'Teambazen', compare: 'Teamgenoten' },
+  nav: { seasons: 'Eerdere seizoenen', juniors: 'Juniorcoureurs', latam: 'Latijns-Amerikaanse coureurs', former: 'Oud-coureurs', salaries: 'Salarissen van coureurs', principals: 'Teambazen', compare: 'Teamgenoten vergeleken', rookies: 'F1-rookies' },
+  crumbs: { seasons: 'Seizoenen', season: (y) => `F1 ${y}`, juniors: 'Juniorcoureurs', latam: 'Latijns-Amerika', former: 'Oud-coureurs', salaries: 'Salarissen', principals: 'Teambazen', compare: 'Teamgenoten', rookies: 'Rookies' },
   season: {
     eyebrow: 'Seizoensarchief',
     h1: (y) => `F1 ${y}`,
@@ -228,6 +228,28 @@ const extra: ExtraDict = {
     changesQ: (prev, y) => `Wat verandert er op de F1-grid van ${prev} naar ${y}?`,
     compare: 'Rijders vergelijken',
   },
+  rookies: {
+    eyebrow: 'Nieuw op de grid',
+    h1: 'F1-rookies',
+    h1b: (y) => `seizoen ${y}`,
+    lede: (y, from) => `De rijders die in ${y} fulltime debuteren in de Formule 1, de rijders in hun tweede seizoen, de academierijders die als volgende aan de beurt zijn, en alle F1-rookies sinds ${from}.`,
+    nextTitle: (y) => `Rookies in ${y}`,
+    nextNone: (y) => `Nog geen enkele rookie heeft een bevestigd zitje voor ${y}.`,
+    secondTitle: (y) => `Tweede seizoen in ${y}`,
+    juniorsTitle: 'De volgende in de rij',
+    juniorsLede: (y) => `Academierijders met een bevestigd programma voor ${y}, de meest waarschijnlijke toekomstige rookies.`,
+    juniorsLink: 'Alle juniorrijders →',
+    bySeasonTitle: 'F1-rookies per seizoen',
+    colSeason: 'Seizoen',
+    colRookies: 'Fulltime rookies',
+    noneSeason: 'Geen',
+    note: 'Een rookie is hier een vaste rijder in het seizoen van zijn eerste F1-race. Wie in een eerder seizoen al als invaller reed, telt niet mee.',
+    countQ: (from) => `Hoeveel F1-rookies zijn er sinds ${from} geweest?`,
+    countA: (n, from, to, max, years) => `${n} fulltime rookies begonnen tussen ${from} en ${to} aan hun eerste F1-seizoen. Het meeste in één seizoen was ${max}, in ${years}.`,
+    secondQ: (y) => `Welke F1-rijders beginnen in ${y} aan hun tweede seizoen?`,
+    secondA: (list, y) => `${list}, na een rookieseizoen in ${y}.`,
+    link: (y) => `F1-rookies voor ${y} →`,
+  },
   builder: {
     eyebrow: 'Jouw voorspelling',
     h1: 'Bouw de',
@@ -271,6 +293,8 @@ const extra: ExtraDict = {
     compareIndexDesc: (y, n, names, y2) => `Alle ${n} F1-rijdersduo’s voor ${y} vergeleken: ${names} en meer. Einde contract, salarissen en wie veiliger zit voor ${y2}.`,
     compareTitle: (A, B, y) => `${A} vs ${B}: contracten en salarissen vergeleken (${y})`,
     compareDesc: (A, B, text) => `${A} vs ${B}: ${text}`,
+    rookiesTitle: (y, from) => `F1-rookies ${y}: wie debuteert, en alle rookies sinds ${from}`,
+    rookiesDesc: (y, names, from) => `De F1-rookies van ${y} (${names}), rijders in hun tweede seizoen, de junioren die eraan komen en alle fulltime rookies sinds ${from}.`,
   },
 };
 

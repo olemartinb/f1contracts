@@ -5,8 +5,8 @@ import type { ExtraDict } from './extra-en';
 const deN = (n: string) => (/^[AEIOUÀÂÉÈÊÎÔ]/i.test(n) ? `d'${n}` : `de ${n}`);
 
 const extra: ExtraDict = {
-  nav: { seasons: 'Saisons passées', juniors: 'Pilotes juniors', latam: "Pilotes d'Amérique latine", former: 'Anciens pilotes', salaries: 'Salaires des pilotes', principals: "Directeurs d'écurie", compare: 'Coéquipiers comparés' },
-  crumbs: { seasons: 'Saisons', season: (y) => `F1 ${y}`, juniors: 'Pilotes juniors', latam: 'Amérique latine', former: 'Anciens pilotes', salaries: 'Salaires', principals: "Directeurs d'écurie", compare: 'Coéquipiers' },
+  nav: { seasons: 'Saisons passées', juniors: 'Pilotes juniors', latam: "Pilotes d'Amérique latine", former: 'Anciens pilotes', salaries: 'Salaires des pilotes', principals: "Directeurs d'écurie", compare: 'Coéquipiers comparés', rookies: 'Rookies de F1' },
+  crumbs: { seasons: 'Saisons', season: (y) => `F1 ${y}`, juniors: 'Pilotes juniors', latam: 'Amérique latine', former: 'Anciens pilotes', salaries: 'Salaires', principals: "Directeurs d'écurie", compare: 'Coéquipiers', rookies: 'Rookies' },
   season: {
     eyebrow: 'Archives des saisons',
     h1: (y) => `F1 ${y}`,
@@ -231,6 +231,28 @@ const extra: ExtraDict = {
     changesQ: (prev, y) => `Qu'est-ce qui change sur la grille de F1 entre ${prev} et ${y} ?`,
     compare: 'Comparer les pilotes',
   },
+  rookies: {
+    eyebrow: 'Nouveaux venus',
+    h1: 'Rookies de F1',
+    h1b: (y) => `saison ${y}`,
+    lede: (y, from) => `Les pilotes qui font leurs débuts à temps plein en Formule 1 en ${y}, ceux qui entament leur deuxième saison, les jeunes des académies prêts à monter, et tous les rookies de F1 depuis ${from}.`,
+    nextTitle: (y) => `Rookies en ${y}`,
+    nextNone: (y) => `Aucun rookie n'a encore de baquet confirmé pour ${y}.`,
+    secondTitle: (y) => `Deuxième saison en ${y}`,
+    juniorsTitle: 'Les prochains',
+    juniorsLede: (y) => `Les pilotes d'académie au programme confirmé pour ${y}, les futurs rookies les plus probables.`,
+    juniorsLink: 'Tous les pilotes juniors →',
+    bySeasonTitle: 'Rookies de F1 par saison',
+    colSeason: 'Saison',
+    colRookies: 'Rookies à temps plein',
+    noneSeason: 'Aucun',
+    note: 'Ici, un rookie est un pilote titulaire lors de la saison de sa première course en F1. Ceux qui avaient déjà couru comme remplaçants une saison plus tôt ne sont pas comptés.',
+    countQ: (from) => `Combien de rookies en F1 depuis ${from} ?`,
+    countA: (n, from, to, max, years) => `${n} rookies à temps plein ont commencé leur première saison de F1 entre ${from} et ${to}. Le record sur une saison est de ${max}, en ${years}.`,
+    secondQ: (y) => `Quels pilotes de F1 entament leur deuxième saison en ${y} ?`,
+    secondA: (list, y) => `${list}, après une saison de rookie en ${y}.`,
+    link: (y) => `Rookies de F1 en ${y} →`,
+  },
   builder: {
     eyebrow: 'Votre pronostic',
     h1: 'Composez la',
@@ -274,6 +296,8 @@ const extra: ExtraDict = {
     compareIndexDesc: (y, n, names, y2) => `Les ${n} duos de coéquipiers de F1 pour ${y} comparés : ${names} et plus. Fin de contrat, salaires et qui est le plus sûr pour ${y2}.`,
     compareTitle: (A, B, y) => `${A} vs ${B} : contrats et salaires comparés (${y})`,
     compareDesc: (A, B, text) => `${A} vs ${B} : ${text}`,
+    rookiesTitle: (y, from) => `Rookies F1 ${y} : qui débute, et tous les rookies depuis ${from}`,
+    rookiesDesc: (y, names, from) => `Les rookies de F1 en ${y} (${names}), les pilotes en deuxième saison, les juniors qui arrivent et tous les rookies à temps plein depuis ${from}.`,
   },
 };
 

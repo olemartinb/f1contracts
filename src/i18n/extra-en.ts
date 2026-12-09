@@ -9,6 +9,7 @@ const en = {
     salaries: 'Driver salaries',
     principals: 'Team principals',
     compare: 'Teammate comparisons',
+    rookies: 'F1 rookies',
   },
   crumbs: {
     seasons: 'Seasons',
@@ -19,6 +20,7 @@ const en = {
     salaries: 'Salaries',
     principals: 'Team principals',
     compare: 'Teammates',
+    rookies: 'Rookies',
   },
   season: {
     eyebrow: 'Season archive',
@@ -264,6 +266,28 @@ const en = {
     changesQ: (prev: number, y: number) => `What changes on the F1 grid from ${prev} to ${y}?`,
     compare: 'Compare drivers',
   },
+  rookies: {
+    eyebrow: 'New on the grid',
+    h1: 'F1 rookies',
+    h1b: (y: number) => `${y} season`,
+    lede: (y: number, from: number) => `The drivers making their full-time Formula 1 debut in ${y}, those entering their second season, the academy drivers next in line, and every F1 rookie since ${from}.`,
+    nextTitle: (y: number) => `Rookies in ${y}`,
+    nextNone: (y: number) => `No rookie has a confirmed race seat for ${y} yet.`,
+    secondTitle: (y: number) => `Second season in ${y}`,
+    juniorsTitle: 'Next in line',
+    juniorsLede: (y: number) => `Academy drivers with a confirmed programme for ${y}, the likeliest future rookies.`,
+    juniorsLink: 'All junior drivers →',
+    bySeasonTitle: 'F1 rookies by season',
+    colSeason: 'Season',
+    colRookies: 'Full-time rookies',
+    noneSeason: 'None',
+    note: 'A rookie here is a regular driver in the season of their first F1 race. Drivers who first raced as a stand-in in an earlier season are not counted.',
+    countQ: (from: number) => `How many F1 rookies have there been since ${from}?`,
+    countA: (n: number, from: number, to: number, max: number, years: string) => `${n} full-time rookies started their first F1 season between ${from} and ${to}. The most in a single season was ${max}, in ${years}.`,
+    secondQ: (y: number) => `Which F1 drivers start their second season in ${y}?`,
+    secondA: (list: string, y: number) => `${list}, after a rookie season in ${y}.`,
+    link: (y: number) => `F1 rookies for ${y} →`,
+  },
   builder: {
     eyebrow: 'Your prediction',
     h1: 'Build the',
@@ -315,6 +339,8 @@ const en = {
     compareIndexDesc: (y: number, n: number, names: string, y2: number) => `All ${n} F1 teammate pairs for ${y} compared: ${names} and more. Contract end dates, salaries and who is safer for ${y2}.`,
     compareTitle: (A: string, B: string, y: number) => `${A} vs ${B}: Contracts and Salaries Compared (${y})`,
     compareDesc: (A: string, B: string, text: string) => `${A} vs ${B}: ${text}`,
+    rookiesTitle: (y: number, from: number) => `F1 Rookies ${y}: Who Debuts, and Every Rookie Since ${from}`,
+    rookiesDesc: (y: number, names: string, from: number) => `The ${y} F1 rookies (${names}), drivers in their second season, the juniors next in line and every full-time rookie since ${from}.`,
   },
 };
 

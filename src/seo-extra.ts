@@ -13,6 +13,7 @@ import {
 import { lastTeam, pastDrivers, pastPath, pastSpan, pastTeams, pastUpdated, type PastDriver } from './data/past';
 import { dealExpired, principalPath, principals, principalsUpdated, principalTeam, type Principal } from './data/principals';
 import { salaries, salariesUpdated, salaryOfDriver, salarySeason, salarySource, salaryTotal } from './data/salaries';
+import { nextRookies, rookiesBySeason, secondSeason } from './data/rookies';
 import { coveredFor, pairPath, pairs, safeSeason, teammatesSince, verdict, type Pair } from './data/compare';
 import { salaryMoney } from './money';
 import { pastText, rumourText, t } from './i18n';
@@ -433,5 +434,44 @@ export function compareMeta(site: string, p: Pair): PageMeta {
       ]),
       faqLd(compareFaq(p)),
     ],
+  };
+}
+
+export function rookiesFaq(): FaqItem[] {
+  const tr = t();
+  const r = tx().rookies;
+  const y = data.nextSeason;
+  const next = nextRookies();
+  const second = secondSeason();
+  const past = rookiesBySeason().filter((s) => s.year <= data.currentSeason);
+  const from = Math.min(...past.map((s) => s.year));
+  const n = past.reduce((k, s) => k + s.names.length, 0);
+  const max = Math.max(...past.map((s) => s.names.length));
+  const maxYears = past.filter((s) => s.names.length === max).map((s) => String(s.year)).reverse();
+  const items: FaqItem[] = [
+    {
+      q: tr.faq.gridRookiesQ(y),
+      a: next.length ? `${tr.list(next.map((d) => `${d.name} (${getTeam(d.team).name})`))}.` : tr.faq.gridRookiesNone(y),
+    },
+  ];
+  if (second.length) items.push({ q: r.secondQ(y), a: r.secondA(tr.list(second.map((d) => `${d.name} (${getTeam(d.team).name})`)), data.currentSeason) });
+  items.push({ q: r.countQ(from), a: r.countA(n, from, data.currentSeason, max, tr.list(maxYears)) });
+  return items;
+}
+
+export const rookiesFrom = () => Math.min(...rookiesBySeason().map((s) => s.year));
+
+export function rookiesMeta(site: string): PageMeta {
+  const tr = t();
+  const x = tx();
+  const y = data.nextSeason;
+  const names = nextRookies().map((d) => d.name);
+  return {
+    path: '/rookies',
+    title: titled(x.meta.rookiesTitle(y, rookiesFrom())),
+    description: clip(x.meta.rookiesDesc(y, names.length ? tr.list(names) : '–', rookiesFrom())),
+    lastmod: data.updated,
+    priority: '0.7',
+    jsonLd: [crumbsLd(site, [{ name: tr.crumbs.home, path: '/' }, { name: x.crumbs.rookies, path: '/rookies' }]), faqLd(rookiesFaq())],
   };
 }

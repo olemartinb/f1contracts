@@ -2,8 +2,8 @@
 import type { ExtraDict } from './extra-en';
 
 const extra: ExtraDict = {
-  nav: { seasons: 'Temporadas anteriores', juniors: 'Pilotos júnior', latam: 'Pilotos latinoamericanos', former: 'Pilotos anteriores', salaries: 'Salarios de los pilotos', principals: 'Jefes de equipo', compare: 'Comparativas de compañeros' },
-  crumbs: { seasons: 'Temporadas', season: (y) => `F1 ${y}`, juniors: 'Pilotos júnior', latam: 'Latinoamérica', former: 'Pilotos anteriores', salaries: 'Salarios', principals: 'Jefes de equipo', compare: 'Compañeros' },
+  nav: { seasons: 'Temporadas anteriores', juniors: 'Pilotos júnior', latam: 'Pilotos latinoamericanos', former: 'Pilotos anteriores', salaries: 'Salarios de los pilotos', principals: 'Jefes de equipo', compare: 'Comparativas de compañeros', rookies: 'Novatos de F1' },
+  crumbs: { seasons: 'Temporadas', season: (y) => `F1 ${y}`, juniors: 'Pilotos júnior', latam: 'Latinoamérica', former: 'Pilotos anteriores', salaries: 'Salarios', principals: 'Jefes de equipo', compare: 'Compañeros', rookies: 'Novatos' },
   season: {
     eyebrow: 'Archivo de temporadas',
     h1: (y) => `F1 ${y}`,
@@ -228,6 +228,28 @@ const extra: ExtraDict = {
     changesQ: (prev, y) => `¿Qué cambia en la parrilla de F1 de ${prev} a ${y}?`,
     compare: 'Comparar pilotos',
   },
+  rookies: {
+    eyebrow: 'Caras nuevas',
+    h1: 'Novatos de F1',
+    h1b: (y) => `temporada ${y}`,
+    lede: (y, from) => `Los pilotos que debutan a tiempo completo en la Fórmula 1 en ${y}, los que afrontan su segunda temporada, los pilotos de academia que esperan su turno y todos los novatos de F1 desde ${from}.`,
+    nextTitle: (y) => `Novatos en ${y}`,
+    nextNone: (y) => `Todavía ningún novato tiene asiento confirmado para ${y}.`,
+    secondTitle: (y) => `Segunda temporada en ${y}`,
+    juniorsTitle: 'Los siguientes',
+    juniorsLede: (y) => `Pilotos de academia con programa confirmado para ${y}, los candidatos más claros a futuros novatos.`,
+    juniorsLink: 'Todos los pilotos júnior →',
+    bySeasonTitle: 'Novatos de F1 por temporada',
+    colSeason: 'Temporada',
+    colRookies: 'Novatos a tiempo completo',
+    noneSeason: 'Ninguno',
+    note: 'Aquí un novato es un piloto titular en la temporada de su primera carrera de F1. No se cuentan los que ya habían corrido como sustitutos en una temporada anterior.',
+    countQ: (from) => `¿Cuántos novatos ha habido en la F1 desde ${from}?`,
+    countA: (n, from, to, max, years) => `${n} novatos a tiempo completo empezaron su primera temporada de F1 entre ${from} y ${to}. El máximo en una temporada fue ${max}, en ${years}.`,
+    secondQ: (y) => `¿Qué pilotos de F1 afrontan su segunda temporada en ${y}?`,
+    secondA: (list, y) => `${list}, tras su temporada de novato en ${y}.`,
+    link: (y) => `Novatos de F1 para ${y} →`,
+  },
   builder: {
     eyebrow: 'Tu predicción',
     h1: 'Crea la',
@@ -271,6 +293,8 @@ const extra: ExtraDict = {
     compareIndexDesc: (y, n, names, y2) => `Las ${n} parejas de compañeros de F1 para ${y}, comparadas: ${names} y más. Fin de contrato, salarios y quién está más seguro para ${y2}.`,
     compareTitle: (A, B, y) => `${A} vs ${B}: contratos y salarios comparados (${y})`,
     compareDesc: (A, B, text) => `${A} vs ${B}: ${text}`,
+    rookiesTitle: (y, from) => `Novatos de F1 ${y}: quién debuta y todos los novatos desde ${from}`,
+    rookiesDesc: (y, names, from) => `Los novatos de F1 en ${y} (${names}), los pilotos en su segunda temporada, los júnior que vienen y todos los novatos desde ${from}.`,
   },
 };
 
