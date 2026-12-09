@@ -1,0 +1,88 @@
+{
+  "_about": "Team principals (or the person leading a team without that title) and what is known about their contracts. since: month they took charge (YYYY-MM). deal: the latest contract news; kind is 'years' (fixed end), 'multi' (multi-year, length not published), 'long' (long-term, length not published) or 'none' (no contract news published). end and basis only when an end year is known. title 'advisor' = leads the team without the team principal title. successor: a reported replacement that is not yet official. Every entry needs sources. Feeds /team-principals and /team-principals/<id>.",
+  "updated": "2026-12-09",
+  "principals": [
+    {
+      "id": "andrea-stella", "name": "Andrea Stella", "nationality": "ITA", "team": "mclaren", "title": "principal", "since": "2023-01",
+      "deal": { "signed": "2024-08", "kind": "multi" },
+      "sources": [{ "label": "McLaren", "url": "https://www.mclaren.com/racing/formula-1/2024/mclaren-formula-1-team-extends-contract-of-team-principal-andrea-stella/" }]
+    },
+    {
+      "id": "toto-wolff", "name": "Toto Wolff", "nationality": "AUT", "team": "mercedes", "title": "principal", "since": "2013-01",
+      "deal": { "signed": "2024-01", "kind": "years", "end": 2026, "basis": "official" },
+      "shareholder": true,
+      "sources": [
+        { "label": "RACER", "url": "https://racer.com/2024/01/15/wolff-signs-mercedes-contract-extension-to-2026/" },
+        { "label": "Sky Sports", "url": "https://www.skysports.com/f1/news/12040/13048725/toto-wolff-signs-new-deal-with-mercedes-to-stay-until-end-of-2026-and-says-im-not-going-anywhere" }
+      ]
+    },
+    {
+      "id": "laurent-mekies", "name": "Laurent Mekies", "nationality": "FRA", "team": "red-bull", "title": "principal", "since": "2025-07",
+      "deal": { "signed": "2026-10", "kind": "years", "end": 2031, "basis": "official" },
+      "sources": [
+        { "label": "Formula1.com", "url": "https://www.formula1.com/en/latest/article/mekies-commits-to-long-term-contract-extension-as-red-bull-team-principal.1NfCP1Zas2IAzVa3sNa3yf" },
+        { "label": "RACER", "url": "https://racer.com/2026/10/14/red-bull-locks-in-mekies-as-team-principal-and-ceo-through-2031" }
+      ]
+    },
+    {
+      "id": "frederic-vasseur", "name": "Frédéric Vasseur", "nationality": "FRA", "team": "ferrari", "title": "principal", "since": "2023-01",
+      "deal": { "signed": "2025-07", "kind": "multi" },
+      "sources": [
+        { "label": "Ferrari", "url": "https://www.ferrari.com/en-EN/corporate/articles/fred-vasseur-multiple-year-contract" },
+        { "label": "Formula1.com", "url": "https://www.formula1.com/en/latest/article/ferrari-hand-vasseur-new-multi-year-contract-to-continue-as-team-principal.5RIg7O4nudaiWncjPjjB7g" }
+      ]
+    },
+    {
+      "id": "james-vowles", "name": "James Vowles", "nationality": "GBR", "team": "williams", "title": "principal", "since": "2023-01",
+      "deal": { "signed": "2025-06", "kind": "long" },
+      "sources": [
+        { "label": "Williams", "url": "https://www.williamsf1.com/posts/43186e40-a855-4d61-87f1-a83ca253bc1d/james-vowles-new-contract" },
+        { "label": "Formula1.com", "url": "https://www.formula1.com/en/latest/article/williams-team-principal-james-vowles-signs-new-long-term-contract.tlw4pS12ZCoZdyA4UHwUK" }
+      ]
+    },
+    {
+      "id": "alan-permane", "name": "Alan Permane", "nationality": "GBR", "team": "racing-bulls", "title": "principal", "since": "2025-07",
+      "deal": { "signed": "2026-11", "kind": "years", "end": 2031, "basis": "official" },
+      "sources": [
+        { "label": "Formula1.com", "url": "https://www.formula1.com/en/latest/article/alan-permane-signs-deal-to-stay-as-racing-bulls-team-principal-through-to-2031.cuuzgpmUrpg3TLeF14TRy" },
+        { "label": "RACER", "url": "https://racer.com/2026/11/06/permane-to-stay-as-racing-bulls-team-principal-through-2031" }
+      ]
+    },
+    {
+      "id": "adrian-newey", "name": "Adrian Newey", "nationality": "GBR", "team": "aston-martin", "title": "principal", "since": "2026-01",
+      "deal": { "kind": "none" },
+      "shareholder": true,
+      "successor": { "name": "Jonathan Wheatley", "season": 2027 },
+      "sources": [
+        { "label": "Sky Sports", "url": "https://www.skysports.com/f1/news/12433/13475798/adrian-newey-aston-martin-name-legendary-designer-as-new-f1-team-principal-from-2026-season-replacing-andy-cowell" },
+        { "label": "GPFans", "url": "https://www.gpfans.com/en/f1-news/1093921/aston-martin-chief-exit-mike-krack-new-team-principal-jonathan-wheatley-incoming/" }
+      ]
+    },
+    {
+      "id": "ayao-komatsu", "name": "Ayao Komatsu", "nationality": "JPN", "team": "haas", "title": "principal", "since": "2024-01",
+      "deal": { "kind": "none" },
+      "sources": [{ "label": "Haas", "url": "https://haasf1team.com/news/moneygram-haas-f1-team-appoints-ayao-komatsu-team-principal" }]
+    },
+    {
+      "id": "mattia-binotto", "name": "Mattia Binotto", "nationality": "ITA", "team": "audi", "title": "principal", "since": "2026-03",
+      "deal": { "kind": "none" },
+      "sources": [
+        { "label": "Audi", "url": "https://www.audi.com/en/press-releases/new-management-structure-for-the-audi-f1-project-17076" },
+        { "label": "Formula1.com", "url": "https://www.formula1.com/en/latest/article/audi-announce-team-boss-wheatley-to-abandon-with-immediate-effect.1WqcMA6UUNOuruqoQcPb3Q" }
+      ]
+    },
+    {
+      "id": "flavio-briatore", "name": "Flavio Briatore", "nationality": "ITA", "team": "alpine", "title": "advisor", "since": "2024-06",
+      "deal": { "kind": "none" },
+      "sources": [{ "label": "Formula1.com", "url": "https://www.formula1.com/en/latest/article/alpine-announce-further-team-changes-as-flavio-briatore-returns-in-executive.14mfyaJthQ4dBCx36Kpl6q" }]
+    },
+    {
+      "id": "marcin-budkowski", "name": "Marcin Budkowski", "nationality": "POL", "team": "cadillac", "title": "principal", "since": "2026-08",
+      "deal": { "kind": "none" },
+      "sources": [
+        { "label": "Formula1.com", "url": "https://www.formula1.com/en/latest/article/cadillac-announce-former-alpine-executive-director-marcin-budkowski-as-new-team-principal.1ND2UAvC4XAHuztr8zVq2o" },
+        { "label": "RACER", "url": "https://racer.com/2026/08/12/budkowski-replaces-lowdon-as-cadillac-f1-team-principal" }
+      ]
+    }
+  ]
+}

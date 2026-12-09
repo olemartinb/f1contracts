@@ -42,7 +42,7 @@ export { stintYears };
 const ISO: Record<string, string> = {
   AUS: 'AU', BEL: 'BE', BRA: 'BR', CAN: 'CA', CHN: 'CN', DEN: 'DK', ESP: 'ES', FIN: 'FI', FRA: 'FR', GBR: 'GB',
   GER: 'DE', INA: 'ID', ITA: 'IT', JPN: 'JP', MEX: 'MX', NED: 'NL', NZL: 'NZ', POL: 'PL', RUS: 'RU', SWE: 'SE',
-  USA: 'US', VEN: 'VE', ARG: 'AR', MON: 'MC', THA: 'TH',
+  USA: 'US', VEN: 'VE', ARG: 'AR', MON: 'MC', THA: 'TH', AUT: 'AT', SUI: 'CH',
 };
 export function countryName(code: string, locale: string) {
   const iso = ISO[code];

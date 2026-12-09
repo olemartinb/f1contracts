@@ -111,6 +111,7 @@ export function SiteFooter() {
             <li><a className="hover:text-paint" href={href('/latin-america')}>{tx().nav.latam}</a></li>
             <li><a className="hover:text-paint" href={href('/drivers/former')}>{tx().nav.former}</a></li>
             <li><a className="hover:text-paint" href={href('/salaries')}>{tx().nav.salaries}</a></li>
+            <li><a className="hover:text-paint" href={href('/team-principals')}>{tx().nav.principals}</a></li>
             <li><a className="hover:text-paint" href="/changes.xml">{f.rss}</a></li>
             <li><a className="hover:text-paint" href={href('/#faq')}>{f.faq}</a></li>
             <li><a className="hover:text-paint" href="/privacy">{f.privacy}</a></li>

@@ -11,9 +11,11 @@ import { JuniorsPage, LatamPage, RumoursPage, SeasonPage, SeasonsIndex } from '.
 import GridBuilderPage from './pages/GridBuilder';
 import { FormerDriversIndex, PastDriverPage } from './pages/PastPages';
 import { SalariesPage } from './pages/SalariesPage';
+import { PrincipalPage, PrincipalsIndex } from './pages/PrincipalPages';
+import { principals } from './data/principals';
 import { pastDrivers } from './data/past';
 import { rumours, seasons } from './data/history';
-import { builderMeta, formerIndexMeta, salariesMeta, juniorsMeta, latamMeta, pastMeta, rumoursMeta, seasonMeta, seasonsIndexMeta } from './seo-extra';
+import { builderMeta, formerIndexMeta, principalMeta, principalsMeta, salariesMeta, juniorsMeta, latamMeta, pastMeta, rumoursMeta, seasonMeta, seasonsIndexMeta } from './seo-extra';
 import { adsense } from './config';
 import { changes, data, driverById, driverPath, teamById, teamPath } from './data';
 import { href, LANGS, missingTranslations, setLang, setPath, t, type Lang } from './i18n';
@@ -59,6 +61,8 @@ function pageDefs(): PageDef[] {
     { meta: formerIndexMeta, node: () => <FormerDriversIndex /> },
     ...pastDrivers.map((p) => ({ meta: (s: string) => pastMeta(s, p), node: () => <PastDriverPage driver={p} /> })),
     { meta: salariesMeta, node: () => <SalariesPage /> },
+    { meta: principalsMeta, node: () => <PrincipalsIndex /> },
+    ...principals.map((p) => ({ meta: (s: string) => principalMeta(s, p), node: () => <PrincipalPage principal={p} /> })),
     { meta: teamsIndexMeta, node: () => <TeamsIndex /> },
     { meta: marketMeta, node: () => <MarketPage /> },
     { meta: gridMeta, node: () => <GridPage /> },
