@@ -3,7 +3,7 @@
   "season": 2026,
   "updated": "2026-12-02",
   "source": { "label": "RacingNews365, via NBC", "url": "https://www.nbcnewyork.com/news/sports/f1-driver-salaries-how-much-paid-2026-season/6472776/" },
-  "forbes": { "year": 2025, "driver": "max-verstappen", "amount": 76, "source": { "label": "Motorsport.com", "url": "https://www.motorsport.com/f1/news/highest-paid-f1-drivers-in-2025-max-verstappen-still-leads-as-lando-norris-chases/10783754/" } },
+  "forbes": { "year": 2026, "driver": "max-verstappen", "amount": 72.5, "source": { "label": "Bleacher Report", "url": "https://bleacherreport.com/articles/25543301-max-verstappen-lewis-hamilton-2026s-highest-paid-f1-drivers-revealed-forbes-list" } },
   "drivers": [
     { "id": "max-verstappen", "min": 70 },
     { "id": "lewis-hamilton", "min": 60 },
