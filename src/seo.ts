@@ -234,7 +234,7 @@ export function homeMeta(site: string): PageMeta {
     lastmod: data.updated,
     priority: '1.0',
     jsonLd: [
-      { '@context': 'https://schema.org', '@type': 'WebSite', name: m.brand, url: `${site}${href('/')}` },
+      { '@context': 'https://schema.org', '@type': 'WebSite', name: m.brand, alternateName: 'F1-Contracts.com', url: `${site}${href('/')}` },
       {
         '@context': 'https://schema.org',
         '@type': 'WebPage',
