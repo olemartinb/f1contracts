@@ -54,6 +54,8 @@ const extra: ExtraDict = {
     reserves: 'Ersatzfahrer',
     reserveNone: 'Keiner benannt',
     reserveOld: (old, y) => `Stand ${old}. ${y} noch nicht bekannt`,
+    nextPrincipal: (name, y) => `${name} übernimmt am 1. Januar ${y}`,
+    nextPrincipalReported: (name, y) => `Berichten zufolge übernimmt ${name} ${y}`,
     reserveQ: (team, y) => `Wer ist ${y} Ersatzfahrer bei ${team}?`,
     reserveA: (names, team, y, n) => n === 1 ? `${names} ist ${y} Ersatzfahrer bei ${team}.` : `${names} sind ${y} die Ersatzfahrer bei ${team}.`,
     reserveOldA: (names, team, old, y, n) => `${team} hat den Ersatzfahrer für ${y} noch nicht bekannt gegeben. ${old} ${n === 1 ? 'hatte' : 'teilten sich'} ${names} die Rolle.`,

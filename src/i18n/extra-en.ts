@@ -73,6 +73,8 @@ const en = {
     reserves: 'Reserve drivers',
     reserveNone: 'None named',
     reserveOld: (old: number, y: number) => `In ${old}. ${y} not announced yet`,
+    nextPrincipal: (name: string, y: number) => `${name} takes over on 1 January ${y}`,
+    nextPrincipalReported: (name: string, y: number) => `Reported: ${name} takes over in ${y}`,
     reserveQ: (team: string, y: number) => `Who is the ${team} reserve driver for ${y}?`,
     reserveA: (names: string, team: string, y: number, n: number) => n === 1 ? `${names} is ${team}'s reserve driver for ${y}.` : `${names} are ${team}'s reserve drivers for ${y}.`,
     reserveOldA: (names: string, team: string, old: number, y: number, n: number) => `${team} has not announced its ${y} reserve driver yet. In ${old} the role ${n === 1 ? 'was held by' : 'was shared by'} ${names}.`,

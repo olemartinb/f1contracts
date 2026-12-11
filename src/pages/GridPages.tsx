@@ -25,6 +25,14 @@ function TeamExtras({ teamId }: { teamId: string }) {
           <a href={href(principalPath(boss))} className="font-semibold text-paint hover:text-flag">
             {boss.name}
           </a>
+          {boss.successor && (
+            <>
+              {' '}
+              ({boss.successor.confirmed
+                ? x.team.nextPrincipal(boss.successor.name, boss.successor.season)
+                : x.team.nextPrincipalReported(boss.successor.name, boss.successor.season)})
+            </>
+          )}
         </span>
       )}
       {pair && (

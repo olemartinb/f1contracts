@@ -33,6 +33,8 @@ export function TeamPage({ team }: { team: Team }) {
   const news = changes.filter((c) => c.team === team.id || drivers.some((d) => d.id === c.driver));
   const info = teamInfo(team.id);
   const reserve = reserveOf(team.id);
+  const boss = principalOfTeam(team.id);
+  const next = boss?.successor;
   const x = tx();
   return (
     <Page
@@ -60,13 +62,20 @@ export function TeamPage({ team }: { team: Team }) {
             {([
               [
                 info.principalNote === 'advisor' ? x.team.advisor : x.team.principal,
-                principalOfTeam(team.id) ? (
-                  <a href={href(principalPath(principalOfTeam(team.id)!))} className="hover:text-flag">
-                    {info.principal}
-                  </a>
-                ) : (
-                  info.principal
-                ),
+                <>
+                  {boss ? (
+                    <a href={href(principalPath(boss))} className="hover:text-flag">
+                      {info.principal}
+                    </a>
+                  ) : (
+                    info.principal
+                  )}
+                  {next && (
+                    <span className="block font-body text-xs font-normal normal-case not-italic text-muted">
+                      {next.confirmed ? x.team.nextPrincipal(next.name, next.season) : x.team.nextPrincipalReported(next.name, next.season)}
+                    </span>
+                  )}
+                </>,
               ],
               [x.team.powerUnit, info.powerUnit],
               [x.team.base, `${info.base}, ${new Intl.DisplayNames([tr.locale], { type: 'region' }).of(info.country)}`],
@@ -94,7 +103,7 @@ export function TeamPage({ team }: { team: Team }) {
           </dl>
           <p className="mt-3 text-sm text-muted">
             {tr.faq.sources}:{' '}
-            {[...teamInfoSources, ...(reserve?.sources ?? [])].map((src, i) => (
+            {[...teamInfoSources, ...(next ? (boss?.sources ?? []) : []), ...(reserve?.sources ?? [])].filter((src, i, all) => all.findIndex((o) => o.url === src.url) === i).map((src, i) => (
               <span key={src.url}>
                 {i > 0 && ', '}
                 <a href={src.url} target="_blank" rel="noopener" className="underline-offset-4 hover:text-flag hover:underline">
