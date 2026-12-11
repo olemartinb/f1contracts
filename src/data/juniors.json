@@ -7,6 +7,8 @@
     { "name": "Alba Larsen", "nationality": "DEN", "academy": "ferrari", "series": "F1 Academy", "seriesTeam": "", "source": { "label": "Ferrari", "url": "https://www.ferrari.com/en-EN/fda/articles/scuderia-fda-2027-programmes-confirmed" } },
     { "name": "Théophile Naël", "nationality": "FRA", "academy": "red-bull", "series": "F2", "seriesTeam": "Campos Racing", "source": { "label": "GrandPrix.com", "url": "https://www.grandprix.com/news/theophile-nael-joins-red-bull-junior-team-for-formula-2-move.html" } },
     { "name": "Alisha Palmowski", "nationality": "GBR", "academy": "red-bull", "series": "FRECA", "seriesTeam": "Rodin Motorsport", "source": { "label": "Red Bull Racing", "url": "https://www.redbullracing.com/int-en/alisha-palmowski-joins-red-bull-junior-team" } },
+    { "name": "Ella Häkkinen", "nationality": "FIN", "academy": "mclaren", "series": "F1 Academy", "seriesTeam": "", "source": { "label": "Formula1.com", "url": "https://formula1.com/en/latest/article/mclaren-sign-ella-hakkinen-for-2027-f1-academy-season.5DBykucmhtpcI73dFNKKgv" } },
+    { "name": "Kean Nakamura-Berta", "nationality": "JPN", "academy": "williams", "series": "F3", "seriesTeam": "Trident", "source": { "label": "PlanetF1", "url": "https://www.planetf1.com/news/kean-nakamura-berta-williams-formula-3-2027" } },
     { "name": "Freddie Slater", "nationality": "GBR", "academy": "audi", "series": "F2", "seriesTeam": "Invicta Racing", "source": { "label": "Grande Prêmio", "url": "https://grandepremio.com/en/f2/f2-2027-grid-takes-shape-as-audi-backed-slater-joins-ugochukwu-and-rising-stars/" } }
   ],
   "graduated": [
