@@ -109,7 +109,7 @@ const en = {
     updated: 'Updated',
     h1: 'F1 driver contracts',
     h1b: (y: number) => `${y} and beyond`,
-    lede: 'The whole Formula 1 grid, lined up by how long each driver is signed for. Longest deal on pole. Tap a driver for the details and the source.',
+    lede: 'F1 Contracts tracks every Formula 1 driver contract: the whole grid, lined up by how long each driver is signed for. Longest deal on pole. Tap a driver for the details and the source.',
     statSigned: (y: number) => `${y} seats signed`,
     statOut: (y: number) => `Out of contract after ${y}`,
     statLongest: (names: string) => `Longest deals: ${names}`,
@@ -283,7 +283,7 @@ const en = {
 
   meta: {
     brand: 'F1 Contracts',
-    homeTitle: (c: number, n: number) => `F1 Driver Contracts ${c} & ${n}: When Every Formula 1 Contract Expires`,
+    homeTitle: (_c: number, n: number) => `F1 Contracts ${n}: Every F1 Driver Contract and When It Expires`,
     homeDesc: (y: number) =>
       `Every F1 driver contract for ${y} and beyond: Verstappen, Hamilton, Norris, Leclerc, Antonelli and the full grid. Who is out of contract, option years and sources.`,
     driverTitle: (d: Driver, team: string, pay = false) =>
