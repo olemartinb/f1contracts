@@ -171,6 +171,7 @@ const extra: ExtraDict = {
     advisorNote: (name, team) => `${name} es el asesor ejecutivo de ${team} y dirige el equipo sin el título de jefe de equipo.`,
     shareholderNote: (name, team) => `${name} también es accionista de ${team}.`,
     successorNote: (name, team, y) => `Según la prensa, ${name} será el nuevo jefe de equipo de ${team} en ${y}. ${team} aún no lo ha confirmado.`,
+    successorConfirmedNote: (name, team, y) => `${team} ha confirmado que ${name} será su jefe de equipo desde el 1 de enero de ${y}.`,
     untilQ: (name) => `¿Hasta cuándo tiene contrato ${name}?`,
     sinceQ: (name, team) => `¿Desde cuándo dirige ${name} ${team}?`,
     sinceA: (name, team, since) => `${name} dirige ${team} desde ${since}.`,

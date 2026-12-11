@@ -110,7 +110,7 @@ const it: Dict = {
     updated: 'Aggiornato',
     h1: 'Contratti dei piloti di F1',
     h1b: (y: number) => `${y} e oltre`,
-    lede: 'Tutta la griglia di Formula 1, ordinata per durata del contratto di ogni pilota. Il contratto più lungo parte dalla pole. Tocca un pilota per i dettagli e la fonte.',
+    lede: 'F1 Contracts segue tutti i contratti dei piloti di Formula 1: tutta la griglia, ordinata per durata del contratto di ogni pilota. Il contratto più lungo parte dalla pole. Tocca un pilota per i dettagli e la fonte.',
     statSigned: (y: number) => `Sedili firmati per il ${y}`,
     statOut: (y: number) => `Senza contratto dopo il ${y}`,
     statLongest: (names: string) => `Contratti più lunghi: ${names}`,
@@ -283,7 +283,7 @@ const it: Dict = {
 
   meta: {
     brand: 'F1 Contracts',
-    homeTitle: (c: number, n: number) => `Contratti piloti F1 ${c} e ${n}: quando scade ogni contratto`,
+    homeTitle: (_c: number, n: number) => `F1 Contracts ${n}: i contratti di tutti i piloti F1 e quando scadono`,
     homeDesc: (y: number) =>
       `Tutti i contratti dei piloti di F1 per il ${y} e oltre: Verstappen, Hamilton, Norris, Leclerc, Antonelli e tutta la griglia. Chi è libero, opzioni e fonti.`,
     driverTitle: (d: Driver, team: string, pay = false) =>

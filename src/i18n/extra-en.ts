@@ -208,6 +208,8 @@ const en = {
     shareholderNote: (name: string, team: string) => `${name} is also a shareholder in ${team}.`,
     successorNote: (name: string, team: string, y: number) =>
       `Reports say ${name} will take over as ${team} team principal for ${y}. ${team} has not confirmed it yet.`,
+    successorConfirmedNote: (name: string, team: string, y: number) =>
+      `${team} has confirmed that ${name} takes over as team principal on 1 January ${y}.`,
     untilQ: (name: string) => `When does ${name}'s contract end?`,
     sinceQ: (name: string, team: string) => `How long has ${name} led ${team}?`,
     sinceA: (name: string, team: string, since: string) => `${name} has led ${team} since ${since}.`,

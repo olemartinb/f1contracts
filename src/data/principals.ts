@@ -14,7 +14,7 @@ export interface Principal {
   deal: { signed?: string; kind: 'years' | 'multi' | 'long' | 'none'; end?: number; basis?: Basis };
   shareholder?: boolean;
   /** A reported replacement that is not official yet. */
-  successor?: { name: string; season: number };
+  successor?: { name: string; season: number; confirmed?: boolean };
   sources: { label: string; url: string }[];
 }
 
