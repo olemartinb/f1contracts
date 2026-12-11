@@ -265,7 +265,10 @@ export function bossNotes(p: Principal): string[] {
   else notes.push(b.dealNone(p.name, team, monthYear(p.since)));
   if (p.title === 'advisor') notes.push(b.advisorNote(p.name, team));
   if (p.shareholder) notes.push(b.shareholderNote(p.name, team));
-  if (p.successor) notes.push(b.successorNote(p.successor.name, team, p.successor.season));
+  if (p.successor) {
+    const { name, season, confirmed } = p.successor;
+    notes.push(confirmed ? b.successorConfirmedNote(name, team, season) : b.successorNote(name, team, season));
+  }
   return notes;
 }
 

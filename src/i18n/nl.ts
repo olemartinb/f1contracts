@@ -110,7 +110,7 @@ const nl: Dict = {
     updated: 'Bijgewerkt',
     h1: 'Contracten van F1-coureurs',
     h1b: (y: number) => `${y} en verder`,
-    lede: 'De hele Formule 1-grid, opgesteld naar de looptijd van elk contract. Het langste contract staat op pole. Tik op een coureur voor de details en de bron.',
+    lede: 'F1 Contracts volgt elk contract van de Formule 1-coureurs: de hele grid, opgesteld naar de looptijd van elk contract. Het langste contract staat op pole. Tik op een coureur voor de details en de bron.',
     statSigned: (y: number) => `Zitjes voor ${y} vergeven`,
     statOut: (y: number) => `Contract loopt af na ${y}`,
     statLongest: (names: string) => `Langste contracten: ${names}`,
@@ -283,7 +283,7 @@ const nl: Dict = {
 
   meta: {
     brand: 'F1 Contracts',
-    homeTitle: (c: number, n: number) => `Formule 1 contracten ${c} & ${n}: wanneer elk contract afloopt`,
+    homeTitle: (_c: number, n: number) => `F1 Contracts ${n}: alle Formule 1 contracten en wanneer ze aflopen`,
     homeDesc: (y: number) =>
       `Alle F1-coureurscontracten voor ${y} en verder: Verstappen, Hamilton, Norris, Leclerc, Antonelli en de hele grid. Wie vrij komt, opties en bronnen.`,
     driverTitle: (d: Driver, team: string, pay = false) =>

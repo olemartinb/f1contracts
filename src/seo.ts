@@ -4,6 +4,7 @@ import { changeText, href, noteOf, salaryOf, t } from './i18n';
 import { homeFaq, whenEnds, type FaqItem } from './faq';
 import { currentDriver, nextSeasonChanges, teamInfo } from './data/history';
 import { reserveOf } from './data/reserves';
+import { principalOfTeam } from './data/principals';
 import { pastByName, pastPath } from './data/past';
 import { tx } from './i18n/extra';
 import { salaryOfDriver, salarySeason, salarySource } from './data/salaries';
@@ -18,11 +19,22 @@ export function teamInfoFaq(tm: Team): FaqItem[] {
   return [
     {
       q: x.principalQ(tm.name),
-      a: info.principalNote === 'advisor' ? x.advisorA(info.principal, tm.name, y) : x.principalA(info.principal, tm.name, y),
+      a: [
+        info.principalNote === 'advisor' ? x.advisorA(info.principal, tm.name, y) : x.principalA(info.principal, tm.name, y),
+        successorText(tm),
+      ].filter(Boolean).join(' '),
     },
     { q: x.puQ(tm.name), a: x.puA(tm.name, info.powerUnit, y) },
     ...reserveFaq(tm),
   ];
+}
+
+/** The announced next team principal, if any. */
+function successorText(tm: Team): string {
+  const next = principalOfTeam(tm.id)?.successor;
+  if (!next) return '';
+  const b = tx().bosses;
+  return next.confirmed ? b.successorConfirmedNote(next.name, tm.name, next.season) : b.successorNote(next.name, tm.name, next.season);
 }
 
 /** "Who is the X reserve driver?" for next season, saying so when only the current season's reserve is known. */

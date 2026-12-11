@@ -1,6 +1,6 @@
 {
   "_about": "Team principals (or the person leading a team without that title) and what is known about their contracts. since: month they took charge (YYYY-MM). deal: the latest contract news; kind is 'years' (fixed end), 'multi' (multi-year, length not published), 'long' (long-term, length not published) or 'none' (no contract news published). end and basis only when an end year is known. title 'advisor' = leads the team without the team principal title. successor: a reported replacement that is not yet official. Every entry needs sources. Feeds /team-principals and /team-principals/<id>.",
-  "updated": "2026-12-09",
+  "updated": "2026-12-11",
   "principals": [
     {
       "id": "andrea-stella", "name": "Andrea Stella", "nationality": "ITA", "team": "mclaren", "title": "principal", "since": "2023-01",
@@ -52,10 +52,10 @@
       "id": "adrian-newey", "name": "Adrian Newey", "nationality": "GBR", "team": "aston-martin", "title": "principal", "since": "2026-01",
       "deal": { "kind": "none" },
       "shareholder": true,
-      "successor": { "name": "Jonathan Wheatley", "season": 2027 },
+      "successor": { "name": "Jonathan Wheatley", "season": 2027, "confirmed": true },
       "sources": [
         { "label": "Sky Sports", "url": "https://www.skysports.com/f1/news/12433/13475798/adrian-newey-aston-martin-name-legendary-designer-as-new-f1-team-principal-from-2026-season-replacing-andy-cowell" },
-        { "label": "GPFans", "url": "https://www.gpfans.com/en/f1-news/1093921/aston-martin-chief-exit-mike-krack-new-team-principal-jonathan-wheatley-incoming/" }
+        { "label": "Aston Martin", "url": "https://www.astonmartinf1.com/en-GB/news/announcement/aston-martin-aramco-welcomes-jonathan-wheatley-as-team-principal" }
       ]
     },
     {
