@@ -102,9 +102,9 @@ export const rumoursFor = (driverId: string) => rumours.filter((r) => r.driverId
 
 const sameTeamName = (a: string, b: string) => a === b || a.startsWith(`${b} `) || b.startsWith(`${a} `);
 
-/** How next season's grid (f1data.json) differs from the current season's regular line-ups (seasons.json). */
+/** How next season's grid (f1data.json) differs from the season before it (seasons.json). */
 export function nextSeasonChanges() {
-  const prev = seasonByYear(data.currentSeason);
+  const prev = seasonByYear(data.nextSeason - 1);
   if (!prev) return undefined;
   const before = teamOf(prev);
   const joined: Driver[] = [];

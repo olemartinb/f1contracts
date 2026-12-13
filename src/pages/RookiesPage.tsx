@@ -94,7 +94,7 @@ export function RookiesPage() {
           {rookiesBySeason().map((s) => (
             <tr key={s.year} className="border-b border-line align-top">
               <th scope="row" className="px-3 py-3 font-cond text-lg font-black italic tabular-nums sm:px-4">
-                {s.year <= data.currentSeason ? (
+                {s.year < data.nextSeason ? (
                   <a href={href(`/seasons/${s.year}`)} className="hover:text-flag">
                     {s.year}
                   </a>

@@ -180,7 +180,7 @@ export function gridFaq(): FaqItem[] {
   const max = Math.max(...gridDrivers.map((d) => d.contractEnd));
   const longest = gridDrivers.filter((d) => d.contractEnd === max).map((d) => `${d.name} (${getTeam(d.team).name})`);
   return [
-    { q: tx().gridMore.changesQ(data.currentSeason, y), a: lines.length ? lines.map((l) => l.text).join(' ') : tr.gridPage.noChanges },
+    { q: tx().gridMore.changesQ(y - 1, y), a: lines.length ? lines.map((l) => l.text).join(' ') : tr.gridPage.noChanges },
     { q: f.outAfterQ(y), a: f.outAfterA(out.length, y, tr.list(out.map((d) => `${d.name} (${getTeam(d.team).name})`))) },
     { q: f.longestQ, a: f.longestA(tr.list(longest), longest.length, max) },
     { q: f.gridTeamsQ(y), a: f.gridTeamsA(data.teams.length, gridDrivers.length, y) },

@@ -446,7 +446,7 @@ export function rookiesFaq(): FaqItem[] {
   const y = data.nextSeason;
   const next = nextRookies();
   const second = secondSeason();
-  const past = rookiesBySeason().filter((s) => s.year <= data.currentSeason);
+  const past = rookiesBySeason().filter((s) => s.year < y);
   const from = Math.min(...past.map((s) => s.year));
   const n = past.reduce((k, s) => k + s.names.length, 0);
   const max = Math.max(...past.map((s) => s.names.length));
@@ -457,8 +457,8 @@ export function rookiesFaq(): FaqItem[] {
       a: next.length ? `${tr.list(next.map((d) => `${d.name} (${getTeam(d.team).name})`))}.` : tr.faq.gridRookiesNone(y),
     },
   ];
-  if (second.length) items.push({ q: r.secondQ(y), a: r.secondA(tr.list(second.map((d) => `${d.name} (${getTeam(d.team).name})`)), data.currentSeason) });
-  items.push({ q: r.countQ(from), a: r.countA(n, from, data.currentSeason, max, tr.list(maxYears)) });
+  if (second.length) items.push({ q: r.secondQ(y), a: r.secondA(tr.list(second.map((d) => `${d.name} (${getTeam(d.team).name})`)), y - 1) });
+  items.push({ q: r.countQ(from), a: r.countA(n, from, y - 1, max, tr.list(maxYears)) });
   return items;
 }
 
