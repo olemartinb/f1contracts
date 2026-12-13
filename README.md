@@ -47,7 +47,10 @@ Text for these pages is in `src/i18n/extra-en.ts` (English, the template) and `s
 
 Every driver and team gets its own pre-rendered page (`/drivers/<id>`, `/teams/<id>`), plus `/drivers`, `/teams` and `/changes`, all listed in `sitemap.xml`. There is also a `/driver-market` page for the next season's market, a `/grid` page with the confirmed line-up, `/out-of-contract/<year>` pages for later years, and an RSS feed of changes at `/changes.xml`.
 
-`npm run build` renders a social preview image for each driver and the market page into `public/og/` (`scripts/og-images.mjs`, using Playwright and the Barlow fonts in `scripts/og/`). Where Playwright isn't installed, the committed images are kept. At the end of a season, move `currentSeason` and `nextSeason` forward and update the year in the `<title>` and meta tags in `index.html`.
+`npm run build` renders a social preview image for each driver and the market page into `public/og/` (`scripts/og-images.mjs`, using Playwright and the Barlow fonts in `scripts/og/`). Where Playwright isn't installed, the committed images are kept. Seasons in `f1data.json`: `nextSeason` is the season the site is about (its grid, its contracts), and `currentSeason` is the season being raced or last raced. The yearly cycle:
+
+- **Season start** (first race weekend, around March): set `currentSeason` to `nextSeason`, so both are the same year. The site keeps showing that season's grid, and "what's new" compares it with the season before.
+- **Season end** (after the final race): archive the season in `seasons.json`, then move `nextSeason` forward by one and update the year in the `<title>` and meta tags in `index.html`. `currentSeason` stays on the finished season over the winter.
 
 ## Languages
 
