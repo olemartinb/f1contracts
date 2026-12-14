@@ -1,6 +1,18 @@
 {
   "entries": [
     {
+      "date": "2026-12-14",
+      "team": "ferrari",
+      "text": "Frédéric Vasseur resigned as Ferrari team principal with immediate effect. CEO Benedetto Vigna leads the team on an interim basis until a permanent successor is named.",
+      "source": { "label": "Ferrari", "url": "https://www.ferrari.com/en-EN/corporate/articles/ferrari-announces-the-resignation-of-frederic-vasseur" }
+    },
+    {
+      "date": "2026-12-10",
+      "team": "aston-martin",
+      "text": "Aston Martin confirmed Jonathan Wheatley as team principal from 1 January 2027. Adrian Newey stays on as managing technical partner.",
+      "source": { "label": "Aston Martin", "url": "https://www.astonmartinf1.com/en-GB/news/announcement/aston-martin-aramco-welcomes-jonathan-wheatley-as-team-principal" }
+    },
+    {
       "date": "2026-11-26",
       "driver": "oliver-bearman",
       "text": "Haas confirmed Oliver Bearman for 2027 on a new contract, completing the 2027 grid.",
@@ -73,6 +85,12 @@
       "source": { "label": "Formula1.com", "url": "https://www.formula1.com/en/latest/article/lando-norris-commits-future-to-mclaren-as-he-signs-new-deal-until-the-end-of-2030.7ErHTktjoW2mAo5zEEtuA0" }
     },
     {
+      "date": "2026-08-12",
+      "team": "cadillac",
+      "text": "Cadillac named Marcin Budkowski team principal, replacing Graeme Lowdon.",
+      "source": { "label": "Formula1.com", "url": "https://www.formula1.com/en/latest/article/cadillac-announce-former-alpine-executive-director-marcin-budkowski-as-new-team-principal.1ND2UAvC4XAHuztr8zVq2o" }
+    },
+    {
       "date": "2026-08",
       "driver": "franco-colapinto",
       "text": "Alpine took up its option on Franco Colapinto for 2027.",
@@ -101,6 +119,12 @@
       "driver": "charles-leclerc",
       "text": "Charles Leclerc extended his Ferrari contract before the Monaco Grand Prix; reported to run to the end of 2028.",
       "source": { "label": "Sky Sports", "url": "https://www.skysports.com/f1/news/12433/13550326/charles-leclerc-ferrari-driver-extends-contract-with-team-ahead-of-home-monaco-grand-prix" }
+    },
+    {
+      "date": "2026-03",
+      "team": "audi",
+      "text": "Jonathan Wheatley left Audi with immediate effect. Mattia Binotto took over the running of the team.",
+      "source": { "label": "Formula1.com", "url": "https://www.formula1.com/en/latest/article/audi-announce-team-boss-wheatley-to-leave-with-immediate-effect.1WqcMA6UUNOuruqoQcPb3Q" }
     }
   ]
 }
