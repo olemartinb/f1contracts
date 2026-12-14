@@ -264,6 +264,7 @@ export function bossNotes(p: Principal): string[] {
   else if (d.kind === 'long') notes.push(b.dealLong(p.name, team, signed));
   else notes.push(b.dealNone(p.name, team, monthYear(p.since)));
   if (p.title === 'advisor') notes.push(b.advisorNote(p.name, team));
+  if (p.title === 'interim') notes.push(b.interimNote(p.name, team));
   if (p.shareholder) notes.push(b.shareholderNote(p.name, team));
   if (p.successor) {
     const { name, season, confirmed } = p.successor;
@@ -283,7 +284,12 @@ export function bossFaq(p: Principal): FaqItem[] {
     { q: b.sinceQ(p.name, team), a: b.sinceA(p.name, team, monthYear(p.since)) },
     {
       q: x.team.principalQ(team),
-      a: p.title === 'advisor' ? x.team.advisorA(p.name, team, y) : x.team.principalA(p.name, team, y),
+      a:
+        p.title === 'advisor'
+          ? x.team.advisorA(p.name, team, y)
+          : p.title === 'interim'
+            ? x.team.interimA(p.name, team)
+            : x.team.principalA(p.name, team, y),
     },
   ];
 }

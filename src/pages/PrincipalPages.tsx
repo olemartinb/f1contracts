@@ -56,6 +56,7 @@ export function PrincipalsIndex() {
                   <span className="block text-sm text-muted">
                     {team.name}
                     {p.title === 'advisor' && ` · ${b.advisorTag}`}
+                    {p.title === 'interim' && ` · ${b.interimTag}`}
                     <span className="sm:hidden"> · {monthYear(p.since)}</span>
                   </span>
                 </th>

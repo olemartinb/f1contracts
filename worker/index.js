@@ -5,6 +5,11 @@ const CANONICAL_HOST = 'www.f1-contracts.com';
 const REDIRECT_HOSTS = new Set(['f1-contracts.com']);
 const ROOT_FILES = new Set(['/ads.txt', '/robots.txt']);
 
+// Pages that moved: old path (without language prefix) -> new path.
+const MOVED = {
+  '/team-principals/frederic-vasseur': '/team-principals/benedetto-vigna',
+};
+
 const SECURITY_HEADERS = {
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
@@ -76,6 +81,12 @@ export default {
     }
 
     if (/^\/og\/[\w/-]+\.(jpg|png)$/.test(pathname)) return ogImage(pathname, request.method);
+
+    const moved = pathname.match(/^(\/(?:es|pt|de|nl|it|fr))?(\/.*)$/);
+    if (moved && MOVED[moved[2]]) {
+      url.pathname = (moved[1] ?? '') + MOVED[moved[2]];
+      return Response.redirect(url.toString(), 301);
+    }
 
     const path = resolve(pathname);
     if (!path) {

@@ -1,6 +1,6 @@
 {
   "_about": "Team principals (or the person leading a team without that title) and what is known about their contracts. since: month they took charge (YYYY-MM). deal: the latest contract news; kind is 'years' (fixed end), 'multi' (multi-year, length not published), 'long' (long-term, length not published) or 'none' (no contract news published). end and basis only when an end year is known. title 'advisor' = leads the team without the team principal title. successor: a reported replacement that is not yet official. Every entry needs sources. Feeds /team-principals and /team-principals/<id>.",
-  "updated": "2026-12-11",
+  "updated": "2026-12-14",
   "principals": [
     {
       "id": "andrea-stella", "name": "Andrea Stella", "nationality": "ITA", "team": "mclaren", "title": "principal", "since": "2023-01",
@@ -25,11 +25,11 @@
       ]
     },
     {
-      "id": "frederic-vasseur", "name": "Frédéric Vasseur", "nationality": "FRA", "team": "ferrari", "title": "principal", "since": "2023-01",
-      "deal": { "signed": "2025-07", "kind": "multi" },
+      "id": "benedetto-vigna", "name": "Benedetto Vigna", "nationality": "ITA", "team": "ferrari", "title": "interim", "since": "2026-12",
+      "deal": { "kind": "none" },
       "sources": [
-        { "label": "Ferrari", "url": "https://www.ferrari.com/en-EN/corporate/articles/fred-vasseur-multiple-year-contract" },
-        { "label": "Formula1.com", "url": "https://www.formula1.com/en/latest/article/ferrari-hand-vasseur-new-multi-year-contract-to-continue-as-team-principal.5RIg7O4nudaiWncjPjjB7g" }
+        { "label": "Ferrari", "url": "https://www.ferrari.com/en-EN/corporate/articles/ferrari-announces-the-resignation-of-frederic-vasseur" },
+        { "label": "Formula1.com", "url": "https://www.formula1.com/en/latest/article/ferrari-announce-shock-resignation-of-vasseur-as-team-principal.6sDbGd3CnEIpptINL4jMUw" }
       ]
     },
     {

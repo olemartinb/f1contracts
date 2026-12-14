@@ -75,6 +75,8 @@ const en = {
     reserveOld: (old: number, y: number) => `In ${old}. ${y} not announced yet`,
     nextPrincipal: (name: string, y: number) => `${name} takes over on 1 January ${y}`,
     nextPrincipalReported: (name: string, y: number) => `Reported: ${name} takes over in ${y}`,
+    interim: 'Interim team principal',
+    interimA: (name: string, team: string) => `${name} leads ${team} as interim team principal until a permanent one is appointed.`,
     reserveQ: (team: string, y: number) => `Who is the ${team} reserve driver for ${y}?`,
     reserveA: (names: string, team: string, y: number, n: number) => n === 1 ? `${names} is ${team}'s reserve driver for ${y}.` : `${names} are ${team}'s reserve drivers for ${y}.`,
     reserveOldA: (names: string, team: string, old: number, y: number, n: number) => `${team} has not announced its ${y} reserve driver yet. In ${old} the role ${n === 1 ? 'was held by' : 'was shared by'} ${names}.`,
@@ -212,6 +214,9 @@ const en = {
       `Reports say ${name} will take over as ${team} team principal for ${y}. ${team} has not confirmed it yet.`,
     successorConfirmedNote: (name: string, team: string, y: number) =>
       `${team} has confirmed that ${name} takes over as team principal on 1 January ${y}.`,
+    interimTag: 'interim',
+    interimNote: (name: string, team: string) =>
+      `${name} leads ${team} on an interim basis while the team looks for a permanent team principal.`,
     untilQ: (name: string) => `When does ${name}'s contract end?`,
     sinceQ: (name: string, team: string) => `How long has ${name} led ${team}?`,
     sinceA: (name: string, team: string, since: string) => `${name} has led ${team} since ${since}.`,

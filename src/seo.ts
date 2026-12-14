@@ -20,7 +20,11 @@ export function teamInfoFaq(tm: Team): FaqItem[] {
     {
       q: x.principalQ(tm.name),
       a: [
-        info.principalNote === 'advisor' ? x.advisorA(info.principal, tm.name, y) : x.principalA(info.principal, tm.name, y),
+        info.principalNote === 'advisor'
+          ? x.advisorA(info.principal, tm.name, y)
+          : info.principalNote === 'interim'
+            ? x.interimA(info.principal, tm.name)
+            : x.principalA(info.principal, tm.name, y),
         successorText(tm),
       ].filter(Boolean).join(' '),
     },

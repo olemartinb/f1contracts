@@ -8,7 +8,7 @@ export interface Principal {
   /** IOC-style three-letter code, as in f1data.json. */
   nationality: string;
   team: string;
-  title: 'principal' | 'advisor';
+  title: 'principal' | 'advisor' | 'interim';
   /** Month they took charge, YYYY-MM. */
   since: string;
   deal: { signed?: string; kind: 'years' | 'multi' | 'long' | 'none'; end?: number; basis?: Basis };

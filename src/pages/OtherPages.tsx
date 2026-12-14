@@ -61,7 +61,7 @@ export function TeamPage({ team }: { team: Team }) {
           <dl className="grid grid-cols-1 gap-x-6 gap-y-5 sm:grid-cols-2">
             {([
               [
-                info.principalNote === 'advisor' ? x.team.advisor : x.team.principal,
+                info.principalNote === 'advisor' ? x.team.advisor : info.principalNote === 'interim' ? x.team.interim : x.team.principal,
                 <>
                   {boss ? (
                     <a href={href(principalPath(boss))} className="hover:text-flag">
