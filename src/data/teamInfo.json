@@ -8,7 +8,7 @@
   "mclaren": { "principal": "Andrea Stella", "powerUnit": "Mercedes", "base": "Woking", "country": "GB", "since": 1966 },
   "mercedes": { "principal": "Toto Wolff", "powerUnit": "Mercedes", "base": "Brackley", "country": "GB", "since": 2010 },
   "red-bull": { "principal": "Laurent Mekies", "powerUnit": "Red Bull Ford", "base": "Milton Keynes", "country": "GB", "since": 2005 },
-  "ferrari": { "principal": "Frédéric Vasseur", "powerUnit": "Ferrari", "base": "Maranello", "country": "IT", "since": 1950 },
+  "ferrari": { "principal": "Benedetto Vigna", "principalNote": "interim", "powerUnit": "Ferrari", "base": "Maranello", "country": "IT", "since": 1950 },
   "williams": { "principal": "James Vowles", "powerUnit": "Mercedes", "base": "Grove", "country": "GB", "since": 1977 },
   "racing-bulls": { "principal": "Alan Permane", "powerUnit": "Red Bull Ford", "base": "Faenza", "country": "IT", "since": 2006 },
   "aston-martin": { "principal": "Adrian Newey", "powerUnit": "Honda", "base": "Silverstone", "country": "GB", "since": 2021 },

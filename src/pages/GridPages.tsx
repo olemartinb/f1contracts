@@ -21,7 +21,7 @@ function TeamExtras({ teamId }: { teamId: string }) {
     <span className="mt-0.5 flex flex-wrap gap-x-3 text-sm font-normal text-muted">
       {boss && (
         <span>
-          {boss.title === 'advisor' ? x.team.advisor : x.team.principal}:{' '}
+          {boss.title === 'advisor' ? x.team.advisor : boss.title === 'interim' ? x.team.interim : x.team.principal}:{' '}
           <a href={href(principalPath(boss))} className="font-semibold text-paint hover:text-flag">
             {boss.name}
           </a>

@@ -58,7 +58,7 @@ export const currentDriver = (name: string): Driver | undefined => data.drivers.
 
 export interface TeamInfo {
   principal: string;
-  principalNote?: 'advisor';
+  principalNote?: 'advisor' | 'interim';
   powerUnit: string;
   base: string;
   /** ISO country code of the base. */
