@@ -237,7 +237,7 @@ export function salariesMeta(site: string): PageMeta {
   const top = salaries.slice(0, 2).map((r) => `${r.driver.name} ${salaryMoney(r)}`);
   return {
     path: '/salaries',
-    title: titled(x.meta.salariesTitle(salarySeason)),
+    title: titled(salarySeason < data.nextSeason ? x.meta.salariesTitleAhead(data.nextSeason, salarySeason) : x.meta.salariesTitle(salarySeason)),
     description: clip(x.meta.salariesDesc(salarySeason, tr.list(top))),
     lastmod: salariesUpdated,
     priority: '0.7',

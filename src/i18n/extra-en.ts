@@ -344,6 +344,7 @@ const en = {
     formerDesc: (n: number, first: number, names: string) =>
       `${n} drivers who raced in F1 since ${first} and left the grid, including ${names}: careers, exits and what they do now.`,
     salariesTitle: (y: number) => `F1 Driver Salaries ${y}: What Every Driver Earns`,
+    salariesTitleAhead: (n: number, y: number) => `F1 Driver Salaries Going Into ${n}: Every Driver's Pay (${y} Figures)`,
     salariesDesc: (y: number, top: string) =>
       `Reported base salaries of all F1 drivers in ${y}, from highest to lowest: ${top}. With sources, contract end dates and what is not included.`,
     principalsTitle: (y: number) => `F1 Team Principals ${y}: Who Runs Each Team and Their Contracts`,

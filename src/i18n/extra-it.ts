@@ -298,6 +298,7 @@ const extra: ExtraDict = {
     formerTitle: (first) => `Ex piloti di F1 dal ${first}: cosa fanno oggi?`,
     formerDesc: (n, first, names) => `${n} piloti che hanno corso in F1 dal ${first} e hanno lasciato la griglia, tra cui ${names}: carriere, addii e cosa fanno oggi.`,
     salariesTitle: (y) => `Stipendi dei piloti di F1 ${y}: quanto guadagna ciascuno`,
+    salariesTitleAhead: (n, y) => `Stipendi dei piloti di F1 verso il ${n}: quanto guadagna ciascuno (dati ${y})`,
     salariesDesc: (y, top) => `Gli stipendi base di tutti i piloti di F1 nel ${y}, dal più alto al più basso: ${top}. Con fonti, scadenza del contratto e cosa non è incluso.`,
     principalsTitle: (y) => `Team principal F1 ${y}: chi guida ogni squadra e i loro contratti`,
     principalsDesc: (y, n, names) => `Tutti i ${n} team principal della F1 nel ${y} e fino a quando durano i loro contratti: ${names}. Con fonti.`,
