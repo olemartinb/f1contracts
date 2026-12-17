@@ -30,3 +30,4 @@ dist-ssr
 
 # Generated Worker assets
 worker/assets.generated.js
+.indexnow-urls.json

@@ -6,6 +6,7 @@
 //                    automatic setup, which is the case for f1-contracts.com.
 // AdSense is configured in src/config.ts.
 import { readFile, writeFile, mkdir, rm, readdir } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import path from 'node:path';
 
@@ -16,7 +17,7 @@ const ssrDir = path.join(root, 'dist-ssr');
 const siteUrl = (process.env.SITE_URL?.trim() || 'https://www.f1-contracts.com').replace(/\/+$/, '');
 const beaconToken = process.env.CF_BEACON_TOKEN?.trim() || undefined;
 
-const { pages, adsense, feedItems, LANGS, htmlLang, missing } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href);
+const { pages, notFoundPages, adsense, feedItems, LANGS, htmlLang, missing } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href);
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const jsonLd = (obj) => JSON.stringify(obj).replace(/</g, '\\u003c');
@@ -58,6 +59,39 @@ if (adsense.client) {
 const langChunk = (code) => (code === 'en' ? undefined : assetFiles.find((f) => f.startsWith(`${code}-`) && f.endsWith('.js')));
 
 const all = pages(siteUrl);
+
+// Exact sitemap dates. The live site publishes a hash of each page's content (page-hashes.json). A page
+// whose content is unchanged keeps its live date; a changed or new page gets today's date. Without the
+// live file (first run, offline) the dates come from the data files. Deploys submit only changed pages
+// to IndexNow (.indexnow-urls.json, read by scripts/indexnow.mjs).
+const today = new Date().toISOString().slice(0, 10);
+const contentHash = (p) => createHash('sha256').update([p.title, p.description, p.html].join('\n')).digest('hex').slice(0, 16);
+let live = null;
+try {
+  const res = await fetch(`${siteUrl}/page-hashes.json?b=${Date.now()}`, { signal: AbortSignal.timeout(15000) });
+  if (res.ok) live = await res.json();
+  else console.warn(`page-hashes.json: HTTP ${res.status}, using data dates`);
+} catch (err) {
+  console.warn(`page-hashes.json: ${err.message}, using data dates`);
+}
+const hashes = {};
+const changed = [];
+for (const page of all) {
+  const h = contentHash(page);
+  const prev = live?.[page.url];
+  if (live) {
+    if (prev?.h === h) page.lastmod = prev.d;
+    else {
+      page.lastmod = today;
+      changed.push(`${siteUrl}${page.url}`);
+    }
+  }
+  hashes[page.url] = { h, d: page.lastmod };
+}
+await writeFile(path.join(dist, 'page-hashes.json'), JSON.stringify(hashes));
+await writeFile(path.join(root, '.indexnow-urls.json'), JSON.stringify({ compared: Boolean(live), urls: changed }));
+if (live) console.log(`${changed.length} page(s) changed since the live version`);
+
 const prefixed = (code, p) => (code === 'en' ? p : `/${code}${p === '/' ? '' : p}`);
 const seen = new Set();
 for (const page of all) {
@@ -101,8 +135,20 @@ for (const page of all) {
   await writeFile(file, out);
 }
 
+// Not-found pages, served by the Worker with status 404.
+for (const nf of notFoundPages()) {
+  const out = base
+    .replace(/<html lang="[^"]*">/, `<html lang="${htmlLang(nf.lang)}" data-lang="${nf.lang}">`)
+    .replace('<!--seo-head-->', [`<title>${esc(nf.title)}</title>`, '<meta name="robots" content="noindex" />', ...shared].join('\n    '))
+    .replace('<!--app-html-->', nf.html)
+    .replace(appScript, '');
+  const file = path.join(dist, nf.url);
+  await mkdir(path.dirname(file), { recursive: true });
+  await writeFile(file, out);
+}
+
 const gaps = missing();
-if (gaps.length) console.warn(`Missing translations (English text used):\n  ${gaps.join('\n  ')}`);
+if (gaps.length) throw new Error(`Missing translations (add them to src/i18n/content/*.json):\n  ${gaps.join('\n  ')}`);
 
 // robots.txt and sitemap.xml
 await writeFile(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);

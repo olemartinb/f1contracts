@@ -57,7 +57,7 @@ Every driver and team gets its own pre-rendered page (`/drivers/<id>`, `/teams/<
 The site is published in English (`/`), Spanish (`/es`), Portuguese (`/pt`), German (`/de`), Dutch (`/nl`), Italian (`/it`) and French (`/fr`). Every page links its other language versions with `hreflang` tags.
 
 - Interface text and sentence templates: `src/i18n/en.ts` (the template) and `es.ts`, `pt.ts`, `de.ts`, `nl.ts`, `it.ts`, `fr.ts`. TypeScript fails the build if a language is missing a key.
-- Driver notes and change texts: `src/i18n/content/<lang>.json`. Notes are keyed by driver id; changes by `date|driver-or-team`, for example `2026-11-18|valtteri-bottas`. When you change a note or add a change in English, add the translations too. The build lists anything missing and falls back to English for it.
+- Driver notes and change texts: `src/i18n/content/<lang>.json`. Notes are keyed by driver id; changes by `date|driver-or-team`, for example `2026-11-18|valtteri-bottas`. When you change a note or add a change in English, add the translations too. The build fails and lists anything missing.
 
 ## Development
 
@@ -72,7 +72,7 @@ The build pre-renders the page into `dist/index.html` so search engines get the 
 
 ## Deploying to Cloudflare
 
-The site is deployed as the Cloudflare Worker `f1contracts` (`wrangler.jsonc`). `npm run build` pre-renders the pages and packs every file in `dist/` into `worker/assets.generated.js`. `worker/index.js` serves those files, sets cache and security headers, and redirects `f1-contracts.com` to `www.f1-contracts.com`. Packing the files into the Worker means a deploy needs only an API token, with no separate asset upload.
+The site is deployed as the Cloudflare Worker `f1contracts` (`wrangler.jsonc`). `npm run build` pre-renders the pages and packs every file in `dist/` into `worker/assets.generated.js`. `worker/index.js` serves those files, sets cache and security headers, redirects `f1-contracts.com` to `www.f1-contracts.com` and moved pages (`MOVED`), and answers unknown paths with a 404 page in the visitor's language (`dist/404.html`, `dist/<lang>/404.html`). Packing the files into the Worker means a deploy needs only an API token, with no separate asset upload.
 
 **Automatic deploys (optional):** In the Cloudflare dashboard, open the `f1contracts` Worker → Settings → Builds → Connect, and pick this repo. Use:
 
@@ -82,7 +82,9 @@ The site is deployed as the Cloudflare Worker `f1contracts` (`wrangler.jsonc`). 
 
 Every push to `main` then deploys.
 
-**Search engines:** `npm run deploy` finishes by sending recently changed pages (sitemap `lastmod` within 2 days) to IndexNow, used by Bing, DuckDuckGo, Yandex and others. The key file is `public/<key>.txt`. `npm run indexnow:all` submits every page.
+**Sitemap dates:** the build publishes `/page-hashes.json`, a hash of each page's content with its date. The next build fetches the live file: an unchanged page keeps its date, a changed or new page gets today's date. Without the live file (first deploy, offline) the dates come from the data files.
+
+**Search engines:** `npm run deploy` finishes by sending the pages that changed since the live version to IndexNow, used by Bing, DuckDuckGo, Yandex and others (fallback: sitemap `lastmod` within 2 days). The key file is `public/<key>.txt`. `npm run indexnow:all` submits every page.
 
 **Manual deploy:** `npx wrangler login` (or set `CLOUDFLARE_API_TOKEN`) and then `npm run deploy`.
 
