@@ -283,7 +283,7 @@ const es: Dict = {
 
   meta: {
     brand: 'F1 Contracts',
-    homeTitle: (_c: number, n: number) => `F1 Contracts ${n}: contratos de todos los pilotos de F1 y cuándo terminan`,
+    homeTitle: (_c: number, n: number) => `F1 Contracts ${n}: contratos de los pilotos de F1`,
     homeDesc: (y: number) =>
       `Todos los contratos de pilotos de F1 para ${y} y más allá: Verstappen, Hamilton, Norris, Leclerc, Antonelli y toda la parrilla. Quién queda libre, opciones y fuentes.`,
     driverTitle: (d: Driver, team: string, pay = false) =>
