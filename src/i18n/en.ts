@@ -283,7 +283,7 @@ const en = {
 
   meta: {
     brand: 'F1 Contracts',
-    homeTitle: (_c: number, n: number) => `F1 Contracts ${n}: Every F1 Driver Contract and When It Expires`,
+    homeTitle: (_c: number, n: number) => `F1 Contracts ${n}: All F1 Driver Contracts & End Dates`,
     homeDesc: (y: number) =>
       `Every F1 driver contract for ${y} and beyond: Verstappen, Hamilton, Norris, Leclerc, Antonelli and the full grid. Who is out of contract, option years and sources.`,
     driverTitle: (d: Driver, team: string, pay = false) =>

@@ -286,7 +286,7 @@ const fr: Dict = {
 
   meta: {
     brand: 'F1 Contracts',
-    homeTitle: (_c: number, n: number) => `F1 Contracts ${n} : les contrats de tous les pilotes de F1 et leur échéance`,
+    homeTitle: (_c: number, n: number) => `F1 Contracts ${n} : contrats des pilotes F1 et échéances`,
     homeDesc: (y: number) =>
       `Tous les contrats des pilotes de F1 pour ${y} et au-delà : Verstappen, Hamilton, Norris, Leclerc, Antonelli et toute la grille. Qui est libre, options et sources.`,
     driverTitle: (d: Driver, team: string, pay = false) =>
