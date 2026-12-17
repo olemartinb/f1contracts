@@ -52,6 +52,23 @@ function resolve(pathname) {
   return null;
 }
 
+// Not-found page in the visitor's language (dist/404.html, dist/<lang>/404.html), with status 404.
+function notFound(pathname, method) {
+  const prefix = pathname.match(/^\/(es|pt|de|nl|it|fr)(\/|$)/)?.[1];
+  const page = prefix && assets[`/${prefix}/404.html`] ? `/${prefix}/404.html` : '/404.html';
+  const headers = { 'Cache-Control': 'public, max-age=0, must-revalidate', ...SECURITY_HEADERS };
+  if (!assets[page]) {
+    return new Response('Page not found. Go to https://www.f1-contracts.com/', {
+      status: 404,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8', ...headers },
+    });
+  }
+  return new Response(method === 'HEAD' ? null : bytes(page), {
+    status: 404,
+    headers: { 'Content-Type': assets[page].type, ...headers },
+  });
+}
+
 export default {
   async fetch(request) {
     const url = new URL(request.url);
@@ -73,7 +90,12 @@ export default {
     }
 
     // Clean URLs: /index.html -> /, /privacy/ and /privacy/index.html -> /privacy
-    let pathname = decodeURIComponent(url.pathname);
+    let pathname;
+    try {
+      pathname = decodeURIComponent(url.pathname);
+    } catch {
+      return notFound(url.pathname, request.method);
+    }
     const clean = pathname.replace(/\/index\.html$/, '/').replace(/(.)\/$/, '$1');
     if (clean !== pathname) {
       url.pathname = clean;
@@ -89,12 +111,7 @@ export default {
     }
 
     const path = resolve(pathname);
-    if (!path) {
-      return new Response('Page not found. Go to https://www.f1-contracts.com/', {
-        status: 404,
-        headers: { 'Content-Type': 'text/plain; charset=utf-8', ...SECURITY_HEADERS },
-      });
-    }
+    if (!path || path.endsWith('/404.html')) return notFound(pathname, request.method);
 
     const { type, etag } = assets[path];
     const headers = { 'Content-Type': type, 'Cache-Control': cacheControl(path), ETag: etag, ...SECURITY_HEADERS };

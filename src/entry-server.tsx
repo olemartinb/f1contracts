@@ -14,6 +14,8 @@ import { SalariesPage } from './pages/SalariesPage';
 import { PrincipalPage, PrincipalsIndex } from './pages/PrincipalPages';
 import { CompareIndex, ComparePage } from './pages/ComparePages';
 import { RookiesPage } from './pages/RookiesPage';
+import NotFound from './pages/NotFound';
+import { notFoundTitle } from './pages/notFoundText';
 import { principals } from './data/principals';
 import { pairs } from './data/compare';
 import { pastDrivers } from './data/past';
@@ -95,6 +97,17 @@ export function pages(site: string): RenderedPage[] {
   const out: RenderedPage[] = [];
   for (const l of LANGS) for (const def of pageDefs()) out.push(renderIn(l.code, def, site, true));
   out.push(renderIn('en', { meta: () => privacyMeta(), node: () => <Privacy /> }, site, false));
+  setLang('en');
+  return out;
+}
+
+/** Not-found pages, one per language (dist/404.html, dist/<lang>/404.html). */
+export function notFoundPages() {
+  const out = LANGS.map((l) => {
+    setLang(l.code);
+    setPath('/');
+    return { lang: l.code, url: href('/404.html'), title: `${notFoundTitle()} | F1 Contracts`, html: html(<NotFound />) };
+  });
   setLang('en');
   return out;
 }

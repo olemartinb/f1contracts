@@ -1,7 +1,9 @@
 // After a deploy, tell IndexNow search engines (Bing, DuckDuckGo via Bing, Yandex, Seznam, Naver) which
 // pages changed, so they re-crawl them right away instead of waiting. Google does not use IndexNow.
 //
-// Submits URLs from dist/sitemap.xml whose <lastmod> is within the last 2 days, or every URL with --all.
+// Submits the pages whose content differs from the live site at build time (.indexnow-urls.json, written by
+// scripts/prerender.mjs). If the build could not compare with the live site, it falls back to URLs in
+// dist/sitemap.xml whose <lastmod> is within the last 2 days. --all submits every URL.
 // Never fails the deploy: problems are logged and the script exits 0.
 import { readFile, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -18,7 +20,10 @@ try {
   const sitemap = await readFile(path.join(root, 'dist', 'sitemap.xml'), 'utf8');
   const cutoff = new Date(Date.now() - 2 * 86400000).toISOString().slice(0, 10);
   const entries = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)];
-  const urls = entries.filter(([, , lastmod]) => all || lastmod >= cutoff).map(([, loc]) => loc);
+  const compared = all ? null : await readFile(path.join(root, '.indexnow-urls.json'), 'utf8').then(JSON.parse, () => null);
+  const urls = compared?.compared
+    ? compared.urls
+    : entries.filter(([, , lastmod]) => all || lastmod >= cutoff).map(([, loc]) => loc);
   if (!urls.length) {
     console.log('IndexNow: no recently changed pages to submit');
     process.exit(0);
