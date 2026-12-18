@@ -280,6 +280,12 @@ const extra: ExtraDict = {
     noscript: 'O montador de grid precisa de JavaScript. Sem ele, você vê os pilotos já contratados em cada vaga.',
     cta: (y) => `Monte seu grid de ${y} →`,
   },
+  contact: {
+    nav: 'Contato',
+    lede: 'Viu um contrato errado ou desatualizado? Quer falar conosco sobre imprensa, podcasts ou parcerias? Envie um e-mail.',
+    corrections: 'Para correções, inclua um link para a fonte. Cada contrato do site é verificado em anúncios oficiais ou grandes veículos.',
+    desc: 'Contato com o F1 Contracts: correções com fonte, imprensa, podcasts e parcerias.',
+  },
   meta: {
     seasonTitle: (y) => `Pilotos e equipes da F1 ${y}: grid completo e campeão`,
     seasonDesc: (y, n, champ) => `Os ${n} pilotos e equipes da temporada ${y} da Fórmula 1, o campeão ${champ} e todas as mudanças de pilotos em relação ao ano anterior.`,

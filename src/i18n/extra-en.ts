@@ -321,6 +321,12 @@ const en = {
     noscript: 'The grid builder needs JavaScript. Without it you see the drivers already signed for each seat.',
     cta: (y: number) => `Build your own ${y} grid →`,
   },
+  contact: {
+    nav: 'Contact',
+    lede: 'Spotted a contract that is wrong or out of date? Want to reach us for media, podcasts or partnerships? Send an email.',
+    corrections: 'For corrections, please include a link to the source. Every contract on the site is checked against official announcements or major outlets.',
+    desc: 'Contact F1 Contracts: corrections with a source, media, podcasts and partnerships.',
+  },
   meta: {
     seasonTitle: (y: number) => `F1 ${y} Drivers and Teams: Full Line-up and Champion`,
     seasonDesc: (y: number, n: number, champ: string) =>

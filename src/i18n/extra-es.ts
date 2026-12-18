@@ -280,6 +280,12 @@ const extra: ExtraDict = {
     noscript: 'El creador de parrillas necesita JavaScript. Sin él ves los pilotos que ya tienen contrato en cada asiento.',
     cta: (y) => `Crea tu propia parrilla ${y} →`,
   },
+  contact: {
+    nav: 'Contacto',
+    lede: '¿Has visto un contrato incorrecto o desactualizado? ¿Quieres contactarnos para medios, pódcast o colaboraciones? Envíanos un correo.',
+    corrections: 'Para correcciones, incluye un enlace a la fuente. Cada contrato del sitio se comprueba con anuncios oficiales o medios importantes.',
+    desc: 'Contacto con F1 Contracts: correcciones con fuente, medios, pódcast y colaboraciones.',
+  },
   meta: {
     seasonTitle: (y) => `Pilotos y equipos de F1 ${y}: alineación completa y campeón`,
     seasonDesc: (y, n, champ) => `Los ${n} pilotos y equipos de la temporada ${y} de Fórmula 1, el campeón ${champ} y todos los cambios de pilotos respecto al año anterior.`,

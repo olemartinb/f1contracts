@@ -22,6 +22,17 @@ export default function Privacy() {
           </section>
 
           <section>
+            <h2>Email</h2>
+            <p>
+              If you email{' '}
+              <a className={ext} href="mailto:hi@f1-contracts.com">
+                hi@f1-contracts.com
+              </a>
+              , we use your address and message only to reply to you. We do not add you to any list or share your address.
+            </p>
+          </section>
+
+          <section>
             <h2>Analytics</h2>
             <p>
               We use Cloudflare Web Analytics to count visits and see which pages are read. It does not use cookies, does not
