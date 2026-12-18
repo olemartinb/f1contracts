@@ -8,7 +8,7 @@
 // worker/alerts.generated.js for the people who follow it and sends one email per person, within a daily cap.
 import ALERTS from './alerts.generated.js';
 
-const FROM = 'F1 Contracts <alerts@f1-contracts.com>';
+const FROM = 'F1 Contracts <alerts@mail.f1-contracts.com>'; // Resend domain mail.f1-contracts.com (EU)
 const REPLY_TO = 'hi@f1-contracts.com';
 const DAILY_CAP = 90; // Resend's free plan allows 100 emails a day
 const CONFIRM_DAILY_CAP = 30; // part of DAILY_CAP that sign-ups may use
@@ -62,15 +62,33 @@ const logSent = (db, kind, n) =>
 
 // ---------- Resend ----------
 
-async function resend(env, path, body) {
+/**
+ * POST to Resend. The idempotency key makes a retry (or a second cron run after a failed database write) send
+ * nothing twice. Retries once on 429 and 5xx; other errors are thrown.
+ */
+async function resend(env, path, body, idempotencyKey) {
   const base = env.RESEND_API_URL || 'https://api.resend.com';
-  const res = await fetch(base + path, {
-    method: 'POST',
-    headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  });
-  if (!res.ok) throw new Error(`Resend ${path}: HTTP ${res.status} ${(await res.text()).slice(0, 300)}`);
-  return res.json();
+  for (let attempt = 0; ; attempt++) {
+    const res = await fetch(base + path, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${env.RESEND_API_KEY}`,
+        'Content-Type': 'application/json',
+        ...(idempotencyKey ? { 'Idempotency-Key': idempotencyKey } : {}),
+      },
+      body: JSON.stringify(body),
+    });
+    if (res.ok) return res.json();
+    const retry = res.status === 429 || res.status >= 500;
+    if (!retry || attempt >= 1) throw new Error(`Resend ${path}: HTTP ${res.status} ${(await res.text()).slice(0, 300)}`);
+    const wait = Math.min(Number(res.headers.get('retry-after')) || 1, 5);
+    await new Promise((r) => setTimeout(r, wait * 1000));
+  }
+}
+
+async function digest(text) {
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, '0')).join('').slice(0, 32);
 }
 
 function layout(lang, inner, footer = '') {
@@ -180,7 +198,7 @@ async function subscribe(request, env) {
       .run();
   }
   try {
-    await resend(env, '/emails', confirmEmail(email, lang, topic, token));
+    await resend(env, '/emails', confirmEmail(email, lang, topic, token), `confirm-${token}-${lang}-${day()}`);
   } catch (err) {
     console.log(`alerts: confirmation email failed: ${err.message}`);
     return seeOther(pagePath(lang, 'error'));
@@ -301,7 +319,8 @@ export async function runAlerts(env) {
     ),
   );
   try {
-    await resend(env, '/emails/batch', emails);
+    const key = await digest(batch.map(([email, p]) => `${email}:${[...p.keys].sort().join(',')}`).join('|'));
+    await resend(env, '/emails/batch', emails, `updates-${key}`);
   } catch (err) {
     console.log(`alerts: sending ${emails.length} update email(s) failed: ${err.message}`);
     return;
