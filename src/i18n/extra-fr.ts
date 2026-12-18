@@ -283,6 +283,12 @@ const extra: ExtraDict = {
     noscript: 'Le constructeur de grille a besoin de JavaScript. Sans lui, vous voyez les pilotes déjà sous contrat.',
     cta: (y) => `Composez votre grille ${y} →`,
   },
+  contact: {
+    nav: 'Contact',
+    lede: 'Un contrat est faux ou pas à jour ? Vous voulez nous joindre pour les médias, un podcast ou un partenariat ? Écrivez-nous.',
+    corrections: 'Pour une correction, merci d\'ajouter un lien vers la source. Chaque contrat du site est vérifié à partir d\'annonces officielles ou de grands médias.',
+    desc: 'Contacter F1 Contracts : corrections avec source, médias, podcasts et partenariats.',
+  },
   meta: {
     seasonTitle: (y) => `Pilotes et écuries de F1 ${y} : line-up complet et champion`,
     seasonDesc: (y, n, champ) => `Les ${n} pilotes et écuries de la saison ${y} de Formule 1, le champion ${champ} et chaque changement de pilote par rapport à l'année précédente.`,

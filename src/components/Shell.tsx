@@ -116,6 +116,7 @@ export function SiteFooter() {
             <li><a className="hover:text-paint" href={href('/rookies')}>{tx().nav.rookies}</a></li>
             <li><a className="hover:text-paint" href="/changes.xml">{f.rss}</a></li>
             <li><a className="hover:text-paint" href={href('/#faq')}>{f.faq}</a></li>
+            <li><a className="hover:text-paint" href={href('/contact')}>{tx().contact.nav}</a></li>
             <li><a className="hover:text-paint" href="/privacy">{f.privacy}</a></li>
           </ul>
         </nav>

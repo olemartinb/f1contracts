@@ -280,6 +280,12 @@ const extra: ExtraDict = {
     noscript: 'Der Startfeld-Baukasten braucht JavaScript. Ohne siehst du die Fahrer, die schon einen Vertrag haben.',
     cta: (y) => `Bau dein eigenes Feld ${y} →`,
   },
+  contact: {
+    nav: 'Kontakt',
+    lede: 'Ein Vertrag ist falsch oder veraltet? Sie möchten uns für Medien, Podcasts oder Partnerschaften erreichen? Schreiben Sie uns eine E-Mail.',
+    corrections: 'Bitte fügen Sie bei Korrekturen einen Link zur Quelle bei. Jeder Vertrag auf der Seite wird anhand offizieller Mitteilungen oder großer Medien geprüft.',
+    desc: 'Kontakt zu F1 Contracts: Korrekturen mit Quelle, Medien, Podcasts und Partnerschaften.',
+  },
   meta: {
     seasonTitle: (y) => `Formel 1 ${y}: alle Fahrer, Teams und der Weltmeister`,
     seasonDesc: (y, n, champ) => `Alle ${n} Fahrer und Teams der Formel-1-Saison ${y}, Weltmeister ${champ} und jeder Fahrerwechsel gegenüber dem Vorjahr.`,

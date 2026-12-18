@@ -484,3 +484,15 @@ export function rookiesMeta(site: string): PageMeta {
     jsonLd: [crumbsLd(site, [{ name: tr.crumbs.home, path: '/' }, { name: x.crumbs.rookies, path: '/rookies' }]), faqLd(rookiesFaq())],
   };
 }
+
+export function contactMeta(site: string): PageMeta {
+  const x = tx().contact;
+  return {
+    path: '/contact',
+    title: titled(x.nav),
+    description: clip(`${x.desc} hi@f1-contracts.com`),
+    lastmod: data.updated,
+    priority: '0.3',
+    jsonLd: [crumbsLd(site, [{ name: t().crumbs.home, path: '/' }, { name: x.nav, path: '/contact' }])],
+  };
+}

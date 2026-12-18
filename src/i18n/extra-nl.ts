@@ -280,6 +280,12 @@ const extra: ExtraDict = {
     noscript: 'De gridbouwer heeft JavaScript nodig. Zonder zie je de coureurs die al getekend hebben.',
     cta: (y) => `Bouw je eigen grid van ${y} →`,
   },
+  contact: {
+    nav: 'Contact',
+    lede: 'Klopt een contract niet of is het verouderd? Wil je ons bereiken voor media, podcasts of samenwerkingen? Stuur een e-mail.',
+    corrections: 'Voeg bij correcties een link naar de bron toe. Elk contract op de site wordt gecontroleerd aan de hand van officiële aankondigingen of grote media.',
+    desc: 'Contact met F1 Contracts: correcties met een bron, media, podcasts en samenwerkingen.',
+  },
   meta: {
     seasonTitle: (y) => `Formule 1 ${y}: alle coureurs, teams en de kampioen`,
     seasonDesc: (y, n, champ) => `Alle ${n} coureurs en teams van het Formule 1-seizoen ${y}, kampioen ${champ} en elke coureurswissel ten opzichte van het jaar ervoor.`,
