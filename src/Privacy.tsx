@@ -1,6 +1,6 @@
 import { data } from './data';
 import { formatDate } from './i18n';
-import { adsense } from './config';
+import { adsense, alerts } from './config';
 import { Page } from './components/Shell';
 
 const ext = 'font-semibold text-flag underline-offset-4 hover:underline';
@@ -16,8 +16,9 @@ export default function Privacy() {
           <section>
             <h2>What this site collects</h2>
             <p>
-              F1 Contracts has no accounts, forms or newsletters, and does not ask you for any personal information. What is
-              collected comes from the services below.
+              {alerts.enabled
+                ? 'F1 Contracts has no accounts or newsletters. The only personal information it asks for is your email address, and only if you sign up for contract alerts (below). Everything else that is collected comes from the services below.'
+                : 'F1 Contracts has no accounts, forms or newsletters, and does not ask you for any personal information. What is collected comes from the services below.'}
             </p>
           </section>
 
@@ -31,6 +32,26 @@ export default function Privacy() {
               , we use your address and message only to reply to you. We do not add you to any list or share your address.
             </p>
           </section>
+
+          {alerts.enabled && (
+            <section>
+              <h2>Email alerts</h2>
+              <p>
+                If you sign up for contract alerts, we store your email address, the driver, team or topic you follow, your
+                language and the time and IP address of the sign-up (to stop abuse). Nothing is sent until you confirm by
+                clicking the link in the first email. We use your address only to send these alerts, which go out through{' '}
+                <a className={ext} href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener">
+                  Resend
+                </a>
+                , and the list is stored with Cloudflare. Every email has a link to unsubscribe, which deletes your address
+                at once; unconfirmed sign-ups are deleted after seven days. To have your data removed, email{' '}
+                <a className={ext} href="mailto:hi@f1-contracts.com">
+                  hi@f1-contracts.com
+                </a>
+                .
+              </p>
+            </section>
+          )}
 
           <section>
             <h2>Analytics</h2>

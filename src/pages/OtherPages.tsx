@@ -1,4 +1,5 @@
 import { ArrowUpRight, ChevronRight } from 'lucide-react';
+import { AlertForm } from '../components/AlertForm';
 import {
   changes,
   data,
@@ -54,6 +55,7 @@ export function TeamPage({ team }: { team: Team }) {
         ))}
       </div>
       {pairs.find((p) => p.team.id === team.id) && <CompareLink pair={pairs.find((p) => p.team.id === team.id)!} />}
+      <AlertForm topic={`team:${team.id}`} title={tx().alerts.titleTeam(team.name)} />
 
       {info && (
         <>
@@ -230,6 +232,7 @@ export function ChangesPage() {
         </a>
         .
       </p>
+      <AlertForm topic="all" title={tx().alerts.titleAll} />
       <ol className="mt-10 space-y-3">
         {changes.map((c) => {
           const driver = c.driver ? driverById.get(c.driver) : undefined;

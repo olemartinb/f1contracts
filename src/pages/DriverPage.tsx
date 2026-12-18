@@ -12,6 +12,7 @@ import { Eyebrow, H2, Page, PageTitle } from '../components/Shell';
 import { driverFaq, teammatesOf } from '../seo';
 import { pairOf } from '../data/compare';
 import { CompareLink } from './ComparePages';
+import { AlertForm } from '../components/AlertForm';
 
 export function Faq({ items }: { items: { q: string; a: string }[] }) {
   return (
@@ -109,6 +110,8 @@ export default function DriverPage({ driver: d }: { driver: Driver }) {
           </div>
         )}
       </section>
+
+      <AlertForm topic={`driver:${d.id}`} title={tx().alerts.titleDriver(d.name)} />
 
       <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
         <Fact label={dr.factTeam}>{team.name}</Fact>

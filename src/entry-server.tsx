@@ -16,6 +16,9 @@ import { CompareIndex, ComparePage } from './pages/ComparePages';
 import { RookiesPage } from './pages/RookiesPage';
 import { ContactPage } from './pages/ContactPage';
 import NotFound from './pages/NotFound';
+import { AlertPage } from './pages/AlertPages';
+import { ALERT_PAGES, alertPageTitle } from './pages/alertPageKinds';
+import { tx } from './i18n/extra';
 import { notFoundTitle } from './pages/notFoundText';
 import { principals } from './data/principals';
 import { pairs } from './data/compare';
@@ -24,7 +27,7 @@ import { rumours, seasons } from './data/history';
 import { builderMeta, contactMeta, compareIndexMeta, compareMeta, rookiesMeta, formerIndexMeta, principalMeta, principalsMeta, salariesMeta, juniorsMeta, latamMeta, pastMeta, rumoursMeta, seasonMeta, seasonsIndexMeta } from './seo-extra';
 import { adsense } from './config';
 import { changes, data, driverById, driverPath, teamById, teamPath } from './data';
-import { href, LANGS, missingTranslations, setLang, setPath, t, type Lang } from './i18n';
+import { changeKey, changeText, formatChangeDate, href, LANGS, missingTranslations, setLang, setPath, t, type Lang } from './i18n';
 import {
   changesMeta,
   driverMeta,
@@ -112,6 +115,83 @@ export function notFoundPages() {
   });
   setLang('en');
   return out;
+}
+
+/** Email alert status pages, one per kind and language (dist/<lang>/alerts/<kind>/index.html). */
+export function alertPages() {
+  const out = [];
+  for (const l of LANGS) {
+    setLang(l.code);
+    setPath('/');
+    for (const kind of ALERT_PAGES) {
+      out.push({ lang: l.code, url: href(`/alerts/${kind}`), title: `${alertPageTitle(kind)} | F1 Contracts`, html: html(<AlertPage kind={kind} />) });
+    }
+  }
+  setLang('en');
+  return out;
+}
+
+/**
+ * Everything the Worker needs to send alert emails (written to worker/alerts.generated.js): translated strings
+ * ("{x}" marks a value), the topics people can follow and every contract change with its text in each language.
+ */
+export function alertData(site: string) {
+  const X = '{x}';
+  const strings: Record<string, Record<string, string>> = {};
+  const topics: Record<string, { name: Record<string, string>; phrase: Record<string, string> }> = {};
+  const topic = (id: string, lang: Lang, name: string, phrase: string) => {
+    topics[id] ??= { name: {}, phrase: {} };
+    topics[id].name[lang] = name;
+    topics[id].phrase[lang] = phrase;
+  };
+  for (const l of LANGS) {
+    setLang(l.code);
+    const a = tx().alerts;
+    strings[l.code] = {
+      prefix: href('/') === '/' ? '' : href('/'),
+      confirmSubject: a.confirmSubject,
+      confirmIntro: a.confirmIntro(X),
+      confirmIgnore: a.confirmIgnore,
+      confirmButton: a.confirmButton,
+      updateSubject: a.updateSubject(X),
+      updatesSubject: a.updatesSubject(X as unknown as number),
+      readMore: a.readMore,
+      source: a.source,
+      why: a.why(X),
+      stopTopic: a.stopTopic(X),
+      stopAll: a.stopAll,
+    };
+    topic('all', l.code, 'F1', a.topicAll);
+    for (const d of data.drivers) topic(`driver:${d.id}`, l.code, d.name, a.topicDriver(d.name));
+    for (const tm of data.teams) topic(`team:${tm.id}`, l.code, tm.name, a.topicTeam(tm.name));
+  }
+  const pastName = new Map(pastDrivers.map((p) => [p.id, p.name]));
+  const list = changes.map((c) => {
+    const driver = c.driver ? driverById.get(c.driver) : undefined;
+    const team = c.team ? teamById.get(c.team) : driver ? teamById.get(driver.team) : undefined;
+    const path = driver ? driverPath(driver) : c.driver && pastName.has(c.driver) ? `/drivers/${c.driver}` : team ? teamPath(team) : '/changes';
+    const text: Record<string, string> = {};
+    const date: Record<string, string> = {};
+    const url: Record<string, string> = {};
+    for (const l of LANGS) {
+      setLang(l.code);
+      text[l.code] = changeText(c);
+      date[l.code] = formatChangeDate(c.date);
+      url[l.code] = site + href(path);
+    }
+    return {
+      key: changeKey(c),
+      date: c.date,
+      name: driver?.name ?? (c.driver ? pastName.get(c.driver) : undefined) ?? team?.name ?? 'F1',
+      topics: ['all', ...(c.driver ? [`driver:${c.driver}`] : []), ...(team ? [`team:${team.id}`] : [])],
+      text,
+      dateText: date,
+      url,
+      source: c.source,
+    };
+  });
+  setLang('en');
+  return { site, langs: LANGS.map((l) => l.code), strings, topics, changes: list };
 }
 
 export const htmlLang = (lang: Lang) => {
