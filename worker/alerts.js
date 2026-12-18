@@ -4,7 +4,8 @@
 // error page and the cron job does nothing.
 //
 // Flow: a form posts to /api/alerts/subscribe -> confirmation email -> /alerts/confirm?t=... shows a button that
-// posts to /api/alerts/confirm. The hourly cron job (scheduled) queues every new change in
+// posts to /api/alerts/confirm. At most every 30 minutes, piggybacking on normal site traffic (maybeRunAlerts; the
+// free plan's cron triggers are used up by other Workers on the account), the Worker queues every new change in
 // worker/alerts.generated.js for the people who follow it and sends one email per person, within a daily cap.
 //
 // KV keys:
@@ -13,8 +14,9 @@
 //   email:<sha256>     { <topic>: <token> } for one address, to find its sign-ups.
 //   ip:<address>       sign-ups from that address in the last hour.
 //   sent:<day>:<kind>  emails sent that day ("confirm" or "update").
-//   state              { initialized, notified: [change keys], outbox: [{ t: token, k: change key }] }; only the
-//                      cron job writes it.
+//   state              { initialized, notified: [change keys], outbox: [{ t: token, k: change key }] }; only
+//                      runAlerts writes it.
+//   lastrun            when runAlerts last started (ms).
 import ALERTS from './alerts.generated.js';
 
 const FROM = 'F1 Contracts <alerts@mail.f1-contracts.com>'; // Resend domain mail.f1-contracts.com (EU)
@@ -251,7 +253,27 @@ export async function handleAlertsApi(request, env, url) {
   return new Response('Not found', { status: 404 });
 }
 
-// ---------- Cron: queue and send ----------
+// ---------- Queue and send ----------
+
+const CHECK_EVERY = 10 * 60 * 1000; // per Worker instance, before looking at KV
+const RUN_EVERY = 30 * 60 * 1000; // across all instances
+let lastCheck = 0;
+
+/** Called on every request: runs runAlerts in the background at most every 30 minutes. */
+export function maybeRunAlerts(env, ctx) {
+  if (!alertsReady(env) || !ctx?.waitUntil) return;
+  const now = Date.now();
+  if (now - lastCheck < CHECK_EVERY) return;
+  lastCheck = now;
+  ctx.waitUntil(
+    (async () => {
+      const last = Number(await env.ALERTS.get('lastrun')) || 0;
+      if (Date.now() - last < RUN_EVERY) return;
+      await env.ALERTS.put('lastrun', String(Date.now()), { expirationTtl: 86400 });
+      await runAlerts(env);
+    })().catch((err) => console.log(`alerts: run failed: ${err.stack ?? err}`)),
+  );
+}
 
 async function confirmedFollowers(kv) {
   const out = [];
