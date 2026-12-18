@@ -1,5 +1,6 @@
 // Cloudflare Worker that serves the pre-built site from worker/assets.generated.js.
 import assets from './assets.generated.js';
+import { handleAlertsApi, runAlerts, TOKEN } from './alerts.js';
 
 const CANONICAL_HOST = 'www.f1-contracts.com';
 const REDIRECT_HOSTS = new Set(['f1-contracts.com']);
@@ -70,7 +71,7 @@ function notFound(pathname, method) {
 }
 
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const url = new URL(request.url);
 
     // Crawlers fetch these from the root domain; serve them directly instead of redirecting.
@@ -78,6 +79,10 @@ export default {
       url.hostname = CANONICAL_HOST;
       return Response.redirect(url.toString(), 301);
     }
+    // Email alert sign-up, confirm and unsubscribe (worker/alerts.js).
+    const api = await handleAlertsApi(request, env, url);
+    if (api) return api;
+
     if (request.method !== 'GET' && request.method !== 'HEAD') {
       return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
     }
@@ -113,9 +118,23 @@ export default {
     const path = resolve(pathname);
     if (!path || path.endsWith('/404.html')) return notFound(pathname, request.method);
 
+    // Alert confirm/unsubscribe pages: put the link's token into the page's form.
+    if (/\/alerts\/(confirm|unsubscribe)\/index\.html$/.test(path)) {
+      const t = url.searchParams.get('t') ?? '';
+      const html = new TextDecoder().decode(bytes(path)).replaceAll('__TOKEN__', TOKEN.test(t) ? t : '');
+      return new Response(request.method === 'HEAD' ? null : html, {
+        headers: { 'Content-Type': assets[path].type, 'Cache-Control': 'no-store', ...SECURITY_HEADERS },
+      });
+    }
+
     const { type, etag } = assets[path];
     const headers = { 'Content-Type': type, 'Cache-Control': cacheControl(path), ETag: etag, ...SECURITY_HEADERS };
     if (request.headers.get('If-None-Match') === etag) return new Response(null, { status: 304, headers });
     return new Response(request.method === 'HEAD' ? null : bytes(path), { headers });
+  },
+
+  // Hourly: email new contract changes to people who follow them (worker/alerts.js).
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(runAlerts(env));
   },
 };

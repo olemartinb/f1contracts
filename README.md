@@ -88,6 +88,16 @@ Every push to `main` then deploys.
 
 **Manual deploy:** `npx wrangler login` (or set `CLOUDFLARE_API_TOKEN`) and then `npm run deploy`.
 
+### Email alerts
+
+Readers can get an email when a driver's contract, a team's contracts or any contract changes. The forms sit on driver pages, team pages and `/changes` and are plain HTML (no JavaScript).
+
+- **Code:** `worker/alerts.js` (sign-up, confirm, unsubscribe, hourly sending), `src/components/AlertForm.tsx`, status pages in `src/pages/AlertPages.tsx`, texts under `alerts` in `src/i18n/extra-*.ts`. The build writes `worker/alerts.generated.js` with every change in every language.
+- **Flow:** sign-up → confirmation email → the reader clicks a button on `/alerts/confirm` (a button, because mail scanners open links). Every hour the Worker's cron job queues each new `changes.json` entry for the people who follow that driver, team or everything, and sends one email per person through Resend. The first run marks everything already published as sent. Entries older than 14 days are never sent.
+- **Limits:** at most 90 emails a day (Resend's free plan allows 100), of which 30 for confirmations; 5 sign-ups per IP address per hour; a honeypot field against bots. Unconfirmed sign-ups are deleted after 7 days. Unsubscribing deletes the address.
+- **Setup:** a D1 database bound as `DB` in `wrangler.jsonc` (the Worker creates its tables), the cron trigger in `wrangler.jsonc`, the domain verified in Resend, the Worker secret `RESEND_API_KEY` (set in the Cloudflare dashboard), and `alerts.enabled` in `src/config.ts`. Without the database or the key the forms' endpoints show an error page and the cron job does nothing.
+- **Changing an entry:** the key of a change is `date|driver-or-team`. Changing the date or driver of a recent entry makes it a new change, which is emailed again.
+
 ### Analytics
 
 Cloudflare Web Analytics runs in automatic mode on the `f1-contracts.com` zone: Cloudflare adds the beacon to pages it serves, so no token is needed in the build. To use a manual token instead (for example on a domain outside Cloudflare), set the `CF_BEACON_TOKEN` build variable.

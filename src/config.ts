@@ -17,3 +17,11 @@ export const adsense = {
 };
 
 export type AdPlacement = keyof typeof adsense.slots;
+
+/**
+ * Email alerts (worker/alerts.js). The sign-up forms are shown only when `enabled` is true, which needs the
+ * D1 binding "DB" in wrangler.jsonc and the Worker secret RESEND_API_KEY (see README, "Email alerts").
+ */
+export const alerts = {
+  enabled: false,
+};
