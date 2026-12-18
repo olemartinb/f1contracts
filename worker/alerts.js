@@ -1,11 +1,20 @@
 // Email alerts: sign-up with double opt-in, unsubscribe, and emailing new contract changes through Resend.
 //
-// Needs the D1 binding DB and the Worker secret RESEND_API_KEY. Without them the endpoints send people to the
-// error page and the cron job does nothing. The tables are created on first use.
+// Needs the KV binding ALERTS and the Worker secret RESEND_API_KEY. Without them the endpoints send people to the
+// error page and the cron job does nothing.
 //
 // Flow: a form posts to /api/alerts/subscribe -> confirmation email -> /alerts/confirm?t=... shows a button that
 // posts to /api/alerts/confirm. The hourly cron job (scheduled) queues every new change in
 // worker/alerts.generated.js for the people who follow it and sends one email per person, within a daily cap.
+//
+// KV keys:
+//   sub:<token>        one sign-up: { email, topic, lang, confirmed, created, ip }; metadata { e, t, l, c } so the
+//                      cron job can list followers without reading each key. Unconfirmed ones expire after 7 days.
+//   email:<sha256>     { <topic>: <token> } for one address, to find its sign-ups.
+//   ip:<address>       sign-ups from that address in the last hour.
+//   sent:<day>:<kind>  emails sent that day ("confirm" or "update").
+//   state              { initialized, notified: [change keys], outbox: [{ t: token, k: change key }] }; only the
+//                      cron job writes it.
 import ALERTS from './alerts.generated.js';
 
 const FROM = 'F1 Contracts <alerts@mail.f1-contracts.com>'; // Resend domain mail.f1-contracts.com (EU)
@@ -14,27 +23,11 @@ const DAILY_CAP = 90; // Resend's free plan allows 100 emails a day
 const CONFIRM_DAILY_CAP = 30; // part of DAILY_CAP that sign-ups may use
 const IP_HOURLY_CAP = 5; // sign-ups per IP address per hour
 const RECENT_DAYS = 14; // older changes are never emailed (e.g. a corrected date)
+const UNCONFIRMED_TTL = 7 * 86400;
 export const TOKEN = /^[0-9a-f]{40}$/;
 const EMAIL = /^[^\s@<>()",;:\\[\]]+@[^\s@<>()",;:\\[\]]+\.[a-z]{2,}$/i;
 
-const SCHEMA = [
-  `CREATE TABLE IF NOT EXISTS subs (
-     id INTEGER PRIMARY KEY, email TEXT NOT NULL, topic TEXT NOT NULL, lang TEXT NOT NULL,
-     token TEXT NOT NULL UNIQUE, confirmed INTEGER NOT NULL DEFAULT 0, created TEXT NOT NULL, ip TEXT,
-     UNIQUE (email, topic))`,
-  'CREATE TABLE IF NOT EXISTS notified (key TEXT PRIMARY KEY, at TEXT NOT NULL)',
-  'CREATE TABLE IF NOT EXISTS outbox (sub_id INTEGER NOT NULL, key TEXT NOT NULL, PRIMARY KEY (sub_id, key))',
-  'CREATE TABLE IF NOT EXISTS sendlog (day TEXT NOT NULL, kind TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (day, kind))',
-  'CREATE TABLE IF NOT EXISTS meta (k TEXT PRIMARY KEY, v TEXT)',
-];
-let schemaReady = false;
-async function ensureSchema(db) {
-  if (schemaReady) return;
-  await db.batch(SCHEMA.map((q) => db.prepare(q)));
-  schemaReady = true;
-}
-
-export const alertsReady = (env) => Boolean(env.DB && env.RESEND_API_KEY);
+export const alertsReady = (env) => Boolean(env.ALERTS && env.RESEND_API_KEY);
 
 const strings = (lang) => ALERTS.strings[lang] ?? ALERTS.strings.en;
 const fill = (s, x) => s.replace('{x}', x);
@@ -48,22 +41,32 @@ function newToken() {
   return [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
 }
 
-async function sentToday(db, kind) {
-  const q = kind
-    ? db.prepare('SELECT COALESCE(SUM(n), 0) AS n FROM sendlog WHERE day = ? AND kind = ?').bind(day(), kind)
-    : db.prepare('SELECT COALESCE(SUM(n), 0) AS n FROM sendlog WHERE day = ?').bind(day());
-  return (await q.first())?.n ?? 0;
+// ---------- Storage (KV) ----------
+
+const getJson = async (kv, key) => (await kv.get(key, 'json')) ?? null;
+const emailKey = async (email) => `email:${await digest(email)}`;
+
+async function putSub(kv, token, sub) {
+  await kv.put(`sub:${token}`, JSON.stringify(sub), {
+    metadata: { e: sub.email, t: sub.topic, l: sub.lang, c: sub.confirmed ? 1 : 0 },
+    ...(sub.confirmed ? {} : { expirationTtl: UNCONFIRMED_TTL }),
+  });
 }
-const logSent = (db, kind, n) =>
-  db
-    .prepare('INSERT INTO sendlog (day, kind, n) VALUES (?, ?, ?) ON CONFLICT (day, kind) DO UPDATE SET n = n + excluded.n')
-    .bind(day(), kind, n)
-    .run();
+
+async function sentToday(kv, kind) {
+  const kinds = kind ? [kind] : ['confirm', 'update'];
+  const counts = await Promise.all(kinds.map((k) => kv.get(`sent:${day()}:${k}`)));
+  return counts.reduce((n, c) => n + (Number(c) || 0), 0);
+}
+async function logSent(kv, kind, n) {
+  const key = `sent:${day()}:${kind}`;
+  await kv.put(key, String((Number(await kv.get(key)) || 0) + n), { expirationTtl: 3 * 86400 });
+}
 
 // ---------- Resend ----------
 
 /**
- * POST to Resend. The idempotency key makes a retry (or a second cron run after a failed database write) send
+ * POST to Resend. The idempotency key makes a retry (or a second cron run after a failed storage write) send
  * nothing twice. Retries once on 429 and 5xx; other errors are thrown.
  */
 async function resend(env, path, body, idempotencyKey) {
@@ -175,27 +178,23 @@ async function subscribe(request, env) {
   if (form.get('website')) return seeOther(pagePath(lang, 'check')); // honeypot: pretend it worked
   if (!alertsReady(env) || email.length > 254 || !EMAIL.test(email) || !ALERTS.topics[topic]) return seeOther(pagePath(lang, 'error'));
 
-  const db = env.DB;
-  await ensureSchema(db);
-  const ip = request.headers.get('CF-Connecting-IP') ?? '';
-  const recent = await db
-    .prepare("SELECT COUNT(*) AS n FROM subs WHERE ip = ? AND created > datetime('now', '-1 hour')")
-    .bind(ip)
-    .first();
-  if ((recent?.n ?? 0) >= IP_HOURLY_CAP) return seeOther(pagePath(lang, 'error'));
-  if ((await sentToday(db, 'confirm')) >= CONFIRM_DAILY_CAP || (await sentToday(db)) >= DAILY_CAP) return seeOther(pagePath(lang, 'error'));
+  const kv = env.ALERTS;
+  const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
+  const ipCount = Number(await kv.get(`ip:${ip}`)) || 0;
+  if (ipCount >= IP_HOURLY_CAP) return seeOther(pagePath(lang, 'error'));
+  if ((await sentToday(kv, 'confirm')) >= CONFIRM_DAILY_CAP || (await sentToday(kv)) >= DAILY_CAP) return seeOther(pagePath(lang, 'error'));
+  await kv.put(`ip:${ip}`, String(ipCount + 1), { expirationTtl: 3600 });
 
-  const existing = await db.prepare('SELECT id, token, confirmed FROM subs WHERE email = ? AND topic = ?').bind(email, topic).first();
+  const ek = await emailKey(email);
+  const index = (await getJson(kv, ek)) ?? {};
+  const existing = index[topic] ? await getJson(kv, `sub:${index[topic]}`) : null;
   // Already following this: say "check your inbox" without sending anything, so the form reveals nothing.
   if (existing?.confirmed) return seeOther(pagePath(lang, 'check'));
-  const token = existing?.token ?? newToken();
-  if (existing) {
-    await db.prepare("UPDATE subs SET lang = ?, ip = ?, created = datetime('now') WHERE id = ?").bind(lang, ip, existing.id).run();
-  } else {
-    await db
-      .prepare("INSERT INTO subs (email, topic, lang, token, confirmed, created, ip) VALUES (?, ?, ?, ?, 0, datetime('now'), ?)")
-      .bind(email, topic, lang, token, ip)
-      .run();
+  const token = existing ? index[topic] : newToken();
+  await putSub(kv, token, { email, topic, lang, confirmed: false, created: new Date().toISOString(), ip });
+  if (index[topic] !== token) {
+    index[topic] = token;
+    await kv.put(ek, JSON.stringify(index));
   }
   try {
     await resend(env, '/emails', confirmEmail(email, lang, topic, token), `confirm-${token}-${lang}-${day()}`);
@@ -203,18 +202,17 @@ async function subscribe(request, env) {
     console.log(`alerts: confirmation email failed: ${err.message}`);
     return seeOther(pagePath(lang, 'error'));
   }
-  await logSent(db, 'confirm', 1);
+  await logSent(kv, 'confirm', 1);
   return seeOther(pagePath(lang, 'check'));
 }
 
 async function confirm(request, env) {
   const t = String((await formOf(request)).get('t') ?? '');
   if (!alertsReady(env) || !TOKEN.test(t)) return seeOther(pagePath('en', 'error'));
-  await ensureSchema(env.DB);
-  const row = await env.DB.prepare('SELECT id, lang FROM subs WHERE token = ?').bind(t).first();
-  if (!row) return seeOther(pagePath('en', 'error'));
-  await env.DB.prepare('UPDATE subs SET confirmed = 1 WHERE id = ?').bind(row.id).run();
-  return seeOther(pagePath(row.lang, 'done'));
+  const sub = await getJson(env.ALERTS, `sub:${t}`);
+  if (!sub) return seeOther(pagePath('en', 'error'));
+  if (!sub.confirmed) await putSub(env.ALERTS, t, { ...sub, confirmed: true, confirmedAt: new Date().toISOString() });
+  return seeOther(pagePath(sub.lang, 'done'));
 }
 
 async function unsubscribe(request, env, url) {
@@ -223,19 +221,19 @@ async function unsubscribe(request, env, url) {
   const oneClick = form.get('List-Unsubscribe') === 'One-Click';
   const scope = url.searchParams.get('scope') === 'one' ? 'one' : 'all';
   if (!alertsReady(env) || !TOKEN.test(t)) return oneClick ? new Response('Bad request', { status: 400 }) : seeOther(pagePath('en', 'error'));
-  await ensureSchema(env.DB);
-  const db = env.DB;
-  const row = await db.prepare('SELECT id, email, lang FROM subs WHERE token = ?').bind(t).first();
-  if (row) {
-    const where = scope === 'all' ? 'SELECT id FROM subs WHERE email = ?' : 'SELECT ?';
-    const arg = scope === 'all' ? row.email : row.id;
-    await db.batch([
-      db.prepare(`DELETE FROM outbox WHERE sub_id IN (${where})`).bind(arg),
-      scope === 'all' ? db.prepare('DELETE FROM subs WHERE email = ?').bind(row.email) : db.prepare('DELETE FROM subs WHERE id = ?').bind(row.id),
-    ]);
+  const kv = env.ALERTS;
+  const sub = await getJson(kv, `sub:${t}`);
+  if (sub) {
+    const ek = await emailKey(sub.email);
+    const index = (await getJson(kv, ek)) ?? {};
+    const tokens = scope === 'all' ? [...new Set([t, ...Object.values(index)])] : [t];
+    await Promise.all(tokens.map((x) => kv.delete(`sub:${x}`)));
+    for (const [topic, x] of Object.entries(index)) if (tokens.includes(x)) delete index[topic];
+    if (Object.keys(index).length) await kv.put(ek, JSON.stringify(index));
+    else await kv.delete(ek);
   }
   if (oneClick) return new Response('Unsubscribed', { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
-  return seeOther(pagePath(row?.lang ?? 'en', 'removed'));
+  return seeOther(pagePath(sub?.lang ?? 'en', 'removed'));
 }
 
 /** Handles /api/alerts/*. Returns null for any other path. */
@@ -255,77 +253,89 @@ export async function handleAlertsApi(request, env, url) {
 
 // ---------- Cron: queue and send ----------
 
+async function confirmedFollowers(kv) {
+  const out = [];
+  let cursor;
+  do {
+    const page = await kv.list({ prefix: 'sub:', cursor });
+    for (const k of page.keys) if (k.metadata?.c) out.push({ token: k.name.slice(4), topic: k.metadata.t });
+    cursor = page.list_complete ? undefined : page.cursor;
+  } while (cursor);
+  return out;
+}
+
 export async function runAlerts(env) {
   if (!alertsReady(env)) return;
-  const db = env.DB;
-  await ensureSchema(db);
-  await db.batch([
-    db.prepare("DELETE FROM subs WHERE confirmed = 0 AND created < datetime('now', '-7 days')"),
-    db.prepare("DELETE FROM sendlog WHERE day < date('now', '-30 days')"),
-  ]);
+  const kv = env.ALERTS;
+  const state = (await getJson(kv, 'state')) ?? { initialized: false, notified: [], outbox: [] };
+  let dirty = false;
 
   // Queue changes not seen before. On the very first run, everything already published counts as seen.
-  const seen = new Set((await db.prepare('SELECT key FROM notified').all()).results.map((r) => r.key));
-  const initialized = await db.prepare("SELECT v FROM meta WHERE k = 'initialized'").first();
-  const cutoff = new Date(Date.now() - RECENT_DAYS * 86400000).toISOString().slice(0, 10);
+  const seen = new Set(state.notified);
   const fresh = ALERTS.changes.filter((c) => !seen.has(c.key));
-  const stmts = [];
-  for (const c of fresh) {
-    if (initialized && c.date.slice(0, 10) >= cutoff.slice(0, c.date.length)) {
-      stmts.push(
-        db
-          .prepare(
-            `INSERT OR IGNORE INTO outbox (sub_id, key) SELECT id, ? FROM subs WHERE confirmed = 1 AND topic IN (${c.topics.map(() => '?').join(', ')})`,
-          )
-          .bind(c.key, ...c.topics),
-      );
+  if (fresh.length) {
+    const cutoff = new Date(Date.now() - RECENT_DAYS * 86400000).toISOString().slice(0, 10);
+    const recent = state.initialized ? fresh.filter((c) => c.date >= cutoff.slice(0, c.date.length)) : [];
+    const followers = recent.length ? await confirmedFollowers(kv) : [];
+    for (const c of recent) {
+      for (const f of followers) if (c.topics.includes(f.topic)) state.outbox.push({ t: f.token, k: c.key });
     }
-    stmts.push(db.prepare("INSERT OR IGNORE INTO notified (key, at) VALUES (?, datetime('now'))").bind(c.key));
+    // Keep only keys that still exist, so the list does not grow forever.
+    const live = new Set(ALERTS.changes.map((c) => c.key));
+    state.notified = [...new Set([...state.notified, ...fresh.map((c) => c.key)])].filter((k) => live.has(k));
+    state.initialized = true;
+    dirty = true;
+  } else if (!state.initialized) {
+    state.initialized = true;
+    dirty = true;
   }
-  if (!initialized) stmts.push(db.prepare("INSERT OR REPLACE INTO meta (k, v) VALUES ('initialized', datetime('now'))"));
-  if (stmts.length) await db.batch(stmts);
 
   // Send: one email per address, as many as today's cap allows. The rest waits for the next run.
-  const budget = Math.min(100, DAILY_CAP - (await sentToday(db)));
-  if (budget <= 0) return;
-  const queued = (
-    await db
-      .prepare('SELECT o.key, s.id, s.email, s.topic, s.lang, s.token FROM outbox o JOIN subs s ON s.id = o.sub_id ORDER BY s.email, s.id')
-      .all()
-  ).results;
-  if (!queued.length) return;
-  const byKey = new Map(ALERTS.changes.map((c) => [c.key, c]));
-  const people = new Map();
-  const stale = [];
-  for (const r of queued) {
-    if (!byKey.has(r.key)) {
-      stale.push(db.prepare('DELETE FROM outbox WHERE sub_id = ? AND key = ?').bind(r.id, r.key));
-      continue;
+  const budget = Math.min(100, DAILY_CAP - (await sentToday(kv)));
+  if (state.outbox.length && budget > 0) {
+    const byKey = new Map(ALERTS.changes.map((c) => [c.key, c]));
+    const subs = new Map();
+    for (const t of new Set(state.outbox.map((o) => o.t))) subs.set(t, await getJson(kv, `sub:${t}`));
+    const people = new Map();
+    const keep = [];
+    for (const o of state.outbox) {
+      const sub = subs.get(o.t);
+      if (!sub?.confirmed || !byKey.has(o.k)) continue; // unsubscribed since, or the change is gone
+      const p = people.get(sub.email) ?? { subs: new Map(), keys: new Set(), items: [] };
+      p.subs.set(o.t, { ...sub, token: o.t });
+      p.keys.add(o.k);
+      p.items.push(o);
+      people.set(sub.email, p);
     }
-    const p = people.get(r.email) ?? { subs: new Map(), keys: new Set(), rows: [] };
-    p.subs.set(r.id, r);
-    p.keys.add(r.key);
-    p.rows.push(r);
-    people.set(r.email, p);
+    const batch = [...people.entries()].slice(0, budget);
+    const sentItems = new Set();
+    if (batch.length) {
+      const emails = batch.map(([email, p]) =>
+        updateEmail(
+          email,
+          [...p.subs.values()],
+          ALERTS.changes.filter((c) => p.keys.has(c.key)),
+        ),
+      );
+      try {
+        const key = await digest(batch.map(([email, p]) => `${email}:${[...p.keys].sort().join(',')}`).join('|'));
+        await resend(env, '/emails/batch', emails, `updates-${key}`);
+        for (const [, p] of batch) for (const o of p.items) sentItems.add(o);
+        await logSent(kv, 'update', emails.length);
+        console.log(`alerts: sent ${emails.length} update email(s)`);
+      } catch (err) {
+        console.log(`alerts: sending ${emails.length} update email(s) failed: ${err.message}`);
+      }
+    }
+    // Drop what was sent and what can no longer be sent; keep the rest for the next run.
+    for (const o of state.outbox) {
+      const sub = subs.get(o.t);
+      if (sub?.confirmed && byKey.has(o.k) && !sentItems.has(o)) keep.push(o);
+    }
+    if (keep.length !== state.outbox.length) {
+      state.outbox = keep;
+      dirty = true;
+    }
   }
-  if (stale.length) await db.batch(stale);
-  const batch = [...people.entries()].slice(0, budget);
-  if (!batch.length) return;
-  const emails = batch.map(([email, p]) =>
-    updateEmail(
-      email,
-      [...p.subs.values()],
-      ALERTS.changes.filter((c) => p.keys.has(c.key)),
-    ),
-  );
-  try {
-    const key = await digest(batch.map(([email, p]) => `${email}:${[...p.keys].sort().join(',')}`).join('|'));
-    await resend(env, '/emails/batch', emails, `updates-${key}`);
-  } catch (err) {
-    console.log(`alerts: sending ${emails.length} update email(s) failed: ${err.message}`);
-    return;
-  }
-  await db.batch(batch.flatMap(([, p]) => p.rows.map((r) => db.prepare('DELETE FROM outbox WHERE sub_id = ? AND key = ?').bind(r.id, r.key))));
-  await logSent(db, 'update', emails.length);
-  console.log(`alerts: sent ${emails.length} update email(s)`);
+  if (dirty) await kv.put('state', JSON.stringify(state));
 }
