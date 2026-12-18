@@ -7,9 +7,9 @@
   "account_id": "2d23111d9e4ae8b5fac821efbfe9a98d",
   "workers_dev": true,
   "preview_urls": false,
-  // Email alerts (worker/alerts.js): sign-ups in KV, hourly sending.
+  // Email alerts (worker/alerts.js): sign-ups in KV. No cron trigger: the account's 5 free ones are in use, so
+  // the Worker sends from normal requests instead (maybeRunAlerts).
   "kv_namespaces": [{ "binding": "ALERTS", "id": "526a859f182e4045954a3226282028ea" }],
-  "triggers": { "crons": ["17 * * * *"] },
   "routes": [
     { "pattern": "www.f1-contracts.com", "custom_domain": true },
     { "pattern": "f1-contracts.com", "custom_domain": true }

@@ -1,6 +1,6 @@
 // Cloudflare Worker that serves the pre-built site from worker/assets.generated.js.
 import assets from './assets.generated.js';
-import { handleAlertsApi, runAlerts, TOKEN } from './alerts.js';
+import { handleAlertsApi, maybeRunAlerts, runAlerts, TOKEN } from './alerts.js';
 
 const CANONICAL_HOST = 'www.f1-contracts.com';
 const REDIRECT_HOSTS = new Set(['f1-contracts.com']);
@@ -71,8 +71,9 @@ function notFound(pathname, method) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    maybeRunAlerts(env, ctx);
 
     // Crawlers fetch these from the root domain; serve them directly instead of redirecting.
     if (REDIRECT_HOSTS.has(url.hostname) && !ROOT_FILES.has(url.pathname)) {
@@ -133,7 +134,8 @@ export default {
     return new Response(request.method === 'HEAD' ? null : bytes(path), { headers });
   },
 
-  // Hourly: email new contract changes to people who follow them (worker/alerts.js).
+  // Not scheduled today (the account's free cron triggers are used up); fetch() runs the same job via
+  // maybeRunAlerts. Add a cron trigger in wrangler.jsonc to use this instead.
   async scheduled(event, env, ctx) {
     ctx.waitUntil(runAlerts(env));
   },
