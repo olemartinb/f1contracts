@@ -1,6 +1,6 @@
 {
   "_about": "Official F1 reserve drivers per team. season: the season the listed drivers hold the role (next season once announced, otherwise the current one). drivers: empty when the team has named no official reserve. Only names confirmed by the team or several major outlets; development, simulator and test-only roles are left out.",
-  "updated": "2026-12-09",
+  "updated": "2026-12-19",
   "teams": {
     "mclaren": {
       "season": 2026,
@@ -23,9 +23,9 @@
       "sources": [{ "label": "Crash.net", "url": "https://www.crash.net/f1/news/1107614/1/ferrari-give-f2-driver-huge-opportunity-promotion-f1-reserve-role" }]
     },
     "williams": {
-      "season": 2026,
+      "season": 2027,
       "drivers": ["Luke Browning"],
-      "sources": [{ "label": "Formula 1", "url": "https://www.formula1.com/en/latest/article/williams-confirm-browning-as-reserve-driver-for-2026-f1-season.6qyk1ZpS8qVgkXMkPQc4Ue" }]
+      "sources": [{ "label": "RacingNews365", "url": "https://racingnews365.com/williams-make-important-driver-decision-for-2027-f1-season" }, { "label": "GPblog", "url": "https://www.gpblog.com/en/news/williams-announce-key-driver-decision-for-2027-f1-season" }]
     },
     "racing-bulls": {
       "season": 2027,
