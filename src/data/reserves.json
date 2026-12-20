@@ -1,11 +1,11 @@
 {
   "_about": "Official F1 reserve drivers per team. season: the season the listed drivers hold the role (next season once announced, otherwise the current one). drivers: empty when the team has named no official reserve. Only names confirmed by the team or several major outlets; development, simulator and test-only roles are left out.",
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "teams": {
     "mclaren": {
-      "season": 2026,
-      "drivers": ["Leonardo Fornaroli", "Pato O'Ward"],
-      "sources": [{ "label": "McLaren", "url": "https://www.mclaren.com/racing/formula-1/2026/reserve-drivers-and-driver-development-programme-line-up/" }]
+      "season": 2027,
+      "drivers": ["Leonardo Fornaroli"],
+      "sources": [{ "label": "McLaren", "url": "https://www.mclaren.com/racing/endurance/2026/leonardo-fornaroli-joins-mclaren-hypercar-team/" }, { "label": "Autosport", "url": "https://www.autosport.com/f1/news/mclaren-retains-fornaroli-as-f1-reserve-and-hands-him-wec-programme-for-2027/10866226/" }]
     },
     "mercedes": {
       "season": 2026,
