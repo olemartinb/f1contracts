@@ -5,8 +5,11 @@
   "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
   "account_id": "2d23111d9e4ae8b5fac821efbfe9a98d",
-  "workers_dev": true,
+  // No workers.dev address: it would be a second copy of the whole site.
+  "workers_dev": false,
   "preview_urls": false,
+  // Local testing poses as https, or the Worker's http -> https redirect would loop.
+  "dev": { "upstream_protocol": "https" },
   // Email alerts (worker/alerts.js): sign-ups in KV. No cron trigger: the account's 5 free ones are in use, so
   // the Worker sends from normal requests instead (maybeRunAlerts).
   "kv_namespaces": [{ "binding": "ALERTS", "id": "526a859f182e4045954a3226282028ea" }],

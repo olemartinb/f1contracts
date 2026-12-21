@@ -76,6 +76,16 @@ export interface Junior {
   seriesTeam: string;
   source: { label: string; url: string };
 }
+/** A driver confirmed for the F1 Academy series; backer is a team id or the name of a partner. */
+export interface AcademySeat {
+  name: string;
+  nationality: string;
+  backer: string;
+  seriesTeam: string;
+  source: { label: string; url: string };
+}
+export const f1Academy = juniorsJson.f1Academy as AcademySeat[];
+export const backerName = (d: AcademySeat) => data.teams.find((tm) => tm.id === d.backer)?.name ?? d.backer;
 export const juniorSeason: number = juniorsJson.season;
 export const juniors = juniorsJson.drivers as Junior[];
 export const graduated = juniorsJson.graduated

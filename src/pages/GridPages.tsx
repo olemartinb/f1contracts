@@ -52,7 +52,7 @@ export function GridPage() {
   const changeLines = gridChangeLines();
   const out = outAfterNext;
   return (
-    <Page
+    <Page more
       crumbs={[
         { name: tr.crumbs.home, href: '/' },
         { name: tr.crumbs.grid(y), href: '/grid' },
@@ -164,7 +164,7 @@ export function OutOfContractPage({ year }: { year: number }) {
   const o = tr.ooc;
   const drivers = endingAfter(year);
   return (
-    <Page
+    <Page more
       crumbs={[
         { name: tr.crumbs.home, href: '/' },
         { name: tr.crumbs.outOfContract(year), href: `/out-of-contract/${year}` },

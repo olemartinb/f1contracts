@@ -92,6 +92,9 @@ export function TeamPage({ team }: { team: Team }) {
                             {x.team.reserveOld(reserve.season, data.nextSeason)}
                           </span>
                         )}
+                        <a href={href('/reserve-drivers')} className="block font-body text-xs font-semibold normal-case not-italic text-flag hover:underline">
+                          {x.reserves.link}
+                        </a>
                       </>,
                     ],
                   ]
@@ -145,7 +148,7 @@ export function TeamPage({ team }: { team: Team }) {
 export function TeamsIndex() {
   const tr = t();
   return (
-    <Page crumbs={[{ name: tr.crumbs.home, href: '/' }, { name: tr.crumbs.teams, href: '/teams' }]}>
+    <Page more crumbs={[{ name: tr.crumbs.home, href: '/' }, { name: tr.crumbs.teams, href: '/teams' }]}>
       <Eyebrow>{tr.teamsIndex.eyebrow(data.teams.length)}</Eyebrow>
       <PageTitle main={tr.teamsIndex.h1} outline={tr.teamsIndex.h1b(data.nextSeason)} />
       <p className={lede}>{tr.teamsIndex.lede(data.nextSeason)}</p>
@@ -184,7 +187,7 @@ export function DriversIndex() {
   const tr = t();
   const sorted = [...gridDrivers].sort((a, b) => lastName(a.name).localeCompare(lastName(b.name)));
   return (
-    <Page crumbs={[{ name: tr.crumbs.home, href: '/' }, { name: tr.crumbs.drivers, href: '/drivers' }]}>
+    <Page more crumbs={[{ name: tr.crumbs.home, href: '/' }, { name: tr.crumbs.drivers, href: '/drivers' }]}>
       <Eyebrow>{tr.driversIndex.eyebrow(gridDrivers.length)}</Eyebrow>
       <PageTitle main={tr.driversIndex.h1} outline={tr.driversIndex.h1b} />
       <p className={lede}>
@@ -222,7 +225,7 @@ export function ChangesPage() {
   const tr = t();
   const cp = tr.changesPage;
   return (
-    <Page crumbs={[{ name: tr.crumbs.home, href: '/' }, { name: tr.crumbs.changes, href: '/changes' }]}>
+    <Page more crumbs={[{ name: tr.crumbs.home, href: '/' }, { name: tr.crumbs.changes, href: '/changes' }]}>
       <Eyebrow>{cp.eyebrow}</Eyebrow>
       <PageTitle main={cp.h1} outline={cp.h1b} />
       <p className={lede}>

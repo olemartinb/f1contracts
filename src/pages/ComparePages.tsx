@@ -37,7 +37,7 @@ export function CompareIndex() {
   const c = x.compare;
   const y = data.nextSeason;
   return (
-    <Page crumbs={[{ name: tr.crumbs.home, href: '/' }, { name: x.crumbs.compare, href: '/compare' }]}>
+    <Page more crumbs={[{ name: tr.crumbs.home, href: '/' }, { name: x.crumbs.compare, href: '/compare' }]}>
       <Eyebrow>{c.eyebrowIndex(y)}</Eyebrow>
       <PageTitle main={c.indexH1} outline={c.indexH1b(y)} />
       <p className={lede}>{c.indexLede(y, safeSeason)}</p>

@@ -2,11 +2,20 @@
 import { ArrowUpRight } from 'lucide-react';
 import { data, teamPath } from '../data';
 import { countryName } from '../data/past';
-import { dealExpired, principalPath, principals, principalsUpdated, principalTeam, type Principal } from '../data/principals';
+import {
+  dealExpired,
+  formerPrincipals,
+  principalPath,
+  principals,
+  principalsUpdated,
+  principalTeam,
+  type FormerPrincipal,
+  type Principal,
+} from '../data/principals';
 import { formatDate, href, t } from '../i18n';
 import { tx } from '../i18n/extra';
 import { Eyebrow, H2, Page, PageTitle } from '../components/Shell';
-import { bossFaq, bossNotes, bossesFaq, monthYear } from '../seo-extra';
+import { bossFaq, bossNotes, bossesFaq, formerBossFaq, formerBossNotes, monthYear } from '../seo-extra';
 import { Faq } from './DriverPage';
 
 const lede = 'mt-6 max-w-2xl text-lg leading-relaxed text-muted';
@@ -28,7 +37,7 @@ export function PrincipalsIndex() {
   const b = x.bosses;
   const y = data.nextSeason;
   return (
-    <Page crumbs={[{ name: tr.crumbs.home, href: '/' }, { name: x.crumbs.principals, href: '/team-principals' }]}>
+    <Page more crumbs={[{ name: tr.crumbs.home, href: '/' }, { name: x.crumbs.principals, href: '/team-principals' }]}>
       <Eyebrow>{b.eyebrow}</Eyebrow>
       <PageTitle main={b.indexH1} outline={b.indexH1b(y)} />
       <p className={lede}>{b.indexLede(y)}</p>
@@ -70,6 +79,24 @@ export function PrincipalsIndex() {
         </tbody>
       </table>
 
+      {formerPrincipals.length > 0 && (
+        <>
+          <H2>{b.former.title}</H2>
+          <ul className="divide-y divide-line border-y border-line">
+            {formerPrincipals.map((p) => (
+              <li key={p.id} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
+                <a href={href(principalPath(p))} className="font-cond text-lg font-black uppercase italic leading-tight hover:text-flag">
+                  {p.name}
+                </a>
+                <span className="text-sm text-muted">
+                  {principalTeam(p).name} · {monthYear(p.since)} – {monthYear(p.until)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+
       <H2>{tr.driver.questions}</H2>
       <Faq items={bossesFaq()} />
     </Page>
@@ -82,6 +109,45 @@ function Fact({ label, children }: { label: string; children: React.ReactNode })
       <dt className="text-xs font-semibold uppercase tracking-widest text-muted">{label}</dt>
       <dd className="mt-1 font-cond text-xl font-extrabold uppercase italic leading-tight">{children}</dd>
     </div>
+  );
+}
+
+function Sources({ items }: { items: { label: string; url: string }[] }) {
+  return (
+    <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+      <span className="text-muted">{t().faq.sources}:</span>
+      {items.map((s) => (
+        <a key={s.url} href={s.url} target="_blank" rel="noopener" className="inline-flex items-center gap-1 font-semibold text-flag hover:underline">
+          {s.label}
+          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
+        </a>
+      ))}
+    </p>
+  );
+}
+
+function OtherBosses({ not }: { not: string }) {
+  const b = tx().bosses;
+  return (
+    <>
+      <H2>{b.otherBosses}</H2>
+      <ul className="flex flex-wrap gap-2">
+        {principals
+          .filter((o) => o.id !== not)
+          .map((o) => (
+            <li key={o.id}>
+              <a href={href(principalPath(o))} className="inline-block border-2 border-line px-3 py-1.5 text-sm font-semibold hover:border-paint">
+                {o.name} <span className="text-muted">· {principalTeam(o).name}</span>
+              </a>
+            </li>
+          ))}
+      </ul>
+      <p className="mt-10">
+        <a href={href('/team-principals')} className="font-cond text-xl font-black uppercase italic text-flag hover:underline">
+          {b.indexLink}
+        </a>
+      </p>
+    </>
   );
 }
 
@@ -126,36 +192,61 @@ export function PrincipalPage({ principal: p }: { principal: Principal }) {
           {n}
         </p>
       ))}
-      <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
-        <span className="text-muted">{tr.faq.sources}:</span>
-        {p.sources.map((s) => (
-          <a key={s.url} href={s.url} target="_blank" rel="noopener" className="inline-flex items-center gap-1 font-semibold text-flag hover:underline">
-            {s.label}
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
-          </a>
-        ))}
-      </p>
+      <Sources items={p.sources} />
 
       <H2>{tr.driver.questions}</H2>
       <Faq items={bossFaq(p)} />
 
-      <H2>{b.otherBosses}</H2>
-      <ul className="flex flex-wrap gap-2">
-        {principals
-          .filter((o) => o.id !== p.id)
-          .map((o) => (
-            <li key={o.id}>
-              <a href={href(principalPath(o))} className="inline-block border-2 border-line px-3 py-1.5 text-sm font-semibold hover:border-paint">
-                {o.name} <span className="text-muted">· {principalTeam(o).name}</span>
-              </a>
-            </li>
-          ))}
-      </ul>
-      <p className="mt-10">
-        <a href={href('/team-principals')} className="font-cond text-xl font-black uppercase italic text-flag hover:underline">
-          {b.indexLink}
+      <OtherBosses not={p.id} />
+    </Page>
+  );
+}
+
+/** /team-principals/<id> for someone who has left the role. */
+export function FormerPrincipalPage({ principal: p }: { principal: FormerPrincipal }) {
+  const tr = t();
+  const x = tx();
+  const b = x.bosses;
+  const team = principalTeam(p);
+  return (
+    <Page
+      crumbs={[
+        { name: tr.crumbs.home, href: '/' },
+        { name: x.crumbs.principals, href: '/team-principals' },
+        { name: p.name, href: principalPath(p) },
+      ]}
+    >
+      <Eyebrow>
+        <a href={href(teamPath(team))} className="hover:underline">
+          {b.former.eyebrow(team.name)}
         </a>
-      </p>
+      </Eyebrow>
+      <PageTitle main={p.name} outline={b.h1b} />
+      <p className={lede}>{b.former.lede(p.name, team.name, monthYear(p.since), monthYear(p.until))}</p>
+
+      <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
+        <Fact label={b.colTeam}>
+          <a href={href(teamPath(team))} className="hover:text-flag">
+            {team.name}
+          </a>
+        </Fact>
+        <Fact label={b.colSince}>{monthYear(p.since)}</Fact>
+        <Fact label={b.former.left}>{monthYear(p.until)}</Fact>
+        <Fact label={b.factNationality}>{countryName(p.nationality, tr.locale)}</Fact>
+      </dl>
+
+      <H2>{b.contractTitle}</H2>
+      {formerBossNotes(p).map((n) => (
+        <p key={n} className="mt-3 max-w-2xl text-lg leading-relaxed">
+          {n}
+        </p>
+      ))}
+      <Sources items={p.sources} />
+
+      <H2>{tr.driver.questions}</H2>
+      <Faq items={formerBossFaq(p)} />
+
+      <OtherBosses not={p.id} />
     </Page>
   );
 }

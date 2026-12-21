@@ -9,6 +9,7 @@ import { pastByName, pastPath } from './data/past';
 import { tx } from './i18n/extra';
 import { salaryOfDriver, salarySeason, salarySource } from './data/salaries';
 import { salaryMoney } from './money';
+import { YEARS_OUT } from './components/cells';
 
 /** FAQ items for a team's principal and power unit (src/data/teamInfo.json). */
 export function teamInfoFaq(tm: Team): FaqItem[] {
@@ -52,10 +53,15 @@ export function reserveFaq(tm: Team): FaqItem[] {
   const a = !n ? x.reserveNoneA(tm.name, y) : r.season >= y ? x.reserveA(names, tm.name, y, n) : x.reserveOldA(names, tm.name, r.season, y, n);
   return [{ q: x.reserveQ(tm.name, y), a }];
 }
-import { YEARS_OUT } from './components/cells';
 
 export const clip = (s: string, max = 158) => (s.length <= max ? s : `${s.slice(0, max - 1).replace(/\s+\S*$/, '')}…`);
-export const titled = (s: string) => `${s} | ${t().meta.brand}`;
+/** Google cuts titles at about 60 characters, so the brand is only added where it fits. */
+export const titled = (s: string) => {
+  const full = `${s} | ${t().meta.brand}`;
+  return full.length <= 60 ? full : s;
+};
+/** "until 2027 (2028 option)" -> "until 2027, 2028 option", for use inside brackets. */
+const flat = (s: string) => s.replace(/ \((.*)\)/, ', $1');
 
 export interface PageMeta {
   /** English (unprefixed) path; the language prefix is added when writing the page. */
@@ -146,7 +152,7 @@ export function marketFaq(): FaqItem[] {
     },
     {
       q: f.signedForQ(marketYear),
-      a: `${tr.list(signedBeyond.map((d) => `${d.name} (${getTeam(d.team).name}, ${tr.contractShort(d)})`))}.`,
+      a: `${tr.list(signedBeyond.map((d) => `${d.name} (${getTeam(d.team).name}, ${flat(tr.contractShort(d))})`))}.`,
     },
   ];
 }
@@ -215,7 +221,7 @@ export function oocFaq(y: number): FaqItem[] {
   return [
     {
       q: tr.ooc.q(y),
-      a: ds.length ? `${tr.list(ds.map((d) => `${d.name} (${getTeam(d.team).name}, ${tr.contractShort(d)})`))}.` : tr.ooc.none(y),
+      a: ds.length ? `${tr.list(ds.map((d) => `${d.name} (${getTeam(d.team).name}, ${flat(tr.contractShort(d))})`))}.` : tr.ooc.none(y),
     },
   ];
 }
@@ -310,7 +316,7 @@ export function teamMeta(site: string, tm: Team): PageMeta {
   return {
     path: teamPath(tm),
     title: titled(tr.meta.teamTitle(tm.name, data.nextSeason, tr.list(drivers.map((d) => lastName(d.name))))),
-    description: clip(tr.meta.teamDesc(tm.name, data.nextSeason, drivers.map((d) => `${d.name} (${tr.contractShort(d)})`).join(', '))),
+    description: clip(tr.meta.teamDesc(tm.name, data.nextSeason, drivers.map((d) => `${d.name} (${flat(tr.contractShort(d))})`).join(', '))),
     lastmod: latestChangeFor((c) => c.team === tm.id || teamDrivers(tm.id).some((d) => d.id === c.driver)),
     priority: '0.7',
     jsonLd: [

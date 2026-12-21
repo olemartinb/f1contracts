@@ -112,6 +112,7 @@ export function SiteFooter() {
             <li><a className="hover:text-paint" href={href('/drivers/former')}>{tx().nav.former}</a></li>
             <li><a className="hover:text-paint" href={href('/salaries')}>{tx().nav.salaries}</a></li>
             <li><a className="hover:text-paint" href={href('/team-principals')}>{tx().nav.principals}</a></li>
+            <li><a className="hover:text-paint" href={href('/reserve-drivers')}>{tx().nav.reserves}</a></li>
             <li><a className="hover:text-paint" href={href('/compare')}>{tx().nav.compare}</a></li>
             <li><a className="hover:text-paint" href={href('/rookies')}>{tx().nav.rookies}</a></li>
             <li><a className="hover:text-paint" href="/changes.xml">{f.rss}</a></li>
@@ -154,8 +155,41 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
   );
 }
 
+/** Links between the overview pages, so visitors and search engines find them outside the footer. */
+export function MoreLinks() {
+  const n = tx().nav;
+  const f = t().footer;
+  const y = data.nextSeason;
+  const links: [string, string][] = [
+    ['/grid', f.grid(y)],
+    ['/driver-market', f.market(y + 1)],
+    ['/salaries', n.salaries],
+    ['/reserve-drivers', n.reserves],
+    ['/rookies', n.rookies],
+    ['/juniors', n.juniors],
+    ['/team-principals', n.principals],
+    ['/rumours', tx().rumours.h1],
+    ['/compare', n.compare],
+    ['/latin-america', n.latam],
+    ['/grid-builder', tx().builder.cta(y + 1).replace(' →', '')],
+  ];
+  return (
+    <ul className="flex flex-wrap gap-2">
+      {links
+        .filter(([path]) => path !== pagePath())
+        .map(([path, label]) => (
+          <li key={path}>
+            <a href={href(path)} className="inline-block border-2 border-line px-3 py-1.5 text-sm font-semibold hover:border-paint">
+              {label}
+            </a>
+          </li>
+        ))}
+    </ul>
+  );
+}
+
 /** Layout for every page except the home page. Crumb hrefs are English paths; they get the language prefix here. */
-export function Page({ crumbs, children }: { crumbs?: Crumb[]; children: React.ReactNode }) {
+export function Page({ crumbs, more, children }: { crumbs?: Crumb[]; more?: boolean; children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-tar text-paint antialiased">
       <SiteHeader />
@@ -163,6 +197,12 @@ export function Page({ crumbs, children }: { crumbs?: Crumb[]; children: React.R
         <div className="mx-auto max-w-4xl px-4 pb-20 pt-10 sm:px-6 sm:pt-14">
           {crumbs && <Breadcrumbs items={crumbs} />}
           {children}
+          {more && (
+            <>
+              <H2>{tx().more(data.nextSeason)}</H2>
+              <MoreLinks />
+            </>
+          )}
         </div>
       </main>
       <SiteFooter />

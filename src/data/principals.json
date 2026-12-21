@@ -84,5 +84,31 @@
         { "label": "RACER", "url": "https://racer.com/2026/08/12/budkowski-replaces-lowdon-as-cadillac-f1-team-principal" }
       ]
     }
+  ],
+  "former": [
+    {
+      "id": "frederic-vasseur", "name": "Frédéric Vasseur", "nationality": "FRA", "team": "ferrari", "since": "2023-01", "until": "2026-12",
+      "reason": "personal", "signed": "2025-07", "next": "none",
+      "sources": [
+        { "label": "Ferrari", "url": "https://www.ferrari.com/en-EN/corporate/articles/ferrari-announces-the-resignation-of-frederic-vasseur" },
+        { "label": "Ferrari (2025)", "url": "https://www.ferrari.com/en-EN/corporate/articles/fred-vasseur-multiple-year-contract" }
+      ]
+    },
+    {
+      "id": "graeme-lowdon", "name": "Graeme Lowdon", "nationality": "GBR", "team": "cadillac", "since": "2024-12", "until": "2026-08",
+      "reason": "replaced", "next": "none",
+      "sources": [
+        { "label": "Formula1.com", "url": "https://www.formula1.com/en/latest/article/cadillac-announce-former-alpine-executive-director-marcin-budkowski-as-new-team-principal.1ND2UAvC4XAHuztr8zVq2o" },
+        { "label": "ESPN", "url": "https://www.espn.com/f1/story/_/id/49590513/marcin-budkowski-cadillac-announce-new-team-principal-halfway-debut-f1-season" }
+      ]
+    },
+    {
+      "id": "christian-horner", "name": "Christian Horner", "nationality": "GBR", "team": "red-bull", "since": "2005-01", "until": "2025-07",
+      "reason": "replaced", "next": "none",
+      "sources": [
+        { "label": "Formula1.com", "url": "https://www.formula1.com/en/latest/article/horner-to-exit-red-bull-with-immediate-effect-as-mekies-takes-over-as-ceo.4Rd4H69v5sIkhPF0XCbf7N" },
+        { "label": "ESPN", "url": "https://www.espn.com/f1/story/_/id/50205129/christian-horner-ferrari-formula-1-return-red-bull" }
+      ]
+    }
   ]
 }

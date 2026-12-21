@@ -1,7 +1,8 @@
 import { ArrowUpRight, Plus } from 'lucide-react';
 import { changes, data, driverById, driverPath, getTeam, gridDrivers, lastName, leavingDrivers, teamById, teamPath } from './data';
 import { changeText, formatChangeDate, formatDate, href, noteOf, t } from './i18n';
-import { SiteFooter, SiteHeader } from './components/Shell';
+import { tx } from './i18n/extra';
+import { MoreLinks, SiteFooter, SiteHeader } from './components/Shell';
 import { Flag, Grid } from './components/Grid';
 import { homeFaq } from './faq';
 import { AdSlot } from './components/AdSlot';
@@ -220,6 +221,8 @@ export default function App() {
             })}
           </div>
           <p className="mt-4 text-sm text-muted">{h.numbersNote(data.currentSeason)}</p>
+          <h2 className="mb-4 mt-14 font-cond text-3xl font-black uppercase italic leading-none">{tx().more(next)}</h2>
+          <MoreLinks />
         </section>
 
         {/* FAQ */}

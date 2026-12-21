@@ -1,7 +1,9 @@
 import { ArrowUpRight } from 'lucide-react';
 import { careerOf, data, driverById, driverPath, getTeam, stintYears } from '../data';
 import {
+  backerName,
   currentDriver,
+  f1Academy,
   graduated,
   juniors,
   juniorSeason,
@@ -167,7 +169,7 @@ export function SeasonsIndex() {
   const first = seasons[0].year;
   const last = seasons[seasons.length - 1].year;
   return (
-    <Page crumbs={[{ name: tr.crumbs.home, href: '/' }, { name: x.crumbs.seasons, href: '/seasons' }]}>
+    <Page more crumbs={[{ name: tr.crumbs.home, href: '/' }, { name: x.crumbs.seasons, href: '/seasons' }]}>
       <Eyebrow>{x.seasons.eyebrow}</Eyebrow>
       <PageTitle main={x.seasons.h1} outline={x.seasons.h1b(first)} />
       <p className={lede}>{x.seasons.lede(first, last)}</p>
@@ -194,7 +196,7 @@ export function JuniorsPage() {
   const j = x.juniors;
   const academies = [...new Set(juniors.map((d) => d.academy))];
   return (
-    <Page crumbs={[{ name: tr.crumbs.home, href: '/' }, { name: x.crumbs.juniors, href: '/juniors' }]}>
+    <Page more crumbs={[{ name: tr.crumbs.home, href: '/' }, { name: x.crumbs.juniors, href: '/juniors' }]}>
       <Eyebrow>{j.eyebrow}</Eyebrow>
       <PageTitle main={j.h1} outline={j.h1b(juniorSeason)} />
       <p className={lede}>{j.lede(juniorSeason)}</p>
@@ -207,6 +209,30 @@ export function JuniorsPage() {
               <DriverCard key={g.id} driver={g.driver!} />
             ))}
           </div>
+        </>
+      )}
+
+      {f1Academy.length > 0 && (
+        <>
+          <H2 id="f1-academy">{j.women.title(juniorSeason)}</H2>
+          <p className="mb-5 max-w-2xl leading-relaxed text-muted">{j.women.lede(juniorSeason)}</p>
+          <ul className="divide-y divide-line border-y border-line">
+            {f1Academy.map((d) => (
+              <li key={d.name} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3">
+                <span>
+                  <span className="font-semibold">{d.name}</span> <span className="text-sm text-muted">{d.nationality}</span>
+                </span>
+                <span className="text-right">
+                  <span className="font-cond text-lg font-black uppercase italic">{backerName(d)}</span>
+                  {d.seriesTeam && <span className="ml-2 text-sm text-muted">{d.seriesTeam}</span>}
+                  <a href={d.source.url} target="_blank" rel="noopener" className="ml-3 inline-flex items-center gap-0.5 text-xs font-semibold text-flag hover:underline">
+                    {d.source.label}
+                    <ArrowUpRight className="h-3 w-3" aria-hidden />
+                  </a>
+                </span>
+              </li>
+            ))}
+          </ul>
         </>
       )}
 
@@ -250,7 +276,7 @@ export function LatamPage() {
   const l = x.latam;
   const drivers = latamDrivers();
   return (
-    <Page crumbs={[{ name: tr.crumbs.home, href: '/' }, { name: x.crumbs.latam, href: '/latin-america' }]}>
+    <Page more crumbs={[{ name: tr.crumbs.home, href: '/' }, { name: x.crumbs.latam, href: '/latin-america' }]}>
       <Eyebrow>{l.eyebrow}</Eyebrow>
       <PageTitle main={l.h1} outline={l.h1b} />
       <p className={lede}>{l.lede(drivers.length, data.nextSeason)}</p>
@@ -328,7 +354,7 @@ export function RumoursPage() {
   const r = x.rumours;
   const y = data.nextSeason + 1;
   return (
-    <Page crumbs={[{ name: tr.crumbs.home, href: '/' }, { name: r.h1, href: '/rumours' }]}>
+    <Page more crumbs={[{ name: tr.crumbs.home, href: '/' }, { name: r.h1, href: '/rumours' }]}>
       <Eyebrow>{r.eyebrow}</Eyebrow>
       <PageTitle main={r.h1} outline={r.h1b(y)} />
       <p className={lede}>{r.lede(y)}</p>
