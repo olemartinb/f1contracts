@@ -118,6 +118,7 @@ export function SiteFooter() {
             <li><a className="hover:text-paint" href={href('/#faq')}>{f.faq}</a></li>
             <li><a className="hover:text-paint" href={href('/contact')}>{tx().contact.nav}</a></li>
             <li><a className="hover:text-paint" href="/privacy">{f.privacy}</a></li>
+            <li><a className="hover:text-paint" href="https://www.football-contracts.com/">Premier League contracts</a></li>
           </ul>
         </nav>
       </div>
