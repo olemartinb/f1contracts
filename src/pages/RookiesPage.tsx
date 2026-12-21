@@ -31,7 +31,7 @@ export function RookiesPage() {
   const next = nextRookies();
   const second = secondSeason();
   return (
-    <Page crumbs={[{ name: tr.crumbs.home, href: '/' }, { name: x.crumbs.rookies, href: '/rookies' }]}>
+    <Page more crumbs={[{ name: tr.crumbs.home, href: '/' }, { name: x.crumbs.rookies, href: '/rookies' }]}>
       <Eyebrow>{r.eyebrow}</Eyebrow>
       <PageTitle main={r.h1} outline={r.h1b(y)} />
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{r.lede(y, rookiesFrom())}</p>

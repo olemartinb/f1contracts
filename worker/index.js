@@ -1,5 +1,6 @@
-// Cloudflare Worker that serves the pre-built site from worker/assets.generated.js.
+// Cloudflare Worker that serves the pre-built site, packed by scripts/embed-assets.mjs.
 import assets from './assets.generated.js';
+import packed from './assets.generated.bin';
 import { handleAlertsApi, maybeRunAlerts, runAlerts, TOKEN } from './alerts.js';
 
 const CANONICAL_HOST = 'www.f1-contracts.com';
@@ -7,11 +8,10 @@ const REDIRECT_HOSTS = new Set(['f1-contracts.com']);
 const ROOT_FILES = new Set(['/ads.txt', '/robots.txt']);
 
 // Pages that moved: old path (without language prefix) -> new path.
-const MOVED = {
-  '/team-principals/frederic-vasseur': '/team-principals/benedetto-vigna',
-};
+const MOVED = {};
 
 const SECURITY_HEADERS = {
+  'Strict-Transport-Security': 'max-age=31536000',
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'X-Frame-Options': 'DENY',
@@ -28,17 +28,7 @@ async function ogImage(pathname, method) {
   return new Response(method === 'HEAD' ? null : upstream.body, { headers });
 }
 
-const decoded = new Map();
-const encoder = new TextEncoder();
-function bytes(path) {
-  let b = decoded.get(path);
-  if (!b) {
-    const asset = assets[path];
-    b = asset.text !== undefined ? encoder.encode(asset.text) : Uint8Array.from(atob(asset.b64), (c) => c.charCodeAt(0));
-    decoded.set(path, b);
-  }
-  return b;
-}
+const bytes = (path) => new Uint8Array(packed, assets[path].start, assets[path].length);
 
 function cacheControl(path) {
   if (path.startsWith('/assets/')) return 'public, max-age=31536000, immutable';
@@ -75,8 +65,11 @@ export default {
     const url = new URL(request.url);
     maybeRunAlerts(env, ctx);
 
-    // Crawlers fetch these from the root domain; serve them directly instead of redirecting.
-    if (REDIRECT_HOSTS.has(url.hostname) && !ROOT_FILES.has(url.pathname)) {
+    // One address for the site: https://www. Crawlers fetch ROOT_FILES from the root domain, so those are
+    // served directly instead of redirecting.
+    const insecure = url.protocol === 'http:' && url.hostname === CANONICAL_HOST;
+    if ((insecure || REDIRECT_HOSTS.has(url.hostname)) && !ROOT_FILES.has(url.pathname)) {
+      url.protocol = 'https:';
       url.hostname = CANONICAL_HOST;
       return Response.redirect(url.toString(), 301);
     }
@@ -130,7 +123,8 @@ export default {
 
     const { type, etag } = assets[path];
     const headers = { 'Content-Type': type, 'Cache-Control': cacheControl(path), ETag: etag, ...SECURITY_HEADERS };
-    if (request.headers.get('If-None-Match') === etag) return new Response(null, { status: 304, headers });
+    // Cloudflare marks the ETag weak (W/) when it compresses the page.
+    if (request.headers.get('If-None-Match')?.replace(/^W\//, '') === etag) return new Response(null, { status: 304, headers });
     return new Response(request.method === 'HEAD' ? null : bytes(path), { headers });
   },
 

@@ -11,7 +11,7 @@ import { JuniorsPage, LatamPage, RumoursPage, SeasonPage, SeasonsIndex } from '.
 import GridBuilderPage from './pages/GridBuilder';
 import { FormerDriversIndex, PastDriverPage } from './pages/PastPages';
 import { SalariesPage } from './pages/SalariesPage';
-import { PrincipalPage, PrincipalsIndex } from './pages/PrincipalPages';
+import { PrincipalPage, PrincipalsIndex, FormerPrincipalPage } from './pages/PrincipalPages';
 import { CompareIndex, ComparePage } from './pages/ComparePages';
 import { RookiesPage } from './pages/RookiesPage';
 import { ContactPage } from './pages/ContactPage';
@@ -20,11 +20,12 @@ import { AlertPage } from './pages/AlertPages';
 import { ALERT_PAGES, alertPageTitle } from './pages/alertPageKinds';
 import { tx } from './i18n/extra';
 import { notFoundTitle } from './pages/notFoundText';
-import { principals } from './data/principals';
+import { formerPrincipals, principals } from './data/principals';
 import { pairs } from './data/compare';
 import { pastDrivers } from './data/past';
 import { rumours, seasons } from './data/history';
-import { builderMeta, contactMeta, compareIndexMeta, compareMeta, rookiesMeta, formerIndexMeta, principalMeta, principalsMeta, salariesMeta, juniorsMeta, latamMeta, pastMeta, rumoursMeta, seasonMeta, seasonsIndexMeta } from './seo-extra';
+import { ReservesPage } from './pages/ReservesPage';
+import { formerPrincipalMeta, reservesMeta, builderMeta, contactMeta, compareIndexMeta, compareMeta, rookiesMeta, formerIndexMeta, principalMeta, principalsMeta, salariesMeta, juniorsMeta, latamMeta, pastMeta, rumoursMeta, seasonMeta, seasonsIndexMeta } from './seo-extra';
 import { adsense } from './config';
 import { changes, data, driverById, driverPath, teamById, teamPath } from './data';
 import { changeKey, changeText, formatChangeDate, href, LANGS, missingTranslations, setLang, setPath, t, type Lang } from './i18n';
@@ -72,6 +73,8 @@ function pageDefs(): PageDef[] {
     { meta: salariesMeta, node: () => <SalariesPage /> },
     { meta: principalsMeta, node: () => <PrincipalsIndex /> },
     ...principals.map((p) => ({ meta: (s: string) => principalMeta(s, p), node: () => <PrincipalPage principal={p} /> })),
+    ...formerPrincipals.map((p) => ({ meta: (s: string) => formerPrincipalMeta(s, p), node: () => <FormerPrincipalPage principal={p} /> })),
+    { meta: reservesMeta, node: () => <ReservesPage /> },
     { meta: compareIndexMeta, node: () => <CompareIndex /> },
     { meta: rookiesMeta, node: () => <RookiesPage /> },
     ...pairs.map((p) => ({ meta: (s: string) => compareMeta(s, p), node: () => <ComparePage pair={p} /> })),

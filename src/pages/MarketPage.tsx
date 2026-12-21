@@ -52,7 +52,7 @@ export default function MarketPage() {
   const watch = gridDrivers.filter((d) => d.status === 'unsigned' || (d.optionYear && d.contractEnd === next));
 
   return (
-    <Page
+    <Page more
       crumbs={[
         { name: tr.crumbs.home, href: '/' },
         { name: tr.crumbs.market(marketYear), href: '/driver-market' },

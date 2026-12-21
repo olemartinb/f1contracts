@@ -1,6 +1,8 @@
 // Page metadata and FAQs for the season archive, team facts, junior drivers and Latin America pages.
 import { data, getTeam, gridDrivers, lastName } from './data';
 import {
+  backerName,
+  f1Academy,
   juniors,
   juniorSeason,
   latamDrivers,
@@ -11,7 +13,17 @@ import {
   type Season,
 } from './data/history';
 import { lastTeam, pastDrivers, pastPath, pastSpan, pastTeams, pastUpdated, type PastDriver } from './data/past';
-import { dealExpired, principalPath, principals, principalsUpdated, principalTeam, type Principal } from './data/principals';
+import {
+  dealExpired,
+  principalOfTeam,
+  principalPath,
+  principals,
+  principalsUpdated,
+  principalTeam,
+  type FormerPrincipal,
+  type Principal,
+} from './data/principals';
+import { reserveOf, reservesConfirmed, reservesUpdated } from './data/reserves';
 import { salaries, salariesUpdated, salaryOfDriver, salarySeason, salarySource, salaryTotal } from './data/salaries';
 import { nextRookies, rookiesBySeason, secondSeason } from './data/rookies';
 import { coveredFor, pairPath, pairs, safeSeason, teammatesSince, verdict, type Pair } from './data/compare';
@@ -19,7 +31,7 @@ import { salaryMoney } from './money';
 import { pastText, rumourText, t } from './i18n';
 import { tx } from './i18n/extra';
 import type { FaqItem } from './faq';
-import { clip, crumbsLd, faqLd, titled, type PageMeta } from './seo';
+import { clip, crumbsLd, faqLd, reserveFaq, titled, type PageMeta } from './seo';
 
 export function seasonFaq(s: Season): FaqItem[] {
   const tr = t();
@@ -79,6 +91,10 @@ export function juniorsFaq(): FaqItem[] {
   const j = tx().juniors;
   const f2 = juniors.filter((d) => d.series === 'F2');
   const items: FaqItem[] = [];
+  if (f1Academy.length) {
+    const list = f1Academy.map((d) => `${d.name} (${[backerName(d), d.seriesTeam].filter(Boolean).join(', ')})`);
+    items.push({ q: j.women.q(juniorSeason), a: j.women.a(tr.list(list)) });
+  }
   if (f2.length) items.push({ q: j.juniorsQ(juniorSeason), a: j.juniorsA(tr.list(f2.map((d) => `${d.name} (${d.seriesTeam})`))) });
   const rookies = gridDrivers.filter((d) => d.rookie);
   if (rookies.length) items.push({ q: j.nextQ(data.nextSeason), a: j.nextA(tr.list(rookies.map((d) => d.name)), data.nextSeason) });
@@ -292,6 +308,92 @@ export function bossFaq(p: Principal): FaqItem[] {
             : x.team.principalA(p.name, team, y),
     },
   ];
+}
+
+/** Who runs a team now, as one sentence. */
+function currentBoss(teamId: string): string {
+  const p = principalOfTeam(teamId);
+  if (!p) return '';
+  const x = tx().team;
+  const team = principalTeam(p).name;
+  if (p.title === 'advisor') return x.advisorA(p.name, team, data.nextSeason);
+  if (p.title === 'interim') return x.interimA(p.name, team);
+  return x.principalA(p.name, team, data.nextSeason);
+}
+
+const exitText = (p: FormerPrincipal) => tx().bosses.former[p.reason](p.name, principalTeam(p).name, monthYear(p.until));
+
+export function formerBossNotes(p: FormerPrincipal): string[] {
+  const f = tx().bosses.former;
+  const team = principalTeam(p).name;
+  const notes = [exitText(p)];
+  if (p.signed) notes.push(f.deal(p.name, team, monthYear(p.signed)));
+  if (p.next === 'none') notes.push(f.none(p.name));
+  if (p.next === 'stays') notes.push(f.stays(p.name, team));
+  notes.push(currentBoss(p.team));
+  return notes.filter(Boolean);
+}
+
+export function formerBossFaq(p: FormerPrincipal): FaqItem[] {
+  const b = tx().bosses;
+  const f = b.former;
+  const team = principalTeam(p).name;
+  const items: FaqItem[] = [
+    { q: f.stillQ(p.name, team), a: `${f.no} ${exitText(p)} ${currentBoss(p.team)}`.trim() },
+    { q: b.sinceQ(p.name, team), a: f.lede(p.name, team, monthYear(p.since), monthYear(p.until)) },
+  ];
+  if (p.next) items.push({ q: f.nextQ(p.name), a: p.next === 'none' ? f.none(p.name) : f.stays(p.name, team) });
+  return items;
+}
+
+export function formerPrincipalMeta(site: string, p: FormerPrincipal): PageMeta {
+  const tr = t();
+  const x = tx();
+  const team = principalTeam(p).name;
+  return {
+    path: principalPath(p),
+    title: titled(x.meta.formerBossTitle(p.name, team)),
+    description: clip(formerBossNotes(p).join(' ')),
+    lastmod: principalsUpdated,
+    priority: '0.5',
+    jsonLd: [
+      crumbsLd(site, [
+        { name: tr.crumbs.home, path: '/' },
+        { name: x.crumbs.principals, path: '/team-principals' },
+        { name: p.name, path: principalPath(p) },
+      ]),
+      { '@context': 'https://schema.org', '@type': 'Person', name: p.name, jobTitle: 'Former Formula 1 team principal' },
+      faqLd(formerBossFaq(p)),
+    ],
+  };
+}
+
+/** "Leonardo Fornaroli (McLaren)" for every team with a confirmed reserve next season. */
+const reserveList = () => reservesConfirmed().map((tm) => `${t().list(reserveOf(tm.id)!.drivers)} (${tm.name})`);
+
+export function reservesFaq(): FaqItem[] {
+  const r = tx().reserves;
+  const y = data.nextSeason;
+  const list = reserveList();
+  return [
+    ...(list.length ? [{ q: r.whoQ(y), a: r.whoA(list.join(', '), y) }] : []),
+    { q: r.whatQ, a: r.whatA },
+    ...data.teams.flatMap((tm) => reserveFaq(tm)),
+  ];
+}
+
+export function reservesMeta(site: string): PageMeta {
+  const tr = t();
+  const x = tx();
+  const y = data.nextSeason;
+  return {
+    path: '/reserve-drivers',
+    title: titled(x.meta.reservesTitle(y)),
+    description: clip(x.meta.reservesDesc(y, reserveList().slice(0, 3).join(', '))),
+    lastmod: reservesUpdated,
+    priority: '0.7',
+    jsonLd: [crumbsLd(site, [{ name: tr.crumbs.home, path: '/' }, { name: x.crumbs.reserves, path: '/reserve-drivers' }]), faqLd(reservesFaq())],
+  };
 }
 
 export function bossesFaq(): FaqItem[] {

@@ -17,7 +17,7 @@ export function SalariesPage() {
   const forbesDriver = driverById.get(forbes.driver);
 
   return (
-    <Page crumbs={[{ name: tr.crumbs.home, href: '/' }, { name: x.crumbs.salaries, href: '/salaries' }]}>
+    <Page more crumbs={[{ name: tr.crumbs.home, href: '/' }, { name: x.crumbs.salaries, href: '/salaries' }]}>
       <Eyebrow>{s.eyebrow}</Eyebrow>
       <PageTitle main={s.h1} outline={s.h1b(salarySeason)} />
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{s.lede(salarySeason)}</p>

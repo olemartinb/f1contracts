@@ -65,12 +65,25 @@ for (const p of principals.principals) {
   if (!['principal', 'advisor', 'interim'].includes(p.title)) err('principals.json', `${p.id}: unknown title ${p.title}`);
   for (const s of p.sources ?? []) checkSource('principals.json', p.id, s);
 }
+for (const p of principals.former) {
+  if (!teamIds.has(p.team)) err('principals.json', `${p.id}: unknown team ${p.team}`);
+  if (principals.principals.some((c) => c.id === p.id)) err('principals.json', `${p.id}: both current and former`);
+  if (!MONTH.test(p.since) || !MONTH.test(p.until) || p.until < p.since) err('principals.json', `${p.id}: bad since/until`);
+  if (!['personal', 'replaced', 'handover'].includes(p.reason)) err('principals.json', `${p.id}: unknown reason ${p.reason}`);
+  if (p.next && !['none', 'stays'].includes(p.next)) err('principals.json', `${p.id}: unknown next ${p.next}`);
+  if (!p.sources?.length) err('principals.json', `${p.id}: no source`);
+  for (const s of p.sources ?? []) checkSource('principals.json', p.id, s);
+}
+for (const id of dupes(principals.former.map((p) => p.id))) err('principals.json', `duplicate former id ${id}`);
 for (const id of teamIds) if (!principals.principals.some((p) => p.team === id)) err('principals.json', `no principal for ${id}`);
 
 // Everything else that refers to a driver id
 for (const s of salaries.drivers) if (!driverIds.has(s.id)) err('salaries.json', `unknown driver ${s.id}`);
 for (const id of Object.keys(careers).filter((k) => !k.startsWith('_')))
   if (!driverIds.has(id) && !pastIds.has(id)) err('careers.json', `unknown driver ${id}`);
+for (const d of juniors.drivers) if (!teamIds.has(d.academy)) err('juniors.json', `${d.name}: unknown academy ${d.academy}`);
+for (const n of dupes(juniors.f1Academy.map((d) => d.name))) err('juniors.json', `f1Academy: duplicate ${n}`);
+for (const d of juniors.f1Academy) checkSource('juniors.json', d.name, d.source);
 for (const g of juniors.graduated ?? []) if (g.id && !driverIds.has(g.id)) err('juniors.json', `graduated: unknown driver ${g.id}`);
 for (const id of dupes(rumours.rumours.map((r) => r.id))) err('rumours.json', `duplicate id ${id}`);
 for (const r of rumours.rumours) {
