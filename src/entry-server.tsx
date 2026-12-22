@@ -15,6 +15,7 @@ import { PrincipalPage, PrincipalsIndex, FormerPrincipalPage } from './pages/Pri
 import { CompareIndex, ComparePage } from './pages/ComparePages';
 import { RookiesPage } from './pages/RookiesPage';
 import { AboutPage } from './pages/AboutPage';
+import { ContractsGuidePage } from './pages/ContractsGuidePage';
 import { ContactPage } from './pages/ContactPage';
 import NotFound from './pages/NotFound';
 import { AlertPage } from './pages/AlertPages';
@@ -26,7 +27,7 @@ import { pairs } from './data/compare';
 import { pastDrivers } from './data/past';
 import { rumours, seasons } from './data/history';
 import { ReservesPage } from './pages/ReservesPage';
-import { formerPrincipalMeta, reservesMeta, builderMeta, aboutMeta, contactMeta, compareIndexMeta, compareMeta, rookiesMeta, formerIndexMeta, principalMeta, principalsMeta, salariesMeta, juniorsMeta, latamMeta, pastMeta, rumoursMeta, seasonMeta, seasonsIndexMeta } from './seo-extra';
+import { formerPrincipalMeta, reservesMeta, builderMeta, aboutMeta, guideMeta, contactMeta, compareIndexMeta, compareMeta, rookiesMeta, formerIndexMeta, principalMeta, principalsMeta, salariesMeta, juniorsMeta, latamMeta, pastMeta, rumoursMeta, seasonMeta, seasonsIndexMeta } from './seo-extra';
 import { adsense } from './config';
 import { changes, data, driverById, driverPath, teamById, teamPath } from './data';
 import { changeKey, changeText, formatChangeDate, href, LANGS, missingTranslations, setLang, setPath, t, type Lang } from './i18n';
@@ -106,6 +107,7 @@ function renderIn(lang: Lang, def: PageDef, site: string, translated: boolean): 
 export function pages(site: string): RenderedPage[] {
   const out: RenderedPage[] = [];
   for (const l of LANGS) for (const def of pageDefs()) out.push(renderIn(l.code, def, site, true));
+  out.push(renderIn('en', { meta: guideMeta, node: () => <ContractsGuidePage /> }, site, false));
   out.push(renderIn('en', { meta: () => privacyMeta(), node: () => <Privacy /> }, site, false));
   setLang('en');
   return out;

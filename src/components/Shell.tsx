@@ -3,6 +3,7 @@ import { ChevronRight } from 'lucide-react';
 import { data, teamPath } from '../data';
 import { formatDate, href, LANGS, lang, pagePath, t } from '../i18n';
 import { YEARS_OUT } from './cells';
+import { GUIDE } from '../pages/guide';
 
 export function Logo() {
   return (
@@ -117,6 +118,7 @@ export function SiteFooter() {
             <li><a className="hover:text-paint" href={href('/rookies')}>{tx().nav.rookies}</a></li>
             <li><a className="hover:text-paint" href="/changes.xml">{f.rss}</a></li>
             <li><a className="hover:text-paint" href={href('/#faq')}>{f.faq}</a></li>
+            {lang() === 'en' && <li><a className="hover:text-paint" href={GUIDE.path}>{GUIDE.nav}</a></li>}
             <li><a className="hover:text-paint" href={href('/about')}>{tx().about.nav}</a></li>
             <li><a className="hover:text-paint" href={href('/contact')}>{tx().contact.nav}</a></li>
             <li><a className="hover:text-paint" href="/privacy">{f.privacy}</a></li>
@@ -174,6 +176,7 @@ export function MoreLinks() {
     ['/latin-america', n.latam],
     ['/grid-builder', tx().builder.cta(y + 1).replace(' →', '')],
   ];
+  if (lang() === 'en') links.unshift([GUIDE.path, GUIDE.nav]);
   return (
     <ul className="flex flex-wrap gap-2">
       {links
