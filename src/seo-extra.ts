@@ -31,6 +31,7 @@ import { salaryMoney } from './money';
 import { href, pastText, rumourText, t } from './i18n';
 import { tx } from './i18n/extra';
 import { OWNER } from './config';
+import { GUIDE } from './pages/guide';
 import type { FaqItem } from './faq';
 import { clip, crumbsLd, faqLd, ownerLd, reserveFaq, titled, type PageMeta } from './seo';
 
@@ -605,6 +606,32 @@ export function aboutMeta(site: string): PageMeta {
         url: `${site}${href('/about')}`,
         inLanguage: t().locale,
         mainEntity: { ...ownerLd(site), description: x.hi, image: `${site}${OWNER.photo}`, sameAs: [OWNER.github] },
+      },
+    ],
+  };
+}
+
+export function guideMeta(site: string): PageMeta {
+  const url = `${site}${GUIDE.path}`;
+  return {
+    path: GUIDE.path,
+    title: GUIDE.title,
+    description: clip(GUIDE.desc),
+    lastmod: data.updated,
+    priority: '0.7',
+    jsonLd: [
+      crumbsLd(site, [{ name: t().crumbs.home, path: '/' }, { name: GUIDE.nav, path: GUIDE.path }]),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: GUIDE.title,
+        description: GUIDE.desc,
+        url,
+        mainEntityOfPage: url,
+        datePublished: GUIDE.published,
+        inLanguage: 'en',
+        image: `${site}/og.png`,
+        publisher: ownerLd(site),
       },
     ],
   };
