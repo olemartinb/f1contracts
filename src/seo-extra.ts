@@ -28,10 +28,11 @@ import { salaries, salariesUpdated, salaryOfDriver, salarySeason, salarySource, 
 import { nextRookies, rookiesBySeason, secondSeason } from './data/rookies';
 import { coveredFor, pairPath, pairs, safeSeason, teammatesSince, verdict, type Pair } from './data/compare';
 import { salaryMoney } from './money';
-import { pastText, rumourText, t } from './i18n';
+import { href, pastText, rumourText, t } from './i18n';
 import { tx } from './i18n/extra';
+import { OWNER } from './config';
 import type { FaqItem } from './faq';
-import { clip, crumbsLd, faqLd, reserveFaq, titled, type PageMeta } from './seo';
+import { clip, crumbsLd, faqLd, ownerLd, reserveFaq, titled, type PageMeta } from './seo';
 
 export function seasonFaq(s: Season): FaqItem[] {
   const tr = t();
@@ -584,6 +585,28 @@ export function rookiesMeta(site: string): PageMeta {
     lastmod: data.updated,
     priority: '0.7',
     jsonLd: [crumbsLd(site, [{ name: tr.crumbs.home, path: '/' }, { name: x.crumbs.rookies, path: '/rookies' }]), faqLd(rookiesFaq())],
+  };
+}
+
+export function aboutMeta(site: string): PageMeta {
+  const x = tx().about;
+  return {
+    path: '/about',
+    title: x.title,
+    description: clip(x.desc),
+    lastmod: data.updated,
+    priority: '0.5',
+    jsonLd: [
+      crumbsLd(site, [{ name: t().crumbs.home, path: '/' }, { name: x.nav, path: '/about' }]),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'AboutPage',
+        name: x.title,
+        url: `${site}${href('/about')}`,
+        inLanguage: t().locale,
+        mainEntity: { ...ownerLd(site), description: x.hi, image: `${site}${OWNER.photo}`, sameAs: [OWNER.github] },
+      },
+    ],
   };
 }
 

@@ -47,6 +47,8 @@ Text for these pages is in `src/i18n/extra-en.ts` (English, the template) and `s
 
 Every driver and team gets its own pre-rendered page (`/drivers/<id>`, `/teams/<id>`), plus `/drivers`, `/teams` and `/changes`, all listed in `sitemap.xml`. There is also a `/driver-market` page for the next season's market, a `/grid` page with the confirmed line-up, `/out-of-contract/<year>` pages for later years, and an RSS feed of changes at `/changes.xml`.
 
+The About page (`/about`, texts under `about` in `src/i18n/extra-*.ts`) says who runs the site and how contracts are checked. The owner's name, photo and GitHub link are in `OWNER` in `src/config.ts`.
+
 `npm run build` renders a social preview image for each driver and the market page into `public/og/` (`scripts/og-images.mjs`, using Playwright and the Barlow fonts in `scripts/og/`). Where Playwright isn't installed, the committed images are kept. Seasons in `f1data.json`: `nextSeason` is the season the site is about (its grid, its contracts), and `currentSeason` is the season being raced or last raced. The yearly cycle:
 
 - **Season start** (first race weekend, around March): set `currentSeason` to `nextSeason`, so both are the same year. The site keeps showing that season's grid, and "what's new" compares it with the season before.

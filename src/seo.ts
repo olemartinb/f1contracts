@@ -10,6 +10,12 @@ import { tx } from './i18n/extra';
 import { salaryOfDriver, salarySeason, salarySource } from './data/salaries';
 import { salaryMoney } from './money';
 import { YEARS_OUT } from './components/cells';
+import { OWNER } from './config';
+
+/** The person behind the site, for structured data. The @id is the same in every language. */
+export function ownerLd(site: string) {
+  return { '@type': 'Person', '@id': `${site}/about#owner`, name: OWNER.name, url: `${site}${href('/about')}` };
+}
 
 /** FAQ items for a team's principal and power unit (src/data/teamInfo.json). */
 export function teamInfoFaq(tm: Team): FaqItem[] {
@@ -256,7 +262,7 @@ export function homeMeta(site: string): PageMeta {
     lastmod: data.updated,
     priority: '1.0',
     jsonLd: [
-      { '@context': 'https://schema.org', '@type': 'WebSite', name: m.brand, alternateName: 'F1-Contracts.com', url: `${site}${href('/')}` },
+      { '@context': 'https://schema.org', '@type': 'WebSite', name: m.brand, alternateName: 'F1-Contracts.com', url: `${site}${href('/')}`, publisher: ownerLd(site) },
       {
         '@context': 'https://schema.org',
         '@type': 'WebPage',
