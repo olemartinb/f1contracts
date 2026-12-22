@@ -14,6 +14,7 @@ import { SalariesPage } from './pages/SalariesPage';
 import { PrincipalPage, PrincipalsIndex, FormerPrincipalPage } from './pages/PrincipalPages';
 import { CompareIndex, ComparePage } from './pages/ComparePages';
 import { RookiesPage } from './pages/RookiesPage';
+import { AboutPage } from './pages/AboutPage';
 import { ContactPage } from './pages/ContactPage';
 import NotFound from './pages/NotFound';
 import { AlertPage } from './pages/AlertPages';
@@ -25,7 +26,7 @@ import { pairs } from './data/compare';
 import { pastDrivers } from './data/past';
 import { rumours, seasons } from './data/history';
 import { ReservesPage } from './pages/ReservesPage';
-import { formerPrincipalMeta, reservesMeta, builderMeta, contactMeta, compareIndexMeta, compareMeta, rookiesMeta, formerIndexMeta, principalMeta, principalsMeta, salariesMeta, juniorsMeta, latamMeta, pastMeta, rumoursMeta, seasonMeta, seasonsIndexMeta } from './seo-extra';
+import { formerPrincipalMeta, reservesMeta, builderMeta, aboutMeta, contactMeta, compareIndexMeta, compareMeta, rookiesMeta, formerIndexMeta, principalMeta, principalsMeta, salariesMeta, juniorsMeta, latamMeta, pastMeta, rumoursMeta, seasonMeta, seasonsIndexMeta } from './seo-extra';
 import { adsense } from './config';
 import { changes, data, driverById, driverPath, teamById, teamPath } from './data';
 import { changeKey, changeText, formatChangeDate, href, LANGS, missingTranslations, setLang, setPath, t, type Lang } from './i18n';
@@ -89,6 +90,7 @@ function pageDefs(): PageDef[] {
     { meta: latamMeta, node: () => <LatamPage /> },
     { meta: rumoursMeta, node: () => <RumoursPage /> },
     { meta: builderMeta, node: () => <GridBuilderPage />, hydrate: 'builder' },
+    { meta: aboutMeta, node: () => <AboutPage /> },
     { meta: contactMeta, node: () => <ContactPage /> },
   ];
 }

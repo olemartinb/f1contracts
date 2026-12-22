@@ -25,3 +25,10 @@ export type AdPlacement = keyof typeof adsense.slots;
 export const alerts = {
   enabled: true,
 };
+
+/** Who runs the site, shown on /about and in the structured data. */
+export const OWNER = {
+  name: 'Ole-Martin',
+  photo: '/ole-martin.jpg',
+  github: 'https://github.com/olemartinb',
+};
