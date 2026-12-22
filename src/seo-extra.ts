@@ -31,7 +31,7 @@ import { salaryMoney } from './money';
 import { href, pastText, rumourText, t } from './i18n';
 import { tx } from './i18n/extra';
 import { OWNER } from './config';
-import { GUIDE } from './pages/guide';
+import type { Guide } from './pages/guide';
 import type { FaqItem } from './faq';
 import { clip, crumbsLd, faqLd, ownerLd, reserveFaq, titled, type PageMeta } from './seo';
 
@@ -611,24 +611,24 @@ export function aboutMeta(site: string): PageMeta {
   };
 }
 
-export function guideMeta(site: string): PageMeta {
-  const url = `${site}${GUIDE.path}`;
+export function guideMeta(site: string, g: Guide): PageMeta {
+  const url = `${site}${g.path}`;
   return {
-    path: GUIDE.path,
-    title: GUIDE.title,
-    description: clip(GUIDE.desc),
+    path: g.path,
+    title: g.title,
+    description: clip(g.desc),
     lastmod: data.updated,
     priority: '0.7',
     jsonLd: [
-      crumbsLd(site, [{ name: t().crumbs.home, path: '/' }, { name: GUIDE.nav, path: GUIDE.path }]),
+      crumbsLd(site, [{ name: t().crumbs.home, path: '/' }, { name: g.nav, path: g.path }]),
       {
         '@context': 'https://schema.org',
         '@type': 'Article',
-        headline: GUIDE.title,
-        description: GUIDE.desc,
+        headline: g.title,
+        description: g.desc,
         url,
         mainEntityOfPage: url,
-        datePublished: GUIDE.published,
+        datePublished: g.published,
         inLanguage: 'en',
         image: `${site}/og.png`,
         publisher: ownerLd(site),

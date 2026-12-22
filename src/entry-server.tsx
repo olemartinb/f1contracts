@@ -16,6 +16,8 @@ import { CompareIndex, ComparePage } from './pages/ComparePages';
 import { RookiesPage } from './pages/RookiesPage';
 import { AboutPage } from './pages/AboutPage';
 import { ContractsGuidePage } from './pages/ContractsGuidePage';
+import { VerstappenClausePage } from './pages/VerstappenClausePage';
+import { GUIDE, VERSTAPPEN_CLAUSE } from './pages/guide';
 import { ContactPage } from './pages/ContactPage';
 import NotFound from './pages/NotFound';
 import { AlertPage } from './pages/AlertPages';
@@ -107,7 +109,8 @@ function renderIn(lang: Lang, def: PageDef, site: string, translated: boolean): 
 export function pages(site: string): RenderedPage[] {
   const out: RenderedPage[] = [];
   for (const l of LANGS) for (const def of pageDefs()) out.push(renderIn(l.code, def, site, true));
-  out.push(renderIn('en', { meta: guideMeta, node: () => <ContractsGuidePage /> }, site, false));
+  out.push(renderIn('en', { meta: (s) => guideMeta(s, GUIDE), node: () => <ContractsGuidePage /> }, site, false));
+  out.push(renderIn('en', { meta: (s) => guideMeta(s, VERSTAPPEN_CLAUSE), node: () => <VerstappenClausePage /> }, site, false));
   out.push(renderIn('en', { meta: () => privacyMeta(), node: () => <Privacy /> }, site, false));
   setLang('en');
   return out;

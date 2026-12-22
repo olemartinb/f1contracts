@@ -4,7 +4,8 @@ import { tx } from '../i18n/extra';
 import { salaryOfDriver, salarySource } from '../data/salaries';
 import { RumourList } from './HistoryPages';
 import { careerOf, changesFor, data, driverPath, driverUpdated, getTeam, gridDrivers, stintYears, teamPath, type Change, type Driver } from '../data';
-import { changeText, formatChangeDate, formatDate, href, noteOf, t } from '../i18n';
+import { changeText, formatChangeDate, formatDate, href, lang, noteOf, t } from '../i18n';
+import { GUIDES } from './guide';
 import { Flag, Meter } from '../components/Grid';
 import { cellsFor } from '../components/cells';
 import { DriverCard } from '../components/DriverCard';
@@ -65,6 +66,7 @@ export default function DriverPage({ driver: d }: { driver: Driver }) {
   const sameEnd = gridDrivers.filter((x) => x.contractEnd === d.contractEnd && x.id !== d.id && !x.optionBeyond);
   const history = changesFor(d.id);
   const leaving = d.status === 'leaving';
+  const guide = lang() === 'en' ? GUIDES.find((g) => g.driver === d.id) : undefined;
 
   return (
     <Page
@@ -131,6 +133,13 @@ export default function DriverPage({ driver: d }: { driver: Driver }) {
         {tr.source}: {d.source.label}
         <ArrowUpRight className="h-4 w-4" aria-hidden />
       </a>
+      {guide && (
+        <p className="mt-3">
+          <a href={guide.path} className="font-semibold text-flag underline-offset-4 hover:underline">
+            {guide.nav}: what is known
+          </a>
+        </p>
+      )}
 
       {careerOf(d).length > 0 && (
         <>

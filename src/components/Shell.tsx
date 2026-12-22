@@ -3,7 +3,7 @@ import { ChevronRight } from 'lucide-react';
 import { data, teamPath } from '../data';
 import { formatDate, href, LANGS, lang, pagePath, t } from '../i18n';
 import { YEARS_OUT } from './cells';
-import { GUIDE } from '../pages/guide';
+import { GUIDE, GUIDES } from '../pages/guide';
 
 export function Logo() {
   return (
@@ -176,7 +176,7 @@ export function MoreLinks() {
     ['/latin-america', n.latam],
     ['/grid-builder', tx().builder.cta(y + 1).replace(' →', '')],
   ];
-  if (lang() === 'en') links.unshift([GUIDE.path, GUIDE.nav]);
+  if (lang() === 'en') links.unshift(...GUIDES.map((g): [string, string] => [g.path, g.nav]));
   return (
     <ul className="flex flex-wrap gap-2">
       {links
