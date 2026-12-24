@@ -32,6 +32,6 @@ export function rookiesBySeason(): { year: number; names: string[] }[] {
   return out.sort((a, b) => b.year - a.year);
 }
 
-/** Drivers on next season's grid who were rookies the season before. */
-export const secondSeason = () => gridDrivers.filter((d) => careerOf(d).length > 0 && Math.min(...careerOf(d).map((s) => s.from)) === data.nextSeason - 1);
+/** Drivers on next season's grid who were rookies the season before (not a rookie who only stood in that year). */
+export const secondSeason = () => gridDrivers.filter((d) => !d.rookie && careerOf(d).length > 0 && Math.min(...careerOf(d).map((s) => s.from)) === data.nextSeason - 1);
 export const nextRookies = () => gridDrivers.filter((d) => d.rookie);

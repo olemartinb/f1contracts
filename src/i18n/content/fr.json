@@ -1,13 +1,13 @@
 {
   "notes": {
     "max-verstappen": "Prolongé en août 2026, de 2028 jusqu'à fin 2030. Selon la presse, il comprend des clauses de sortie liées aux performances.",
-    "isack-hadjar": "Prolongé d'un an aux côtés de Verstappen.",
-    "lando-norris": "Champion du monde 2025. A signé en août 2026 jusqu'à au moins fin 2030, avec une option pluriannuelle ensuite.",
+    "isack-hadjar": "Red Bull a levé en septembre 2026 son option pour 2027. Le directeur de l'équipe, Laurent Mekies, a parlé d'un contrat de base à très long terme, sans donner de date de fin.",
+    "lando-norris": "Champion du monde 2025. A signé en août 2026 jusqu'à au moins fin 2030, avec une option pluriannuelle ensuite. Reprend le numéro 4 en 2027.",
     "oscar-piastri": "Prolongation pluriannuelle signée en mars 2025. McLaren n'a pas donné de date de fin ; la presse parle d'au moins 2028.",
     "charles-leclerc": "Prolongé avant le GP de Monaco 2026. Ferrari n'a pas donné la durée ; Sky Sports annonce jusqu'à fin 2028.",
     "lewis-hamilton": "Ferrari n'a jamais confirmé la durée. Selon la presse, il court jusqu'en 2027, avec une option pour 2028 que seul Hamilton peut lever.",
     "george-russell": "Contrat un plus un signé en 2025. Toto Wolff l'a confirmé pour 2027.",
-    "kimi-antonelli": "Champion du monde 2026, titre décroché à Mexico. Confirmé pour 2027 ; selon la presse, Mercedes dispose d'options au-delà.",
+    "kimi-antonelli": "Champion du monde 2026, titre décroché à Mexico. Confirmé pour 2027 ; selon la presse, Mercedes dispose d'options au-delà. Garde le numéro 12 en 2027 au lieu de prendre le numéro 1 de champion.",
     "fernando-alonso": "Prolongé en septembre 2026. Alonso a dit que le nouveau contrat ne couvre que 2027.",
     "lance-stroll": "Prolongé avec Alonso en septembre 2026 pour ce que l'écurie a appelé un contrat à long terme. Aucune date de fin ; au moins 2027.",
     "alexander-albon": "Prolongation d'un an annoncée en août 2026.",
@@ -19,16 +19,17 @@
     "pierre-gasly": "La prolongation signée en 2025 court jusqu'à fin 2028.",
     "franco-colapinto": "Alpine a levé son option pour 2027.",
     "oliver-bearman": "Haas a confirmé son nouveau contrat pour 2027 avant le GP du Qatar, complétant la grille 2027. Il s'agirait d'un accord d'un an.",
-    "rafael-camara": "Pilote de la Ferrari Driver Academy et champion de F3. Contrat pluriannuel à partir de 2027 à la place d'Esteban Ocon ; durée non communiquée. Numéro pas encore annoncé.",
+    "rafael-camara": "Pilote de la Ferrari Driver Academy et champion de F3. Contrat pluriannuel à partir de 2027 à la place d'Esteban Ocon ; durée non communiquée. A déjà couru pour Haas lors des quatre dernières courses de 2026. Portera le numéro 50 en 2027.",
     "sergio-perez": "Prolongation pluriannuelle jusqu'en 2029 annoncée avant le GP de Mexico 2026.",
     "valtteri-bottas": "Cadillac a levé son option pour 2027 le 18 novembre 2026.",
-    "esteban-ocon": "Quitte Haas après la saison 2026. Aucun baquet confirmé pour 2027."
+    "esteban-ocon": "Quitte Haas après la saison 2026. Haas l'a écarté pendant le Grand Prix de Mexico et il n'a plus couru en 2026. Aucun baquet confirmé pour 2027."
   },
   "changes": {
     "2026-11-26|oliver-bearman": "Haas a confirmé Oliver Bearman pour 2027 avec un nouveau contrat, complétant la grille 2027.",
     "2026-11-19|oliver-bearman": "Haas a confirmé Oliver Bearman pour 2027 à Las Vegas, mais son nouveau contrat n'est pas encore signé.",
     "2026-11-18|valtteri-bottas": "Cadillac a levé l'option de Valtteri Bottas pour 2027.",
     "2026-11-12|racing-bulls": "Racing Bulls garde Liam Lawson et Arvid Lindblad pour 2027 avec de nouveaux contrats.",
+    "2026-11-03|esteban-ocon": "Haas a annoncé qu'Esteban Ocon ne courra plus pour l'équipe en 2026. Rafael Câmara, recruté pour 2027, prend son baquet plus tôt que prévu, dès le Grand Prix de São Paulo.",
     "2026-11-01|kimi-antonelli": "Kimi Antonelli a remporté le titre mondial 2026 à Mexico. Il est confirmé chez Mercedes pour 2027.",
     "2026-10|sergio-perez": "Cadillac a prolongé Sergio Pérez jusqu'à fin 2029, annoncé avant le GP de Mexico.",
     "2026-10-15|rafael-camara": "Haas a recruté Rafael Câmara, de la Ferrari Driver Academy, avec un contrat pluriannuel à partir de 2027 à la place d'Esteban Ocon.",
@@ -54,6 +55,8 @@
     }
   },
   "rumours": {
+    "antonelli-mercedes-2028": "Selon AutoRacer et Auto Motor und Sport, Mercedes veut prolonger le contrat d'Antonelli, peut-être jusqu'en 2030, avec une hausse de salaire. Son contrat actuel irait jusqu'à fin 2027. Toto Wolff a seulement dit qu'il a un contrat pour l'an prochain ; aucun nouvel accord n'a été annoncé.",
+    "hulkenberg-audi-2028": "Le directeur de l'équipe Audi, Mattia Binotto, a déclaré à Sky Allemagne que le contrat de Hülkenberg pourrait encore être prolongé, ajoutant que c'était peut-être déjà fait. Son contrat confirmé couvre 2027 et Audi n'a rien annoncé pour 2028.",
     "herta-cadillac-2028": "Cadillac a conservé Valtteri Bottas pour 2027 et proposé à Colton Herta un rôle de réserviste. Le PDG Dan Towriss a déclaré que le baquet est ouvert pour 2028. Herta a refusé ce rôle de réserviste, expliquant qu'il veut courir plutôt que passer 2027 à regarder.",
     "leclerc-clause": "Des médias ont affirmé que le contrat de Leclerc avec Ferrari fait de lui le pilote numéro un, et l'ont associé à Aston Martin. Leclerc a répondu que son contrat ne contient pas une telle clause et a écarté la piste Aston Martin : il a signé un nouveau contrat avec Ferrari il y a quelques mois.",
     "bearman-ferrari-2028": "Selon la presse, Bearman a demandé à Ferrari la garantie d'être le premier en lice pour un baquet en 2028, et un média affirme que Ferrari a prolongé son lien au-delà de 2027. Il a signé un nouveau contrat avec Haas pour 2027. Ferrari n'a annoncé aucun plan pour 2028.",
@@ -65,7 +68,7 @@
   "past": {
     "yuki-tsunoda": {
       "exit": "Red Bull l'a écarté pour 2026 et a donné son baquet à Isack Hadjar.",
-      "now": "Pilote de réserve de Red Bull en 2026. Il dit qu'un baquet pour 2027 est sa priorité, mais aucun n'a été annoncé et la grille 2027 est complète."
+      "now": "Pilote de réserve de Red Bull en 2026, remplaçant chez Racing Bulls pendant trois courses. Il dit qu'un baquet pour 2027 est sa priorité, mais aucun n'a été annoncé et la grille 2027 est complète."
     },
     "daniel-ricciardo": {
       "exit": "McLaren a mis fin à son contrat un an plus tôt, après 2022. Il est revenu chez AlphaTauri mi-2023 et a été remplacé par Liam Lawson après le GP de Singapour 2024.",
@@ -184,7 +187,7 @@
       "now": "A remporté les 24 Heures du Mans 2025 avec AF Corse Ferrari et a de nouveau couru pour l'équipe en 2026."
     },
     "esteban-ocon": {
-      "exit": "Haas a annoncé en septembre 2026 qu'il quitterait l'équipe après la saison 2026, et Rafael Câmara a pris son baquet pour 2027. Il a dit vouloir rester en F1, mais aucun baquet de titulaire pour 2027 n'a été annoncé."
+      "exit": "Haas a annoncé en septembre 2026 qu'il quitterait l'équipe après la saison, puis l'a écarté pendant le Grand Prix de Mexico. Rafael Câmara a disputé les quatre dernières courses et garde le baquet pour 2027. Ocon a dit vouloir rester en F1, mais aucun baquet de titulaire pour 2027 n'a été annoncé."
     }
   }
 }

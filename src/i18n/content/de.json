@@ -1,13 +1,13 @@
 {
   "notes": {
     "max-verstappen": "Im August 2026 von 2028 bis Ende 2030 verlängert. Laut Berichten enthält der Vertrag leistungsabhängige Ausstiegsklauseln.",
-    "isack-hadjar": "Um ein weiteres Jahr an der Seite von Verstappen verlängert.",
-    "lando-norris": "Weltmeister 2025. Unterschrieb im August 2026 bis mindestens Ende 2030, mit einer mehrjährigen Option darüber hinaus.",
+    "isack-hadjar": "Red Bull zog im September 2026 die Option für 2027. Teamchef Laurent Mekies bezeichnete den zugrunde liegenden Vertrag als sehr langfristig, nannte aber kein Enddatum.",
+    "lando-norris": "Weltmeister 2025. Unterschrieb im August 2026 bis mindestens Ende 2030, mit einer mehrjährigen Option darüber hinaus. Kehrt 2027 zur Startnummer 4 zurück.",
     "oscar-piastri": "Mehrjährige Verlängerung im März 2025. McLaren nannte kein Enddatum; Berichten zufolge mindestens bis 2028.",
     "charles-leclerc": "Vor dem Großen Preis von Monaco 2026 verlängert. Ferrari nannte keine Laufzeit; Sky Sports berichtet von Ende 2028.",
     "lewis-hamilton": "Ferrari hat die Laufzeit nie bestätigt. Berichten zufolge bis 2027, mit einer Option für 2028, die nur Hamilton ziehen kann.",
     "george-russell": "Eins-plus-eins-Vertrag aus dem Jahr 2025. Toto Wolff hat ihn für 2027 bestätigt.",
-    "kimi-antonelli": "Weltmeister 2026, Titel in Mexiko-Stadt gesichert. Für 2027 bestätigt; laut Berichten hält Mercedes Optionen darüber hinaus.",
+    "kimi-antonelli": "Weltmeister 2026, Titel in Mexiko-Stadt gesichert. Für 2027 bestätigt; laut Berichten hält Mercedes Optionen darüber hinaus. Behält 2027 die Startnummer 12, statt mit der Nummer 1 des Weltmeisters zu fahren.",
     "fernando-alonso": "Im September 2026 verlängert. Alonso sagt, der neue Vertrag gilt nur für 2027.",
     "lance-stroll": "Im September 2026 zusammen mit Alonso verlängert, laut Team langfristig. Kein Enddatum genannt; mindestens 2027.",
     "alexander-albon": "Einjährige Verlängerung, angekündigt im August 2026.",
@@ -19,16 +19,17 @@
     "pierre-gasly": "Die 2025 unterschriebene Verlängerung läuft bis Ende 2028.",
     "franco-colapinto": "Alpine hat die Option für 2027 gezogen.",
     "oliver-bearman": "Haas bestätigte vor dem Großen Preis von Katar seinen neuen Vertrag für 2027 und machte damit das Starterfeld für 2027 komplett. Berichten zufolge ein Einjahresvertrag.",
-    "rafael-camara": "Ferrari-Junior und F3-Meister. Mehrjähriger Vertrag ab 2027 als Nachfolger von Esteban Ocon; Laufzeit nicht bekannt. Startnummer noch nicht angekündigt.",
+    "rafael-camara": "Ferrari-Junior und F3-Meister. Mehrjähriger Vertrag ab 2027 als Nachfolger von Esteban Ocon; Laufzeit nicht bekannt. Fuhr schon die letzten vier Rennen 2026 für Haas. Startet 2027 mit der Nummer 50.",
     "sergio-perez": "Mehrjährige Verlängerung bis 2029, angekündigt vor dem Großen Preis von Mexiko 2026.",
     "valtteri-bottas": "Cadillac hat am 18. November 2026 seine Option für 2027 gezogen.",
-    "esteban-ocon": "Verlässt Haas nach der Saison 2026. Kein Cockpit für 2027 bestätigt."
+    "esteban-ocon": "Verlässt Haas nach der Saison 2026. Haas nahm ihn beim Großen Preis von Mexiko-Stadt aus dem Auto, danach fuhr er 2026 kein Rennen mehr. Kein Cockpit für 2027 bestätigt."
   },
   "changes": {
     "2026-11-26|oliver-bearman": "Haas bestätigte Oliver Bearman mit einem neuen Vertrag für 2027 und machte damit das Starterfeld für 2027 komplett.",
     "2026-11-19|oliver-bearman": "Haas bestätigte Oliver Bearman in Las Vegas für 2027, sein neuer Vertrag ist aber noch nicht unterschrieben.",
     "2026-11-18|valtteri-bottas": "Cadillac hat die Option auf Valtteri Bottas für 2027 gezogen.",
     "2026-11-12|racing-bulls": "Racing Bulls behält Liam Lawson und Arvid Lindblad mit neuen Verträgen für 2027.",
+    "2026-11-03|esteban-ocon": "Haas teilte mit, dass Esteban Ocon 2026 kein Rennen mehr für das Team fährt. Der für 2027 verpflichtete Rafael Câmara übernimmt sein Cockpit vorzeitig ab dem Großen Preis von São Paulo.",
     "2026-11-01|kimi-antonelli": "Kimi Antonelli holte sich in Mexiko-Stadt den WM-Titel 2026. Er ist für 2027 bei Mercedes bestätigt.",
     "2026-10|sergio-perez": "Cadillac verlängerte den Vertrag von Sergio Pérez bis Ende 2029, angekündigt vor dem Großen Preis von Mexiko.",
     "2026-10-15|rafael-camara": "Haas verpflichtete Ferrari-Junior Rafael Câmara mit einem mehrjährigen Vertrag ab 2027 als Nachfolger von Esteban Ocon.",
@@ -54,6 +55,8 @@
     }
   },
   "rumours": {
+    "antonelli-mercedes-2028": "Laut AutoRacer und Auto Motor und Sport will Mercedes den Vertrag von Antonelli verlängern, möglicherweise bis 2030 und mit mehr Gehalt. Sein aktueller Vertrag läuft Berichten zufolge bis Ende 2027. Toto Wolff sagte nur, dass er für das nächste Jahr einen Vertrag hat; eine neue Vereinbarung wurde nicht bekannt gegeben.",
+    "hulkenberg-audi-2028": "Audi-Teamchef Mattia Binotto sagte Sky Deutschland, der Vertrag von Hülkenberg könne noch einmal verlängert werden, und fügte an, vielleicht sei das sogar schon passiert. Sein bestätigter Vertrag gilt für 2027, für 2028 hat Audi nichts bekannt gegeben.",
     "herta-cadillac-2028": "Cadillac behielt Valtteri Bottas für 2027 und bot Colton Herta eine Rolle als Ersatzfahrer an. CEO Dan Towriss sagte, das Cockpit sei für 2028 offen. Herta lehnte die Ersatzrolle ab und sagte, er wolle Rennen fahren, statt 2027 nur zuzuschauen.",
     "leclerc-clause": "Berichten zufolge macht Leclercs Ferrari-Vertrag ihn zur Nummer eins im Team, außerdem wurde er mit Aston Martin in Verbindung gebracht. Leclerc sagte, sein Vertrag enthalte keine solche Klausel, und wies den Aston-Martin-Bericht zurück: Er habe erst vor wenigen Monaten bei Ferrari verlängert.",
     "bearman-ferrari-2028": "Berichten zufolge verlangte Bearman von Ferrari die Zusicherung, 2028 als Erster für ein Ferrari-Cockpit infrage zu kommen; ein Medium schreibt, Ferrari habe seinen Vertrag über 2027 hinaus verlängert. Für 2027 unterschrieb er einen neuen Haas-Vertrag. Ferrari hat keine Pläne für 2028 verkündet.",
@@ -65,7 +68,7 @@
   "past": {
     "yuki-tsunoda": {
       "exit": "Red Bull setzte ihn für 2026 ab und gab sein Cockpit an Isack Hadjar.",
-      "now": "Ersatzfahrer von Red Bull 2026. Er sagt, ein Stammplatz für 2027 habe Priorität, doch angekündigt ist keiner und das Startfeld 2027 ist komplett."
+      "now": "Ersatzfahrer von Red Bull 2026, dabei drei Rennen als Vertretung bei den Racing Bulls. Er sagt, ein Stammplatz für 2027 habe Priorität, doch angekündigt ist keiner und das Startfeld 2027 ist komplett."
     },
     "daniel-ricciardo": {
       "exit": "McLaren beendete seinen Vertrag ein Jahr früher, nach 2022. Mitte 2023 kehrte er bei AlphaTauri zurück und wurde nach dem GP von Singapur 2024 durch Liam Lawson ersetzt.",
@@ -184,7 +187,7 @@
       "now": "Gewann 2025 mit AF Corse Ferrari die 24 Stunden von Le Mans und fuhr 2026 erneut für das Team."
     },
     "esteban-ocon": {
-      "exit": "Haas gab im September 2026 bekannt, dass er das Team nach der Saison 2026 verlässt; Rafael Câmara übernahm sein Cockpit für 2027. Er hat gesagt, dass er in der Formel 1 bleiben will, doch ein Stammcockpit für 2027 wurde nicht bekannt gegeben."
+      "exit": "Haas gab im September 2026 bekannt, dass er das Team nach der Saison verlässt, und nahm ihn dann beim Großen Preis von Mexiko-Stadt aus dem Auto. Rafael Câmara fuhr die letzten vier Rennen und behält das Cockpit für 2027. Ocon hat gesagt, dass er in der Formel 1 bleiben will, doch ein Stammcockpit für 2027 wurde nicht bekannt gegeben."
     }
   }
 }
