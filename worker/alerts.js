@@ -11,7 +11,7 @@
 // KV keys:
 //   sub:<token>        one sign-up: { email, topic, lang, confirmed, created, ip }; metadata { e, t, l, c } so the
 //                      cron job can list followers without reading each key. Unconfirmed ones expire after 7 days.
-//   email:<sha256>     { <topic>: <token> } for one address, to find its sign-ups.
+//   email:<sha256>     { <topic>: <token> } for one address, to find its sign-ups. Expires with them while none is confirmed.
 //   ip:<address>       sign-ups from that address in the last hour.
 //   sent:<day>:<kind>  emails sent that day ("confirm" or "update").
 //   state              { initialized, notified: [change keys], outbox: [{ t: token, k: change key }] }; only
@@ -178,7 +178,7 @@ async function subscribe(request, env) {
   const email = String(form.get('email') ?? '').trim().toLowerCase();
   const topic = String(form.get('topic') ?? '');
   if (form.get('website')) return seeOther(pagePath(lang, 'check')); // honeypot: pretend it worked
-  if (!alertsReady(env) || email.length > 254 || !EMAIL.test(email) || !ALERTS.topics[topic]) return seeOther(pagePath(lang, 'error'));
+  if (!alertsReady(env) || email.length > 254 || !EMAIL.test(email) || !Object.hasOwn(ALERTS.topics, topic)) return seeOther(pagePath(lang, 'error'));
 
   const kv = env.ALERTS;
   const ip = request.headers.get('CF-Connecting-IP') ?? 'unknown';
@@ -194,10 +194,9 @@ async function subscribe(request, env) {
   if (existing?.confirmed) return seeOther(pagePath(lang, 'check'));
   const token = existing ? index[topic] : newToken();
   await putSub(kv, token, { email, topic, lang, confirmed: false, created: new Date().toISOString(), ip });
-  if (index[topic] !== token) {
-    index[topic] = token;
-    await kv.put(ek, JSON.stringify(index));
-  }
+  index[topic] = token;
+  const others = await Promise.all(Object.values(index).map((x) => getJson(kv, `sub:${x}`)));
+  await kv.put(ek, JSON.stringify(index), others.some((s) => s?.confirmed) ? {} : { expirationTtl: UNCONFIRMED_TTL });
   try {
     await resend(env, '/emails', confirmEmail(email, lang, topic, token), `confirm-${token}-${lang}-${day()}`);
   } catch (err) {
@@ -213,7 +212,12 @@ async function confirm(request, env) {
   if (!alertsReady(env) || !TOKEN.test(t)) return seeOther(pagePath('en', 'error'));
   const sub = await getJson(env.ALERTS, `sub:${t}`);
   if (!sub) return seeOther(pagePath('en', 'error'));
-  if (!sub.confirmed) await putSub(env.ALERTS, t, { ...sub, confirmed: true, confirmedAt: new Date().toISOString() });
+  if (!sub.confirmed) {
+    await putSub(env.ALERTS, t, { ...sub, confirmed: true, confirmedAt: new Date().toISOString() });
+    // Written again without an expiry date, now that the address has a confirmed sign-up.
+    const ek = await emailKey(sub.email);
+    await env.ALERTS.put(ek, JSON.stringify({ ...(await getJson(env.ALERTS, ek)), [sub.topic]: t }));
+  }
   return seeOther(pagePath(sub.lang, 'done'));
 }
 
@@ -241,6 +245,12 @@ async function unsubscribe(request, env, url) {
 /** Handles /api/alerts/*. Returns null for any other path. */
 export async function handleAlertsApi(request, env, url) {
   if (!url.pathname.startsWith('/api/alerts/')) return null;
+  // Mail apps without one-click support open the List-Unsubscribe link in the browser: show the page with the button.
+  if (url.pathname === '/api/alerts/unsubscribe' && (request.method === 'GET' || request.method === 'HEAD')) {
+    const t = url.searchParams.get('t') ?? '';
+    const sub = alertsReady(env) && TOKEN.test(t) ? await getJson(env.ALERTS, `sub:${t}`).catch(() => null) : null;
+    return seeOther(`${pagePath(sub?.lang ?? 'en', 'unsubscribe')}?t=${encodeURIComponent(t)}`);
+  }
   if (request.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: { Allow: 'POST' } });
   try {
     if (url.pathname === '/api/alerts/subscribe') return await subscribe(request, env);

@@ -57,8 +57,9 @@ function initialSeats(): (string | null)[] {
 function load(): (string | null)[] | undefined {
   try {
     const raw = localStorage.getItem(STORE);
-    const seats = raw ? (JSON.parse(raw) as (string | null)[]) : undefined;
-    if (Array.isArray(seats) && seats.length === data.teams.length * 2 && seats.every((k) => k === null || BY_KEY.has(k))) return seats;
+    const seats: unknown = raw ? JSON.parse(raw) : undefined;
+    // A driver who has left the lists since leaves an empty seat; the rest of the visitor's grid is kept.
+    if (Array.isArray(seats) && seats.length === data.teams.length * 2) return seats.map((k) => (BY_KEY.has(k) ? k : null));
   } catch {
     /* storage unavailable */
   }
