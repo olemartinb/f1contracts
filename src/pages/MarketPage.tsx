@@ -1,10 +1,12 @@
 import { data, driverPath, getTeam, gridDrivers, teamPath } from '../data';
-import { href, noteOf, t } from '../i18n';
+import { href, lang, noteOf, t } from '../i18n';
 import { DriverCard } from '../components/DriverCard';
 import { Flag } from '../components/Grid';
 import { Eyebrow, H2, Page, PageTitle } from '../components/Shell';
 import { endingAfter, marketFaq, marketYear, outAfterNext, signedBeyond, teamsFullyOpen, YEARS_OUT } from '../seo';
+import { GuideList } from '../components/GuideLayout';
 import { Faq } from './DriverPage';
+import { OPEN_SEATS, TEAM_CHANGES } from './guide';
 
 export function Stat({ value, label }: { value: React.ReactNode; label: string }) {
   return (
@@ -118,6 +120,13 @@ export default function MarketPage() {
             <DriverCard key={d.id} driver={d} />
           ))}
       </div>
+
+      {lang() === 'en' && (
+        <>
+          <H2>Read more</H2>
+          <GuideList guides={[OPEN_SEATS, TEAM_CHANGES]} />
+        </>
+      )}
 
       <H2>{m.laterYears}</H2>
       <YearLinks />

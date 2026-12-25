@@ -294,7 +294,7 @@ const en = {
     driversDesc: (n: number, y: number) => `Contract end dates for all ${n} Formula 1 drivers on the ${y} grid, A to Z, with options and sources.`,
     teamsTitle: (y: number, n: number, m: number) => `F1 Teams ${y}: All ${n} Teams and ${m} Drivers, With Contracts`,
     teamsDesc: (n: number, y: number) => `All ${n} Formula 1 teams for ${y}, their drivers and when each contract ends.`,
-    marketTitle: (y2: number, y: number) => `F1 ${y2} Driver Market and Free Agents: Who Is Out of Contract After ${y}`,
+    marketTitle: (y2: number, y: number) => `F1 ${y2} Driver Market: Who Is Out of Contract After ${y}`,
     marketDesc: (n: number, y: number, names: string, y2: number) =>
       `${n} F1 drivers are out of contract after ${y}, including ${names}. Who is free, who is signed for ${y2}, and the options to watch.`,
     gridTitle: (y: number, n: number, m: number) => `F1 ${y} Grid: All ${m} Confirmed Drivers and ${n} Teams`,

@@ -118,6 +118,8 @@ for (const page of all) {
         `<link rel="alternate" hreflang="x-default" href="${esc(siteUrl + page.path)}" />`,
       ]
     : [];
+  // Structured data gets the same date as the sitemap.
+  for (const block of page.jsonLd) if (['Article', 'WebPage'].includes(block['@type'])) block.dateModified = page.lastmod;
   const head = [
     `<title>${esc(page.title)}</title>`,
     `<meta name="description" content="${esc(page.description)}" />`,

@@ -294,7 +294,7 @@ const it: Dict = {
     driversDesc: (n: number, y: number) => `Scadenza del contratto dei ${n} piloti della griglia di F1 ${y}, dalla A alla Z, con opzioni e fonti.`,
     teamsTitle: (y: number, n: number, m: number) => `Team di F1 ${y}: tutti gli ${n} team e i ${m} piloti, con contratti`,
     teamsDesc: (n: number, y: number) => `I ${n} team di Formula 1 del ${y}, i loro piloti e quando scade ogni contratto.`,
-    marketTitle: (y2: number, y: number) => `Mercato piloti F1 ${y2}: tutti i piloti senza contratto dopo il ${y}`,
+    marketTitle: (y2: number, y: number) => `Mercato piloti F1 ${y2}: chi è senza contratto dopo il ${y}`,
     marketDesc: (n: number, y: number, names: string, y2: number) =>
       `${n} piloti di F1 restano senza contratto dopo il ${y}, tra cui ${names}. Chi è libero, chi ha già firmato per il ${y2} e le opzioni da seguire.`,
     gridTitle: (y: number, n: number, m: number) => `Griglia di F1 ${y}: tutti i ${m} piloti e gli ${n} team confermati`,
