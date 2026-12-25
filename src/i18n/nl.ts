@@ -58,6 +58,8 @@ const nl: Dict = {
   checkedOn: (date: string) => `Laatst gecontroleerd op ${date}`,
   advertisement: 'Advertentie',
 
+  /** For screen readers and keyboard users. */
+  a11y: { skip: 'Naar de inhoud', mainNav: 'Hoofdmenu', breadcrumb: 'Kruimelpad' },
   nav: { grid: 'Grid', market: 'Rijdersmarkt', teams: 'Teams', changes: 'Nieuws', faq: 'FAQ' },
   crumbs: {
     home: 'Home',

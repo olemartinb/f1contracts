@@ -59,7 +59,13 @@ export function reserveFaq(tm: Team): FaqItem[] {
   return [{ q: x.reserveQ(tm.name, y), a }];
 }
 
-export const clip = (s: string, max = 158) => (s.length <= max ? s : `${s.slice(0, max - 1).replace(/\s+\S*$/, '')}…`);
+/** Shortens a description: at the end of a sentence if that leaves enough text, otherwise at a word with "…". */
+export function clip(s: string, max = 158): string {
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max + 1);
+  const ends = [...cut.matchAll(/[^\s.]{3,}[.!?](?=\s)/g)].map((m) => m.index + m[0].length).filter((i) => i >= 70 && !/\b(Mio|Mrd|mln|etc|bzw)\.$/.test(cut.slice(0, i)));
+  return ends.length ? cut.slice(0, ends[ends.length - 1]) : `${s.slice(0, max - 1).replace(/\s+\S*$/, '')}…`;
+}
 /** Google cuts titles at about 60 characters, so the brand is only added where it fits. */
 export const titled = (s: string) => {
   const full = `${s} | ${t().meta.brand}`;

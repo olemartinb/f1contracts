@@ -127,3 +127,45 @@
   src: url('./fonts/barlow-latin-ext-700-normal.woff2') format('woff2');
   unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
 }
+
+/* System fonts scaled to the size of the web fonts, so text does not jump when those load. */
+@font-face {
+  font-family: 'Barlow Fallback';
+  font-style: normal;
+  font-weight: 400;
+  src: local('Roboto'), local('Arial'), local('Liberation Sans');
+  size-adjust: 97%;
+  ascent-override: 103.1%;
+  descent-override: 20.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Barlow Fallback';
+  font-style: normal;
+  font-weight: 600 700;
+  src: local('Roboto Bold'), local('Arial Bold'), local('Liberation Sans Bold');
+  size-adjust: 92%;
+  ascent-override: 108.7%;
+  descent-override: 21.7%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Barlow Condensed Fallback';
+  font-style: normal;
+  font-weight: 600 900;
+  src: local('Roboto Bold'), local('Arial Bold'), local('Liberation Sans Bold');
+  size-adjust: 70%;
+  ascent-override: 142.9%;
+  descent-override: 28.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Barlow Condensed Fallback';
+  font-style: italic;
+  font-weight: 800 900;
+  src: local('Roboto Bold'), local('Arial Bold'), local('Liberation Sans Bold');
+  size-adjust: 68.4%;
+  ascent-override: 146.1%;
+  descent-override: 29.2%;
+  line-gap-override: 0%;
+}

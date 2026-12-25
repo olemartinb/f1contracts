@@ -178,6 +178,7 @@ export function TeamsIndex() {
           </a>
         ))}
       </div>
+      <H2>{t().driver.questions}</H2>
       <Faq items={teamsIndexFaq()} />
     </Page>
   );

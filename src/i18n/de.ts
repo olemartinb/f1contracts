@@ -58,6 +58,8 @@ const de: Dict = {
   checkedOn: (date: string) => `Zuletzt geprüft am ${date}`,
   advertisement: 'Anzeige',
 
+  /** For screen readers and keyboard users. */
+  a11y: { skip: 'Zum Inhalt springen', mainNav: 'Hauptmenü', breadcrumb: 'Brotkrumen-Navigation' },
   nav: { grid: 'Startfeld', market: 'Fahrermarkt', teams: 'Teams', changes: 'News', faq: 'FAQ' },
   crumbs: {
     home: 'Start',

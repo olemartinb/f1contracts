@@ -12,8 +12,8 @@ export default {
         flag: '#FFD400', // yellow flag
       },
       fontFamily: {
-        body: ['Barlow', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        cond: ['"Barlow Condensed"', 'Barlow', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        body: ['Barlow', '"Barlow Fallback"', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        cond: ['"Barlow Condensed"', '"Barlow Condensed Fallback"', 'Barlow', 'ui-sans-serif', 'system-ui', 'sans-serif'],
       },
     },
   },

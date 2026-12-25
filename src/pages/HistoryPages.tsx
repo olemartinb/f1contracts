@@ -312,7 +312,8 @@ const STATUS_STYLE: Record<Rumour['status'], string> = {
 };
 
 /** A list of rumours with status, text and sources. Also used on driver pages. */
-export function RumourList({ items }: { items: Rumour[] }) {
+/** `heading` is h2 on the rumours page, where nothing stands between the list and the h1. */
+export function RumourList({ items, heading: Title = 'h3' }: { items: Rumour[]; heading?: 'h2' | 'h3' }) {
   const r = tx().rumours;
   return (
     <ol className="space-y-6">
@@ -324,7 +325,7 @@ export function RumourList({ items }: { items: Rumour[] }) {
             </span>
             <span className="text-xs font-semibold uppercase tracking-widest text-muted">{formatChangeDate(it.date)}</span>
           </p>
-          <h3 className="mt-2 font-cond text-2xl font-black uppercase italic leading-tight">
+          <Title className="mt-2 font-cond text-2xl font-black uppercase italic leading-tight">
             {it.driverId && driverById.get(it.driverId) ? (
               <a href={href(driverPath(driverById.get(it.driverId)!))} className="hover:text-flag">
                 {r.title(it.driver, it.to, it.year)}
@@ -332,7 +333,7 @@ export function RumourList({ items }: { items: Rumour[] }) {
             ) : (
               r.title(it.driver, it.to, it.year)
             )}
-          </h3>
+          </Title>
           <p className="mt-2 max-w-2xl leading-relaxed text-muted">{rumourText(it)}</p>
           <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
             {it.sources.map((s) => (
@@ -360,7 +361,7 @@ export function RumoursPage() {
       <p className={lede}>{r.lede(y)}</p>
       <p className="mt-4 max-w-2xl text-sm text-muted">{r.statusHelp}</p>
       <div className="mt-10">
-        <RumourList items={rumours} />
+        <RumourList items={rumours} heading="h2" />
       </div>
       <p className="mt-10">
         <a href={href('/grid-builder')} className="font-cond text-2xl font-black uppercase italic text-flag hover:underline">
