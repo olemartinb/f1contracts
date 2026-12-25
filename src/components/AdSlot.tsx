@@ -1,4 +1,3 @@
-import { useEffect, useRef } from 'react';
 import { adsense, type AdPlacement } from '../config';
 import { t } from '../i18n';
 
@@ -8,21 +7,9 @@ declare global {
   }
 }
 
-/** A responsive AdSense display unit with reserved space, so the page does not jump when it loads. */
+/** A responsive AdSense display unit with reserved space, so the page does not jump when it loads. Filled by src/main.tsx. */
 export function AdSlot({ placement }: { placement: AdPlacement }) {
   const slot = adsense.slots[placement];
-  const pushed = useRef(false);
-
-  useEffect(() => {
-    if (!adsense.client || !slot || pushed.current) return;
-    pushed.current = true;
-    try {
-      (window.adsbygoogle = window.adsbygoogle || []).push({});
-    } catch {
-      // Blocked by an ad blocker or not yet allowed by the consent message; the space stays empty.
-    }
-  }, [slot]);
-
   if (!adsense.client || !slot) return null;
 
   return (

@@ -99,6 +99,14 @@ test('HEAD has no body', async () => {
   assert.equal(await res.text(), '');
 });
 
+test('the stylesheet is inline, so nothing blocks the first paint', async () => {
+  for (const p of ['/', '/drivers/max-verstappen', '/nope', '/alerts/confirm']) {
+    const html = await (await call(p)).text();
+    assert.match(html, /<style>[^<]*@font-face/, p);
+    assert.doesNotMatch(html, /<link rel="stylesheet"/, p);
+  }
+});
+
 // ---------- Email alerts ----------
 
 function alertsEnv() {

@@ -45,6 +45,15 @@ function cacheControl(path) {
   return 'public, max-age=86400';
 }
 
+// The stylesheet is small (6 kB compressed) and blocks rendering, so pages carry it inline: a visitor from a search
+// result saves a round trip. Done here, not in the build, so the bundle holds one copy instead of one per page. The
+// ETag still covers it: the page's own HTML names the stylesheet by its content hash.
+function pageHtml(path) {
+  return new TextDecoder().decode(bytes(path)).replace(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/, (tag, href) =>
+    assets[href] ? `<style>${new TextDecoder().decode(bytes(href))}</style>` : tag,
+  );
+}
+
 function resolve(pathname) {
   if (pathname === '/') return '/index.html';
   if (Object.hasOwn(assets, pathname)) return pathname;
@@ -89,7 +98,7 @@ function notFound(pathname, method) {
       headers: { 'Content-Type': 'text/plain; charset=utf-8', ...headers },
     });
   }
-  return new Response(method === 'HEAD' ? null : bytes(page), {
+  return new Response(method === 'HEAD' ? null : pageHtml(page), {
     status: 404,
     headers: { 'Content-Type': assets[page].type, ...headers },
   });
@@ -151,7 +160,7 @@ async function handle(request, env, ctx) {
   // Alert confirm/unsubscribe pages: put the link's token into the page's form.
   if (/\/alerts\/(confirm|unsubscribe)\/index\.html$/.test(path)) {
     const t = url.searchParams.get('t') ?? '';
-    const html = new TextDecoder().decode(bytes(path)).replaceAll('__TOKEN__', TOKEN.test(t) ? t : '');
+    const html = pageHtml(path).replaceAll('__TOKEN__', TOKEN.test(t) ? t : '');
     return new Response(request.method === 'HEAD' ? null : html, {
       headers: { 'Content-Type': assets[path].type, 'Cache-Control': 'no-store' },
     });
@@ -160,7 +169,7 @@ async function handle(request, env, ctx) {
   const { type, etag } = assets[path];
   const headers = { 'Content-Type': type, 'Cache-Control': cacheControl(path), ETag: etag };
   if (etagMatches(request.headers.get('If-None-Match'), etag)) return new Response(null, { status: 304, headers });
-  return new Response(request.method === 'HEAD' ? null : bytes(path), { headers });
+  return new Response(request.method === 'HEAD' ? null : path.endsWith('.html') ? pageHtml(path) : bytes(path), { headers });
 }
 
 export default {

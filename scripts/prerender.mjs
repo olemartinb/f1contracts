@@ -56,7 +56,15 @@ if (adsense.client) {
 }
 
 // The browser downloads only the page's language (src/i18n/packs/load.ts); start fetching it early.
-const langChunk = (code) => (code === 'en' ? undefined : assetFiles.find((f) => f.startsWith(`${code}-`) && f.endsWith('.js')));
+const chunk = (name) => {
+  const file = assetFiles.find((f) => f.startsWith(`${name}-`) && f.endsWith('.js'));
+  if (!file) throw new Error(`No ${name} chunk in dist/assets`);
+  return `<link rel="modulepreload" href="/assets/${file}" />`;
+};
+const pageChunks = ({ lang, hydrate }) => [
+  ...(lang === 'en' ? [] : [chunk(lang)]),
+  ...(hydrate === 'builder' ? [chunk('GridBuilder'), ...(lang === 'en' ? [] : [chunk(`extra-${lang}`)])] : []),
+];
 
 const all = pages(siteUrl);
 
@@ -128,7 +136,7 @@ for (const page of all) {
     `<meta property="article:modified_time" content="${page.lastmod}" />`,
     ...page.jsonLd.map((block) => `<script type="application/ld+json">${jsonLd(block)}</script>`),
     ...shared,
-    ...(page.hydrate && langChunk(page.lang) ? [`<link rel="modulepreload" href="/assets/${langChunk(page.lang)}" />`] : []),
+    ...(page.hydrate ? pageChunks(page) : []),
   ];
   let out = base
     .replace(
@@ -147,6 +155,7 @@ for (const page of all) {
 for (const nf of [...notFoundPages(), ...alertPages()]) {
   const out = base
     .replace(/<html lang="[^"]*">/, `<html lang="${htmlLang(nf.lang)}" data-lang="${nf.lang}">`)
+    .replace(/<meta name="robots"[^>]*>\s*/, '')
     .replace('<!--seo-head-->', [`<title>${esc(nf.title)}</title>`, '<meta name="robots" content="noindex" />', ...shared].join('\n    '))
     .replace('<!--app-html-->', () => nf.html)
     .replace(appScript, '');
