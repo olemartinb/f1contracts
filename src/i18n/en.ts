@@ -57,6 +57,8 @@ const en = {
   checkedOn: (date: string) => `Last checked ${date}`,
   advertisement: 'Advertisement',
 
+  /** For screen readers and keyboard users. */
+  a11y: { skip: 'Skip to content', mainNav: 'Main', breadcrumb: 'Breadcrumb' },
   nav: { grid: 'Grid', market: 'Market', teams: 'Teams', changes: 'Changes', faq: 'FAQ' },
   crumbs: {
     home: 'Home',

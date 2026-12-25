@@ -19,7 +19,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-line bg-tar/90 backdrop-blur">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Logo />
-        <nav aria-label="Main" className="flex gap-3.5 text-sm font-semibold text-muted sm:gap-6">
+        <nav aria-label={t().a11y.mainNav} className="flex gap-3.5 text-sm font-semibold text-muted sm:gap-6">
           <a className="hover:text-paint" href={href('/grid')}>
             {n.grid}
           </a>
@@ -137,7 +137,7 @@ export interface Crumb {
 
 export function Breadcrumbs({ items }: { items: Crumb[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted">
+    <nav aria-label={t().a11y.breadcrumb} className="mb-6 text-sm text-muted">
       <ol className="flex flex-wrap items-center gap-1">
         {items.map((c, i) => (
           <li key={c.href} className="flex items-center gap-1">
@@ -196,8 +196,14 @@ export function MoreLinks() {
 export function Page({ crumbs, more, children }: { crumbs?: Crumb[]; more?: boolean; children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-tar text-paint antialiased">
+      <a
+        href="#content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:bg-flag focus:px-3 focus:py-2 focus:text-tar"
+      >
+        {t().a11y.skip}
+      </a>
       <SiteHeader />
-      <main className="tarmac">
+      <main id="content" className="tarmac scroll-mt-14">
         <div className="mx-auto max-w-4xl px-4 pb-20 pt-10 sm:px-6 sm:pt-14">
           {crumbs && <Breadcrumbs items={crumbs} />}
           {children}

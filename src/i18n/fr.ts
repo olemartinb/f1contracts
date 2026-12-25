@@ -61,6 +61,8 @@ const fr: Dict = {
   checkedOn: (date: string) => `Dernière vérification : ${date}`,
   advertisement: 'Publicité',
 
+  /** For screen readers and keyboard users. */
+  a11y: { skip: 'Aller au contenu', mainNav: 'Menu principal', breadcrumb: 'Fil d’Ariane' },
   nav: { grid: 'Grille', market: 'Marché', teams: 'Écuries', changes: 'Actus', faq: 'Questions' },
   crumbs: {
     home: 'Accueil',
