@@ -80,7 +80,10 @@ export default function App() {
           <SectionHeading id="grid" eyebrow={h.gridEyebrow} title={h.gridTitle(next)}>
             {h.gridLede(next)}
           </SectionHeading>
-          <Grid />
+          {/* The only part of this page that runs in the browser (src/main.tsx). */}
+          <div id="contract-grid">
+            <Grid />
+          </div>
         </section>
 
         <AdSlot placement="afterGrid" />

@@ -4,7 +4,6 @@ import { data, driverPath, driverUpdated, getTeam, gridDrivers, lastName, type D
 import { formatShortDate, href, noteOf, t } from '../i18n';
 import { cellsFor, YEARS, type Cell } from './cells';
 import { textColor } from '../color';
-import { fold } from '../fold';
 
 type SortMode = 'contract' | 'team';
 type ViewMode = 'grid' | 'list';
@@ -224,12 +223,12 @@ export function Grid() {
   };
 
   const rows = useMemo(() => {
-    const q = fold(query);
+    const q = query.trim().toLowerCase();
     return sortDrivers(
       gridDrivers.filter(
         (d) =>
           (team === 'all' || d.team === team) &&
-          (!q || fold(`${d.name} ${getTeam(d.team).name}`).includes(q)),
+          (!q || d.name.toLowerCase().includes(q) || getTeam(d.team).name.toLowerCase().includes(q)),
       ),
       mode,
     );

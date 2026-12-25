@@ -2,7 +2,8 @@
 import type { Lang } from '../index';
 import { registerPack, type Pack } from './register';
 
-const LOADERS: Record<Exclude<Lang, 'en'>, () => Promise<{ default: Pack }>> = {
+type Translated = Exclude<Lang, 'en'>;
+const LOADERS: Record<Translated, () => Promise<{ default: Pack }>> = {
   es: () => import('./es'),
   pt: () => import('./pt'),
   de: () => import('./de'),
