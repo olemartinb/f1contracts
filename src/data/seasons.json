@@ -215,6 +215,10 @@
       { "team": "Alpine", "drivers": ["Pierre Gasly", "Franco Colapinto"] },
       { "team": "Cadillac", "drivers": ["Sergio Pérez", "Valtteri Bottas"] }
     ],
-    "midSeason": []
+    "midSeason": [
+      { "team": "Red Bull", "in": "Liam Lawson", "out": "Isack Hadjar", "standIn": true },
+      { "team": "Racing Bulls", "in": "Yuki Tsunoda", "out": "Liam Lawson", "standIn": true },
+      { "team": "Haas", "in": "Rafael Câmara", "out": "Esteban Ocon" }
+    ]
   }
 }

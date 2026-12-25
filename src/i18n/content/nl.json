@@ -1,13 +1,13 @@
 {
   "notes": {
     "max-verstappen": "In augustus 2026 verlengd van 2028 tot eind 2030. Volgens berichten bevat het contract prestatieclausules om eerder te vertrekken.",
-    "isack-hadjar": "Met een jaar verlengd naast Verstappen.",
-    "lando-norris": "Wereldkampioen van 2025. Tekende in augustus 2026 tot minstens eind 2030, met een meerjarige optie daarna.",
+    "isack-hadjar": "Red Bull lichtte in september 2026 de optie voor 2027. Teambaas Laurent Mekies noemde het onderliggende contract zeer langlopend, maar gaf geen einddatum.",
+    "lando-norris": "Wereldkampioen van 2025. Tekende in augustus 2026 tot minstens eind 2030, met een meerjarige optie daarna. Keert in 2027 terug naar nummer 4.",
     "oscar-piastri": "Meerjarige verlenging getekend in maart 2025. McLaren noemde geen einddatum; volgens berichten minstens tot 2028.",
     "charles-leclerc": "Verlengd voor de Grand Prix van Monaco 2026. Ferrari noemde geen looptijd; Sky Sports meldt eind 2028.",
     "lewis-hamilton": "Ferrari heeft de looptijd nooit bevestigd. Volgens berichten tot 2027, met een optie voor 2028 die alleen Hamilton kan lichten.",
     "george-russell": "Een-plus-een-contract getekend in 2025. Toto Wolff heeft hem bevestigd voor 2027.",
-    "kimi-antonelli": "Wereldkampioen van 2026, titel binnengehaald in Mexico-Stad. Bevestigd voor 2027; volgens berichten heeft Mercedes opties daarna.",
+    "kimi-antonelli": "Wereldkampioen van 2026, titel binnengehaald in Mexico-Stad. Bevestigd voor 2027; volgens berichten heeft Mercedes opties daarna. Houdt in 2027 nummer 12 in plaats van met kampioensnummer 1 te rijden.",
     "fernando-alonso": "Verlengd in september 2026. Alonso zegt dat het nieuwe contract alleen 2027 dekt.",
     "lance-stroll": "In september 2026 samen met Alonso verlengd, volgens het team voor de lange termijn. Geen einddatum genoemd; minstens 2027.",
     "alexander-albon": "Verlenging van een jaar, aangekondigd in augustus 2026.",
@@ -19,16 +19,17 @@
     "pierre-gasly": "De verlenging uit 2025 loopt tot eind 2028.",
     "franco-colapinto": "Alpine heeft de optie voor 2027 gelicht.",
     "oliver-bearman": "Haas bevestigde vóór de Grand Prix van Qatar zijn nieuwe contract voor 2027, waarmee de grid voor 2027 compleet is. Naar verluidt een eenjarig contract.",
-    "rafael-camara": "Ferrari-junior en F3-kampioen. Meerjarig contract vanaf 2027 als vervanger van Esteban Ocon; looptijd niet bekend. Startnummer nog niet bekendgemaakt.",
+    "rafael-camara": "Ferrari-junior en F3-kampioen. Meerjarig contract vanaf 2027 als vervanger van Esteban Ocon; looptijd niet bekend. Reed al de laatste vier races van 2026 voor Haas. Rijdt in 2027 met nummer 50.",
     "sergio-perez": "Meerjarige verlenging tot 2029, aangekondigd voor de Grand Prix van Mexico-Stad 2026.",
     "valtteri-bottas": "Cadillac lichtte op 18 november 2026 zijn optie voor 2027.",
-    "esteban-ocon": "Verlaat Haas na het seizoen 2026. Geen zitje voor 2027 bevestigd."
+    "esteban-ocon": "Verlaat Haas na het seizoen 2026. Haas haalde hem tijdens de Grand Prix van Mexico-Stad uit de auto en hij racete in 2026 niet meer. Geen zitje voor 2027 bevestigd."
   },
   "changes": {
     "2026-11-26|oliver-bearman": "Haas bevestigde Oliver Bearman voor 2027 met een nieuw contract, waarmee de grid voor 2027 compleet is.",
     "2026-11-19|oliver-bearman": "Haas bevestigde Oliver Bearman in Las Vegas voor 2027, maar zijn nieuwe contract is nog niet getekend.",
     "2026-11-18|valtteri-bottas": "Cadillac lichtte de optie op Valtteri Bottas voor 2027.",
     "2026-11-12|racing-bulls": "Racing Bulls houdt Liam Lawson en Arvid Lindblad met nieuwe contracten voor 2027.",
+    "2026-11-03|esteban-ocon": "Haas meldde dat Esteban Ocon in 2026 niet meer voor het team racet. Rafael Câmara, vastgelegd voor 2027, neemt zijn zitje eerder over, vanaf de Grand Prix van São Paulo.",
     "2026-11-01|kimi-antonelli": "Kimi Antonelli pakte in Mexico-Stad de wereldtitel van 2026. Hij is bevestigd bij Mercedes voor 2027.",
     "2026-10|sergio-perez": "Cadillac verlengde het contract van Sergio Pérez tot eind 2029, aangekondigd voor de Grand Prix van Mexico-Stad.",
     "2026-10-15|rafael-camara": "Haas contracteerde Ferrari-junior Rafael Câmara met een meerjarig contract vanaf 2027, als vervanger van Esteban Ocon.",
@@ -54,6 +55,8 @@
     }
   },
   "rumours": {
+    "antonelli-mercedes-2028": "Volgens AutoRacer en Auto Motor und Sport wil Mercedes het contract van Antonelli verlengen, mogelijk tot 2030 en met een hoger salaris. Zijn huidige contract zou tot eind 2027 lopen. Toto Wolff heeft alleen gezegd dat hij voor volgend jaar een contract heeft; er is geen nieuwe deal aangekondigd.",
+    "hulkenberg-audi-2028": "Audi-teambaas Mattia Binotto zei tegen Sky Duitsland dat het contract van Hülkenberg nog eens verlengd zou kunnen worden, en voegde eraan toe dat dat misschien al gebeurd is. Zijn bevestigde contract geldt voor 2027 en Audi heeft voor 2028 niets aangekondigd.",
     "herta-cadillac-2028": "Cadillac hield Valtteri Bottas aan voor 2027 en bood Colton Herta een rol als reservecoureur aan. CEO Dan Towriss zei dat het zitje voor 2028 openligt. Herta sloeg de reserverol af en zei dat hij wil racen in plaats van 2027 toe te kijken.",
     "leclerc-clause": "Volgens berichten maakt Leclercs Ferrari-contract hem de eerste coureur van het team, en werd hij gelinkt aan Aston Martin. Leclerc zei dat zijn contract zo'n clausule niet heeft en wuifde Aston Martin weg: hij tekende enkele maanden geleden nog bij Ferrari.",
     "bearman-ferrari-2028": "Volgens berichten vroeg Bearman Ferrari om de garantie dat hij als eerste in aanmerking komt voor een Ferrari-zitje in 2028, en één medium meldt dat Ferrari zijn contract na 2027 heeft verlengd. Hij tekende een nieuw Haas-contract voor 2027. Ferrari heeft geen plannen voor 2028 bekendgemaakt.",
@@ -65,7 +68,7 @@
   "past": {
     "yuki-tsunoda": {
       "exit": "Red Bull zette hem voor 2026 aan de kant en gaf zijn zitje aan Isack Hadjar.",
-      "now": "Reservecoureur van Red Bull in 2026. Hij zegt dat een racezitje voor 2027 zijn prioriteit is, maar er is er geen aangekondigd en de grid van 2027 is vol."
+      "now": "Reservecoureur van Red Bull in 2026, met drie races als invaller bij Racing Bulls. Hij zegt dat een racezitje voor 2027 zijn prioriteit is, maar er is er geen aangekondigd en de grid van 2027 is vol."
     },
     "daniel-ricciardo": {
       "exit": "McLaren beëindigde zijn contract een jaar eerder, na 2022. Halverwege 2023 keerde hij terug bij AlphaTauri en na de GP van Singapore 2024 werd hij vervangen door Liam Lawson.",
@@ -184,7 +187,7 @@
       "now": "Won de 24 uur van Le Mans 2025 met AF Corse Ferrari en reed in 2026 opnieuw voor het team."
     },
     "esteban-ocon": {
-      "exit": "Haas maakte in september 2026 bekend dat hij het team na het seizoen 2026 zou verlaten, en Rafael Câmara nam zijn stoeltje voor 2027 over. Hij heeft gezegd dat hij in de F1 wil blijven, maar er is geen racestoeltje voor 2027 aangekondigd."
+      "exit": "Haas maakte in september 2026 bekend dat hij het team na het seizoen zou verlaten en haalde hem daarna tijdens de Grand Prix van Mexico-Stad uit de auto. Rafael Câmara reed de laatste vier races en houdt het stoeltje voor 2027. Ocon heeft gezegd dat hij in de F1 wil blijven, maar er is geen racestoeltje voor 2027 aangekondigd."
     }
   }
 }

@@ -1,19 +1,19 @@
 {
   "_about": "Former F1 race drivers since 2015 who are not on the current grid. career: full F1 career by team (standIn: one-off or partial stand-in drives). exit: how their F1 career ended. now: what they do now (optional, only with a source). Translations of exit and now in src/i18n/content/<lang>.json under \"past\" keyed by id. When a former driver returns to a race seat, move them to f1data.json and remove them here.",
-  "updated": "2026-12-07",
+  "updated": "2026-12-24",
   "drivers": [
     {
       "id": "esteban-ocon", "name": "Esteban Ocon", "nationality": "FRA", "titles": 0,
       "career": [{"team":"Manor","from":2016,"to":2016},{"team":"Force India","from":2017,"to":2018},{"team":"Renault","from":2020,"to":2020},{"team":"Alpine","from":2021,"to":2024},{"team":"Haas","from":2025,"to":2026}],
-      "exit": "Haas announced in September 2026 that he would leave the team after the 2026 season, and Rafael Câmara took his seat for 2027. He has said he wants to stay in F1, but no 2027 race seat has been announced.",
-      "sources": [{"label":"Formula1.com","url":"https://www.formula1.com/en/latest/article/ocon-confirms-he-will-leave-haas-at-end-of-2026-season.cJjg9W9Om5ZW6Mn9GZ75v"},{"label":"Formula1.com","url":"https://www.formula1.com/en/latest/article/dont-write-me-off-yet-ocon-confirms-his-goal-is-to-remain-in-f1-after-haas-exit.1zmmzN3SyofnCfZKiggyXh"}]
+      "exit": "Haas announced in September 2026 that he would leave the team after the season, then took him out of the car at the Mexico City Grand Prix. Rafael Câmara drove the last four races and keeps the seat for 2027. Ocon has said he wants to stay in F1, but no 2027 race seat has been announced.",
+      "sources": [{"label":"Formula1.com","url":"https://www.formula1.com/en/latest/article/ocon-confirms-he-will-leave-haas-at-end-of-2026-season.cJjg9W9Om5ZW6Mn9GZ75v"},{"label":"Formula1.com","url":"https://www.formula1.com/en/latest/article/dont-write-me-off-yet-ocon-confirms-his-goal-is-to-remain-in-f1-after-haas-exit.1zmmzN3SyofnCfZKiggyXh"},{"label":"Formula1.com","url":"https://www.formula1.com/en/latest/article/f2-racer-camara-to-make-f1-debut-at-sao-paulo-grand-prix-as-haas-confirm-ocon-will-not-return.12Qa0tpaMZ9kgnEuGJBKFp"}]
     },
     {
       "id": "yuki-tsunoda", "name": "Yuki Tsunoda", "nationality": "JPN", "titles": 0,
-      "career": [{"team":"AlphaTauri","from":2021,"to":2023},{"team":"RB","from":2024,"to":2024},{"team":"Racing Bulls","from":2025,"to":2025},{"team":"Red Bull","from":2025,"to":2025}],
+      "career": [{"team":"AlphaTauri","from":2021,"to":2023},{"team":"RB","from":2024,"to":2024},{"team":"Racing Bulls","from":2025,"to":2025},{"team":"Red Bull","from":2025,"to":2025},{"team":"Racing Bulls","from":2026,"to":2026}],
       "exit": "Red Bull dropped him for 2026 and gave his seat to Isack Hadjar.",
-      "now": "Red Bull's reserve driver in 2026. He has said a race seat for 2027 is his priority, but none has been announced and the 2027 grid is full.",
-      "sources": [{"label":"Formula 1","url":"https://www.formula1.com/en/latest/article/f1-is-my-life-tsunoda-reacts-to-red-bulls-driver-decision-and-admits-he-has.7yszQV0USkTS1zu5CPPPDe"},{"label":"PlanetF1","url":"https://www.planetf1.com/news/yuki-tsunoda-f1-2027-seat"}]
+      "now": "Red Bull's reserve driver in 2026, standing in at Racing Bulls for three races. He has said a race seat for 2027 is his priority, but none has been announced and the 2027 grid is full.",
+      "sources": [{"label":"Formula 1","url":"https://www.formula1.com/en/latest/article/f1-is-my-life-tsunoda-reacts-to-red-bulls-driver-decision-and-admits-he-has.7yszQV0USkTS1zu5CPPPDe"},{"label":"PlanetF1","url":"https://www.planetf1.com/news/yuki-tsunoda-f1-2027-seat"},{"label":"Formula1.com","url":"https://www.formula1.com/en/latest/article/red-bull-confirm-hadjar-to-miss-dutch-grand-prix-as-lawson-steps-up-and-tsunoda-returns.3D3k7oc9dUwwEBZC7upjR1"}]
     },
     {
       "id": "daniel-ricciardo", "name": "Daniel Ricciardo", "nationality": "AUS", "titles": 0,
