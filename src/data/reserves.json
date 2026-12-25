@@ -1,6 +1,6 @@
 {
   "_about": "Official F1 reserve drivers per team. season: the season the listed drivers hold the role (next season once announced, otherwise the current one). drivers: empty when the team has named no official reserve. Only names confirmed by the team or several major outlets; development, simulator and test-only roles are left out.",
-  "updated": "2026-12-20",
+  "updated": "2026-12-25",
   "teams": {
     "mclaren": {
       "season": 2027,
@@ -39,7 +39,7 @@
     },
     "haas": {
       "season": 2026,
-      "drivers": ["Ryo Hirakawa"],
+      "drivers": ["Jack Doohan", "Ryo Hirakawa"],
       "sources": [{ "label": "Formula 1", "url": "https://www.formula1.com/en/latest/article/who-are-the-reserve-drivers-for-each-f1-team-in-2026.Ce8YvwuVJGLkVNgERX21U" }]
     },
     "audi": {

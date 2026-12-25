@@ -1,5 +1,5 @@
 // /guides/how-f1-contracts-work: an English-only guide. The numbers come from f1data.json. The examples are
-// written by hand: check them when Verstappen, Hamilton, Russell, Bottas or Colapinto gets a new deal.
+// written by hand: check them when Verstappen, Hamilton, Russell, Bottas or Hadjar gets a new deal.
 import { data, gridDrivers } from '../data';
 import { href } from '../i18n';
 import { H2 } from '../components/Shell';
@@ -73,8 +73,8 @@ export function ContractsGuidePage() {
       </p>
       <ul className="list-disc space-y-2 pl-5">
         <li>
-          <strong>Team option:</strong> Cadillac used one to keep {driver('valtteri-bottas', 'Valtteri Bottas')} for 2027, and Alpine did the
-          same with {driver('franco-colapinto', 'Franco Colapinto')}.
+          <strong>Team option:</strong> Cadillac used one to keep {driver('valtteri-bottas', 'Valtteri Bottas')} for 2027, and Red Bull did
+          the same with {driver('isack-hadjar', 'Isack Hadjar')}.
         </li>
         <li>
           <strong>Driver option:</strong> {driver('lewis-hamilton', 'Lewis Hamilton')}'s Ferrari contract is reported to include a 2028 option

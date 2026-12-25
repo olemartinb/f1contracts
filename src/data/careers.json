@@ -21,6 +21,6 @@
   "oliver-bearman": [{"team":"Ferrari","from":2024,"to":2024,"standIn":true},{"team":"Haas","from":2024,"to":2024,"standIn":true},{"team":"Haas","from":2025,"to":2026}],
   "rafael-camara": [{"team":"Haas","from":2026,"to":2026,"standIn":true}],
   "sergio-perez": [{"team":"Sauber","from":2011,"to":2012},{"team":"McLaren","from":2013,"to":2013},{"team":"Force India","from":2014,"to":2018},{"team":"Racing Point","from":2019,"to":2020},{"team":"Red Bull","from":2021,"to":2024},{"team":"Cadillac","from":2026,"to":2026}],
-  "valtteri-bottas": [{"team":"Williams","from":2013,"to":2016},{"team":"Mercedes","from":2017,"to":2021},{"team":"Alfa Romeo","from":2022,"to":2024},{"team":"Cadillac","from":2026,"to":2026}],
+  "valtteri-bottas": [{"team":"Williams","from":2013,"to":2016},{"team":"Mercedes","from":2017,"to":2021},{"team":"Alfa Romeo","from":2022,"to":2023},{"team":"Sauber","from":2024,"to":2024},{"team":"Cadillac","from":2026,"to":2026}],
   "esteban-ocon": [{"team":"Manor","from":2016,"to":2016},{"team":"Force India","from":2017,"to":2018},{"team":"Renault","from":2020,"to":2020},{"team":"Alpine","from":2021,"to":2024},{"team":"Haas","from":2025,"to":2026}]
 }
