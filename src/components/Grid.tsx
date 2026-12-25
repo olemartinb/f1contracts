@@ -182,7 +182,7 @@ function Slot({
             {tr.source}: {driver.source.label}
             <ArrowUpRight className="h-4 w-4" aria-hidden />
           </a>
-          <span className="ml-4 mt-3 inline-block text-sm text-muted">{tr.updatedOn(formatShortDate(driverUpdated(driver)))}</span>
+          <time dateTime={driverUpdated(driver)} className="ml-4 mt-3 inline-block text-sm text-muted">{tr.checkedOn(formatShortDate(driverUpdated(driver)))}</time>
           <a
             href={href(driverPath(driver))}
             className="mt-3 ml-4 inline-flex items-center gap-1 text-sm font-semibold underline underline-offset-4"
@@ -381,7 +381,7 @@ function ContractList({ rows, mode }: { rows: Driver[]; mode: SortMode }) {
                         {d.status === 'unsigned' && <Flag>{tr.unsigned}</Flag>}
                       </span>
                       <span className="block text-xs text-muted">
-                        {team.name} · {tr.updatedOn(formatShortDate(driverUpdated(d)))}
+                        {team.name} · <time dateTime={driverUpdated(d)}>{tr.checkedOn(formatShortDate(driverUpdated(d)))}</time>
                       </span>
                     </span>
                     <span className="shrink-0 text-right">

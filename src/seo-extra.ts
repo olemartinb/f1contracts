@@ -31,7 +31,7 @@ import { salaryMoney } from './money';
 import { href, pastText, rumourText, t } from './i18n';
 import { tx } from './i18n/extra';
 import { OWNER } from './config';
-import type { Guide } from './pages/guide';
+import { GUIDES_INDEX, type Guide } from './pages/guide';
 import type { FaqItem } from './faq';
 import { clip, crumbsLd, faqLd, ownerLd, reserveFaq, titled, type PageMeta } from './seo';
 
@@ -611,6 +611,18 @@ export function aboutMeta(site: string): PageMeta {
   };
 }
 
+export function guidesIndexMeta(site: string): PageMeta {
+  const g = GUIDES_INDEX;
+  return {
+    path: g.path,
+    title: g.title,
+    description: clip(g.desc),
+    lastmod: data.updated,
+    priority: '0.6',
+    jsonLd: [crumbsLd(site, [{ name: t().crumbs.home, path: '/' }, { name: g.nav, path: g.path }])],
+  };
+}
+
 export function guideMeta(site: string, g: Guide): PageMeta {
   const url = `${site}${g.path}`;
   return {
@@ -620,7 +632,7 @@ export function guideMeta(site: string, g: Guide): PageMeta {
     lastmod: data.updated,
     priority: '0.7',
     jsonLd: [
-      crumbsLd(site, [{ name: t().crumbs.home, path: '/' }, { name: g.nav, path: g.path }]),
+      crumbsLd(site, [{ name: t().crumbs.home, path: '/' }, { name: GUIDES_INDEX.nav, path: GUIDES_INDEX.path }, { name: g.nav, path: g.path }]),
       {
         '@context': 'https://schema.org',
         '@type': 'Article',
@@ -631,6 +643,7 @@ export function guideMeta(site: string, g: Guide): PageMeta {
         datePublished: g.published,
         inLanguage: 'en',
         image: `${site}/og.png`,
+        author: ownerLd(site),
         publisher: ownerLd(site),
       },
     ],

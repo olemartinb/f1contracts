@@ -57,6 +57,8 @@ const fr: Dict = {
   closeDetails: (name: string) => `Fermer les détails ${deN(name)}`,
   fullPage: 'Fiche complète du contrat →',
   updatedOn: (date: string) => `Mis à jour : ${date}`,
+  /** For contract dates: set at every review, also when nothing changed. */
+  checkedOn: (date: string) => `Dernière vérification : ${date}`,
   advertisement: 'Publicité',
 
   nav: { grid: 'Grille', market: 'Marché', teams: 'Écuries', changes: 'Actus', faq: 'Questions' },

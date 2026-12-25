@@ -104,7 +104,7 @@ export default function DriverPage({ driver: d }: { driver: Driver }) {
           {leaving ? dr.leaves(d.name, team.name, d.contractEnd) : dr.underContract(d.name, team.name, tr.contractPhrase(d))}
         </p>
         <p className="mt-2 text-sm text-muted">
-          <time dateTime={driverUpdated(d)}>{tr.updatedOn(formatDate(driverUpdated(d)))}</time>
+          <time dateTime={driverUpdated(d)}>{tr.checkedOn(formatDate(driverUpdated(d)))}</time>
         </p>
         {!leaving && (
           <div className="mt-5">

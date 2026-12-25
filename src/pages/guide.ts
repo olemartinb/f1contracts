@@ -21,8 +21,25 @@ export const VERSTAPPEN_CLAUSE: Guide = {
   nav: "Verstappen's exit clause",
   title: "Verstappen's Red Bull Exit Clause: What Is Known",
   desc: 'Can Max Verstappen leave Red Bull before 2030? What is confirmed about the exit clause, what is only reported, and what it means for 2028.',
-  published: '2026-12-28',
+  published: '2026-12-25',
   driver: 'max-verstappen',
 };
 
-export const GUIDES = [GUIDE, VERSTAPPEN_CLAUSE];
+export const TEAM_CHANGES: Guide = {
+  path: '/guides/how-often-f1-drivers-change-teams',
+  nav: 'How often F1 drivers change teams',
+  title: 'How Often Do F1 Drivers Change Teams? The Numbers Since 2015',
+  desc: 'We counted every F1 seat since 2015: how many drivers stay, move or leave each winter, how long they last at a team, and why 2027 is so quiet.',
+  published: '2026-12-25',
+};
+
+/** Newest first. */
+export const GUIDES = [TEAM_CHANGES, VERSTAPPEN_CLAUSE, GUIDE];
+
+export const GUIDES_INDEX: Guide = {
+  path: '/guides',
+  nav: 'Articles',
+  title: 'F1 Contract Articles: Clauses, Options and the Driver Market',
+  desc: 'Articles about F1 contracts and the driver market, with sources and our own numbers.',
+  published: '2026-12-25',
+};

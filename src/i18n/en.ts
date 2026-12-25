@@ -53,6 +53,8 @@ const en = {
   closeDetails: (name: string) => `Close details for ${name}`,
   fullPage: 'Full contract page →',
   updatedOn: (date: string) => `Updated ${date}`,
+  /** For contract dates: set at every review, also when nothing changed. */
+  checkedOn: (date: string) => `Last checked ${date}`,
   advertisement: 'Advertisement',
 
   nav: { grid: 'Grid', market: 'Market', teams: 'Teams', changes: 'Changes', faq: 'FAQ' },
