@@ -10,7 +10,7 @@
     },
     {
       "id": "yuki-tsunoda", "name": "Yuki Tsunoda", "nationality": "JPN", "titles": 0,
-      "career": [{"team":"AlphaTauri","from":2021,"to":2023},{"team":"RB","from":2024,"to":2024},{"team":"Racing Bulls","from":2025,"to":2025},{"team":"Red Bull","from":2025,"to":2025},{"team":"Racing Bulls","from":2026,"to":2026}],
+      "career": [{"team":"AlphaTauri","from":2021,"to":2023},{"team":"RB","from":2024,"to":2024},{"team":"Racing Bulls","from":2025,"to":2025},{"team":"Red Bull","from":2025,"to":2025},{"team":"Racing Bulls","from":2026,"to":2026,"standIn":true}],
       "exit": "Red Bull dropped him for 2026 and gave his seat to Isack Hadjar.",
       "now": "Red Bull's reserve driver in 2026, standing in at Racing Bulls for three races. He has said a race seat for 2027 is his priority, but none has been announced and the 2027 grid is full.",
       "sources": [{"label":"Formula 1","url":"https://www.formula1.com/en/latest/article/f1-is-my-life-tsunoda-reacts-to-red-bulls-driver-decision-and-admits-he-has.7yszQV0USkTS1zu5CPPPDe"},{"label":"PlanetF1","url":"https://www.planetf1.com/news/yuki-tsunoda-f1-2027-seat"},{"label":"Formula1.com","url":"https://www.formula1.com/en/latest/article/red-bull-confirm-hadjar-to-miss-dutch-grand-prix-as-lawson-steps-up-and-tsunoda-returns.3D3k7oc9dUwwEBZC7upjR1"}]
@@ -40,8 +40,8 @@
       "id": "jack-doohan", "name": "Jack Doohan", "nationality": "AUS", "titles": 0,
       "career": [{"team":"Alpine","from":2024,"to":2025}],
       "exit": "Made his debut for Alpine at the last race of 2024 and was replaced by Franco Colapinto after six races in 2025.",
-      "now": "Haas reserve driver in 2026.",
-      "sources": [{"label":"Formula 1","url":"https://www.formula1.com/en/latest/article/former-alpine-driver-doohan-joins-haas-as-reserve-for-2026-f1-campaign.5ww858LJJmD7tixdIjgo8K"}]
+      "now": "Haas reserve driver in 2026. In 2027 he races for Toyota's Team SARD in the GT500 class of Super GT in Japan.",
+      "sources": [{"label":"Formula 1","url":"https://www.formula1.com/en/latest/article/former-alpine-driver-doohan-joins-haas-as-reserve-for-2026-f1-campaign.5ww858LJJmD7tixdIjgo8K"},{"label":"PlanetF1","url":"https://www.planetf1.com/news/jack-doohan-super-gt500-move-japan"}]
     },
     {
       "id": "logan-sargeant", "name": "Logan Sargeant", "nationality": "USA", "titles": 0,

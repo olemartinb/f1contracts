@@ -101,7 +101,7 @@ export function OpenSeatsPage() {
           <strong>Williams:</strong> The Race understands that <Driver id="alexander-albon" />'s 2027 news was about exit clauses in his existing
           contract, not a new deal. How good the 2027 car is could decide what he does next.
         </li>
-        <li><strong>Alpine:</strong> the team took up its option on <Driver id="franco-colapinto" /> for 2027. Nothing is known about 2028.</li>
+        <li><strong>Alpine:</strong> the team extended <Driver id="franco-colapinto" />'s contract for 2027 without saying how long it runs.</li>
         <li>
           <strong>Haas:</strong> <Driver id="oliver-bearman" />'s seat depends mostly on Ferrari. If he goes there, or gets tired of waiting, Haas
           needs a driver.

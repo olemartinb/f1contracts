@@ -10,14 +10,14 @@
     "kimi-antonelli": "Campeão mundial de 2026, título garantido na Cidade do México. Confirmado para 2027; segundo a imprensa, a Mercedes tem opções além disso. Mantém o número 12 em 2027 em vez de usar o número 1 de campeão.",
     "fernando-alonso": "Renovado em setembro de 2026. Alonso disse que o novo contrato cobre apenas 2027.",
     "lance-stroll": "Renovado com Alonso em setembro de 2026, no que a equipe chamou de contrato de longo prazo. Sem data de fim; pelo menos 2027.",
-    "alexander-albon": "Renovação de um ano anunciada em agosto de 2026.",
+    "alexander-albon": "A Williams o confirmou para 2027 em agosto de 2026 e falou em renovação. Segundo o The Race, não houve contrato novo: o anúncio tinha a ver com cláusulas de saída do contrato atual.",
     "carlos-sainz": "Renovação plurianual anunciada em agosto de 2026. Duração não divulgada; pelo menos 2028.",
     "liam-lawson": "Novo contrato para 2027 anunciado em 12 de novembro de 2026.",
     "arvid-lindblad": "Fica para uma segunda temporada após o ano de estreia em 2026.",
     "nico-hulkenberg": "Mattia Binotto confirmou que o contrato atual cobre 2027.",
-    "gabriel-bortoleto": "Com contrato até pelo menos o fim de 2027.",
+    "gabriel-bortoleto": "A Audi o confirmou para 2027. Ele fala em um contrato de longo prazo que cobre também os anos seguintes, mas não há data final pública.",
     "pierre-gasly": "A renovação assinada em 2025 vai até o fim de 2028.",
-    "franco-colapinto": "A Alpine exerceu a opção para 2027.",
+    "franco-colapinto": "A Alpine renovou o contrato dele para 2027 em agosto de 2026. A equipe não informou a duração.",
     "oliver-bearman": "A Haas confirmou o novo contrato dele para 2027 antes do GP do Catar, completando o grid de 2027. Segundo a imprensa, é um acordo de um ano.",
     "rafael-camara": "Piloto da academia da Ferrari e campeão da F3. Contrato plurianual a partir de 2027 no lugar de Esteban Ocon; duração não divulgada. Já correu pela Haas nas quatro últimas corridas de 2026. Usará o número 50 em 2027.",
     "sergio-perez": "Renovação plurianual até 2029 anunciada antes do GP da Cidade do México de 2026.",
@@ -31,22 +31,22 @@
     "2026-11-12|racing-bulls": "A Racing Bulls manteve Liam Lawson e Arvid Lindblad para 2027 com novos contratos.",
     "2026-11-03|esteban-ocon": "A Haas informou que Esteban Ocon não volta a correr pela equipe em 2026. Rafael Câmara, contratado para 2027, assume a vaga antes do previsto, a partir do GP de São Paulo.",
     "2026-11-01|kimi-antonelli": "Kimi Antonelli garantiu o título mundial de 2026 na Cidade do México. Está confirmado na Mercedes para 2027.",
-    "2026-10|sergio-perez": "A Cadillac renovou o contrato de Sergio Pérez até o fim de 2029, anunciado antes do GP da Cidade do México.",
+    "2026-10-28|sergio-perez": "A Cadillac renovou o contrato de Sergio Pérez até o fim de 2029, anunciado antes do GP da Cidade do México.",
     "2026-10-15|rafael-camara": "A Haas contratou Rafael Câmara, da academia da Ferrari, com contrato plurianual a partir de 2027 no lugar de Esteban Ocon.",
     "2026-09-30|esteban-ocon": "Esteban Ocon confirmou que deixa a Haas no fim da temporada 2026.",
     "2026-09-29|aston-martin": "A Aston Martin renovou com Fernando Alonso e Lance Stroll para 2027. Alonso diz que o contrato dele cobre uma temporada.",
-    "2026-09|audi": "A Audi confirmou que Nico Hülkenberg e Gabriel Bortoleto têm contrato para 2027.",
-    "2026-09|isack-hadjar": "A Red Bull renovou o contrato de Isack Hadjar por um ano, até o fim de 2027.",
+    "2026-09-24|audi": "A Audi confirmou que Nico Hülkenberg e Gabriel Bortoleto têm contrato para 2027.",
+    "2026-09-23|isack-hadjar": "A Red Bull exerceu a opção para manter Isack Hadjar em 2027.",
     "2026-08-29|lando-norris": "Lando Norris assinou novo contrato com a McLaren até pelo menos o fim de 2030, com opção depois disso.",
-    "2026-08|franco-colapinto": "A Alpine exerceu a opção sobre Franco Colapinto para 2027.",
+    "2026-08-27|franco-colapinto": "A Alpine renovou o contrato de Franco Colapinto para 2027.",
     "2026-08-20|max-verstappen": "Max Verstappen estendeu o contrato com a Red Bull de 2028 até o fim de 2030.",
     "2026-08-19|carlos-sainz": "Carlos Sainz assinou uma renovação plurianual com a Williams. A duração não foi divulgada.",
-    "2026-08-18|alexander-albon": "A Williams confirmou Alexander Albon para 2027 com uma renovação de um ano.",
-    "2026-06|charles-leclerc": "Charles Leclerc renovou com a Ferrari antes do GP de Mônaco; segundo a imprensa, até o fim de 2028.",
+    "2026-08-18|alexander-albon": "A Williams confirmou Alexander Albon para 2027.",
+    "2026-06-03|charles-leclerc": "Charles Leclerc renovou com a Ferrari antes do GP de Mônaco; segundo a imprensa, até o fim de 2028.",
     "2026-12-14|ferrari": "Frédéric Vasseur renunciou ao cargo de chefe de equipe da Ferrari com efeito imediato. O CEO Benedetto Vigna comanda a equipe de forma interina até a escolha de um sucessor definitivo.",
     "2026-12-10|aston-martin": "A Aston Martin confirmou Jonathan Wheatley como chefe de equipe a partir de 1º de janeiro de 2027. Adrian Newey segue como sócio técnico.",
     "2026-08-12|cadillac": "A Cadillac nomeou Marcin Budkowski chefe de equipe no lugar de Graeme Lowdon.",
-    "2026-03|audi": "Jonathan Wheatley deixou a Audi com efeito imediato. Mattia Binotto assumiu o comando da equipe."
+    "2026-03-20|audi": "Jonathan Wheatley deixou a Audi com efeito imediato. Mattia Binotto assumiu o comando da equipe."
   },
   "salary": {
     "lewis-hamilton": {
@@ -84,7 +84,7 @@
     },
     "jack-doohan": {
       "exit": "Estreou pela Alpine na última corrida de 2024 e foi substituído por Franco Colapinto após seis corridas em 2025.",
-      "now": "Piloto reserva da Haas em 2026."
+      "now": "Piloto reserva da Haas em 2026. Em 2027, corre pelo Team SARD da Toyota na classe GT500 do Super GT, no Japão."
     },
     "logan-sargeant": {
       "exit": "A Williams o substituiu por Franco Colapinto depois do GP da Holanda de 2024.",

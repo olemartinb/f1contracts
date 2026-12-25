@@ -10,14 +10,14 @@
     "kimi-antonelli": "Campeón del mundo de 2026, título sellado en Ciudad de México. Confirmado para 2027; según la prensa, Mercedes tiene opciones más allá. Mantiene el dorsal 12 en 2027 en lugar de llevar el número 1 de campeón.",
     "fernando-alonso": "Renovado en septiembre de 2026. Alonso ha dicho que el nuevo contrato solo cubre 2027.",
     "lance-stroll": "Renovado junto a Alonso en septiembre de 2026 con lo que el equipo llamó un contrato a largo plazo. Sin fecha de fin; al menos 2027.",
-    "alexander-albon": "Renovación de un año anunciada en agosto de 2026.",
+    "alexander-albon": "Williams lo confirmó para 2027 en agosto de 2026 y habló de una renovación. Según The Race, no se firmó un contrato nuevo: el anuncio tenía que ver con cláusulas de salida de su contrato actual.",
     "carlos-sainz": "Renovación plurianual anunciada en agosto de 2026. Duración no desvelada; al menos 2028.",
     "liam-lawson": "Nuevo contrato para 2027 anunciado el 12 de noviembre de 2026.",
     "arvid-lindblad": "Sigue una segunda temporada tras su año de novato en 2026.",
     "nico-hulkenberg": "Mattia Binotto confirmó que su contrato actual cubre 2027.",
-    "gabriel-bortoleto": "Con contrato hasta al menos el final de 2027.",
+    "gabriel-bortoleto": "Audi lo ha confirmado para 2027. Él habla de un contrato de larga duración que cubre también los años siguientes, pero no hay fecha de fin pública.",
     "pierre-gasly": "La renovación firmada en 2025 llega hasta el final de 2028.",
-    "franco-colapinto": "Alpine activó su opción para 2027.",
+    "franco-colapinto": "Alpine renovó su contrato para 2027 en agosto de 2026. El equipo no indicó la duración.",
     "oliver-bearman": "Haas confirmó su nuevo contrato para 2027 antes del Gran Premio de Catar, completando la parrilla de 2027. Se informa que es un acuerdo de un año.",
     "rafael-camara": "Piloto de la academia de Ferrari y campeón de F3. Contrato plurianual desde 2027 en sustitución de Esteban Ocon; duración no desvelada. Ya corrió con Haas las cuatro últimas carreras de 2026. Llevará el dorsal 50 en 2027.",
     "sergio-perez": "Renovación plurianual hasta 2029 anunciada antes del GP de Ciudad de México de 2026.",
@@ -31,22 +31,22 @@
     "2026-11-12|racing-bulls": "Racing Bulls mantiene a Liam Lawson y Arvid Lindblad para 2027 con nuevos contratos.",
     "2026-11-03|esteban-ocon": "Haas comunicó que Esteban Ocon no volverá a correr con el equipo en 2026. Rafael Câmara, fichado para 2027, ocupa su asiento antes de lo previsto, desde el Gran Premio de São Paulo.",
     "2026-11-01|kimi-antonelli": "Kimi Antonelli se proclamó campeón del mundo de 2026 en Ciudad de México. Está confirmado en Mercedes para 2027.",
-    "2026-10|sergio-perez": "Cadillac renovó a Sergio Pérez hasta el final de 2029, anunciado antes del GP de Ciudad de México.",
+    "2026-10-28|sergio-perez": "Cadillac renovó a Sergio Pérez hasta el final de 2029, anunciado antes del GP de Ciudad de México.",
     "2026-10-15|rafael-camara": "Haas fichó a Rafael Câmara, de la academia de Ferrari, con un contrato plurianual desde 2027 en sustitución de Esteban Ocon.",
     "2026-09-30|esteban-ocon": "Esteban Ocon confirmó que deja Haas al final de la temporada 2026.",
     "2026-09-29|aston-martin": "Aston Martin renovó a Fernando Alonso y Lance Stroll para 2027. Alonso dice que su contrato cubre una temporada.",
-    "2026-09|audi": "Audi confirmó que Nico Hülkenberg y Gabriel Bortoleto tienen contrato para 2027.",
-    "2026-09|isack-hadjar": "Red Bull renovó a Isack Hadjar un año más, hasta el final de 2027.",
+    "2026-09-24|audi": "Audi confirmó que Nico Hülkenberg y Gabriel Bortoleto tienen contrato para 2027.",
+    "2026-09-23|isack-hadjar": "Red Bull ejerció su opción para mantener a Isack Hadjar en 2027.",
     "2026-08-29|lando-norris": "Lando Norris firmó un nuevo contrato con McLaren hasta al menos el final de 2030, con una opción posterior.",
-    "2026-08|franco-colapinto": "Alpine activó su opción sobre Franco Colapinto para 2027.",
+    "2026-08-27|franco-colapinto": "Alpine renovó el contrato de Franco Colapinto para 2027.",
     "2026-08-20|max-verstappen": "Max Verstappen amplió su contrato con Red Bull de 2028 hasta el final de 2030.",
     "2026-08-19|carlos-sainz": "Carlos Sainz firmó una renovación plurianual con Williams. No se desveló la duración.",
-    "2026-08-18|alexander-albon": "Williams confirmó a Alexander Albon para 2027 con una renovación de un año.",
-    "2026-06|charles-leclerc": "Charles Leclerc renovó con Ferrari antes del GP de Mónaco; según la prensa, hasta el final de 2028.",
+    "2026-08-18|alexander-albon": "Williams confirmó a Alexander Albon para 2027.",
+    "2026-06-03|charles-leclerc": "Charles Leclerc renovó con Ferrari antes del GP de Mónaco; según la prensa, hasta el final de 2028.",
     "2026-12-14|ferrari": "Frédéric Vasseur dimitió como jefe de equipo de Ferrari con efecto inmediato. El consejero delegado Benedetto Vigna dirige el equipo de forma interina hasta que se nombre un sucesor definitivo.",
     "2026-12-10|aston-martin": "Aston Martin confirmó a Jonathan Wheatley como jefe de equipo desde el 1 de enero de 2027. Adrian Newey sigue como socio técnico.",
     "2026-08-12|cadillac": "Cadillac nombró jefe de equipo a Marcin Budkowski en sustitución de Graeme Lowdon.",
-    "2026-03|audi": "Jonathan Wheatley dejó Audi con efecto inmediato. Mattia Binotto asumió la dirección del equipo."
+    "2026-03-20|audi": "Jonathan Wheatley dejó Audi con efecto inmediato. Mattia Binotto asumió la dirección del equipo."
   },
   "salary": {
     "lewis-hamilton": {
@@ -84,7 +84,7 @@
     },
     "jack-doohan": {
       "exit": "Debutó con Alpine en la última carrera de 2024 y Franco Colapinto lo sustituyó tras seis carreras en 2025.",
-      "now": "Piloto reserva de Haas en 2026."
+      "now": "Piloto reserva de Haas en 2026. En 2027 corre con el Team SARD de Toyota en la clase GT500 del Super GT japonés."
     },
     "logan-sargeant": {
       "exit": "Williams lo sustituyó por Franco Colapinto después del GP de los Países Bajos 2024.",
