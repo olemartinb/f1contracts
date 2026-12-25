@@ -2,6 +2,34 @@
   "_about": "Driver market rumours for upcoming seasons. Not facts: contract data only changes when a deal is confirmed. status: rumour (open), denied (by driver or team), cooled (overtaken by events), confirmed (became a deal; also update f1data.json). Translations in src/i18n/content/<lang>.json under \"rumours\" keyed by id.",
   "rumours": [
     {
+      "id": "antonelli-mercedes-2028",
+      "date": "2026-12-23",
+      "driver": "Kimi Antonelli",
+      "driverId": "kimi-antonelli",
+      "to": null,
+      "year": 2028,
+      "status": "rumour",
+      "text": "Reports from AutoRacer and Auto Motor und Sport say Mercedes wants to extend Antonelli's contract, possibly to 2030, with a pay rise. His current deal reportedly runs through 2027. Toto Wolff has only said that he has a contract for next year; no new deal has been announced.",
+      "sources": [
+        { "label": "TheJudge13 (Auto Motor und Sport)", "url": "https://thejudge13.com/2026/12/23/mercedes-prepare-major-kimi-antonelli-pay-rise-as-new-contract-talks-gather-pace/" },
+        { "label": "Yahoo Sports (AutoRacer)", "url": "https://sports.yahoo.com/f1/articles/contract-define-kimi-antonellis-future-173034299.html" }
+      ]
+    },
+    {
+      "id": "hulkenberg-audi-2028",
+      "date": "2026-12-14",
+      "driver": "Nico Hülkenberg",
+      "driverId": "nico-hulkenberg",
+      "to": null,
+      "year": 2028,
+      "status": "rumour",
+      "text": "Audi team principal Mattia Binotto told Sky Germany that Hülkenberg's contract could be extended again, adding that maybe it had already happened. His confirmed deal covers 2027, and Audi has not announced anything for 2028.",
+      "sources": [
+        { "label": "Yahoo Sports", "url": "https://sports.yahoo.com/f1/articles/audi-boss-mattia-binotto-drops-083029963.html" },
+        { "label": "GPFans", "url": "https://www.gpfans.com/en/f1-news/1094239/f1-audi-nico-hulkenberg-mattia-binotto-2028-decision-hint/" }
+      ]
+    },
+    {
       "id": "herta-cadillac-2028",
       "date": "2026-11-20",
       "driver": "Colton Herta",
