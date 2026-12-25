@@ -6,7 +6,7 @@ A fan site that shows when every Formula 1 driver's contract ends.
 
 - **Data:** every contract is one entry in `src/data/f1data.json`, with its end year, any option, whether the length is official or reported, a note and a source link. Contract news goes in `src/data/changes.json`.
 - **Build:** `npm run build` renders a share image per driver, pre-renders every page (drivers, teams, market, grid, salaries, team principals, reserve drivers, seasons and more) to static HTML in seven languages, and packs the result into a Cloudflare Worker. Besides the small search script, only the home page and `/grid-builder` load JavaScript. On the home page only the contract grid is hydrated; `slimData` in `vite.config.ts` lists the data fields that reach the browser, so a new field used in `Grid.tsx` or `GridBuilder.tsx` must be added there.
-- **Hosting:** the Worker (`worker/index.js`) serves the files with cache and security headers, puts the stylesheet inline in each page and redirects `f1-contracts.com` and plain `http` to `https://www.f1-contracts.com`. There is no workers.dev copy.
+- **Hosting:** the Worker (`worker/index.js`) serves the files with cache and security headers, puts the stylesheet inline in each page and redirects `f1-contracts.com` and plain `http` to `https://www.f1-contracts.com`. There is no workers.dev copy. A Vercel project also builds this repo; `vercel.json` sends its public address to the real site, so search engines see one copy.
 - **Updates:** a Claude Code scheduled task runs every morning. It checks for contract news, updates the data and translations, opens and merges a pull request when the build passes, and deploys `main`.
 
 ## Updating contracts
@@ -52,6 +52,8 @@ The About page (`/about`, texts under `about` in `src/i18n/extra-*.ts`) says who
 
 Dates: `updated` on a driver is the day the contract was last checked and is shown as "Last checked". It sits in a `<time>` tag, which `scripts/prerender.mjs` ignores when it decides whether a page has changed, so a check without changes does not give a new date in the sitemap. The date in `src/Privacy.tsx` is written by hand: change it only when the policy changes.
 
+The build prints `WARNING` lines for data that has become due (a confirmed new team principal who should have started, a season that has started or ended) and for live pages missing from the build. They do not stop the build, so read them.
+
 **On 1 January 2027** Jonathan Wheatley takes over from Adrian Newey as Aston Martin team principal: make him the principal in `principals.json` and `teamInfo.json`, and move Newey to `former` (reason `handover`, next `stays`).
 
 `npm run build` renders a social preview image for each driver and the market page into `public/og/` (`scripts/og-images.mjs`, using Playwright and the Barlow fonts in `scripts/og/`). Where Playwright isn't installed, the committed images are kept. Seasons in `f1data.json`: `nextSeason` is the season the site is about (its grid, its contracts), and `currentSeason` is the season being raced or last raced. The yearly cycle:
@@ -73,13 +75,14 @@ npm install
 npm run dev      # local dev server
 npm run build    # type-check, build, pre-render HTML, write robots.txt/sitemap.xml
 npm run preview  # build and serve with Wrangler, like production
+npm test         # after a build: crawls dist/, tests the Worker, the email alerts and the data check
 ```
 
 The build pre-renders the page into `dist/index.html` so search engines get the full content. It also adds JSON-LD (`WebPage`, `ItemList` and `FAQPage`).
 
 ## Deploying to Cloudflare
 
-The site is deployed as the Cloudflare Worker `f1contracts` (`wrangler.jsonc`). `npm run build` pre-renders the pages and packs every file in `dist/` into the Worker: the bytes in `worker/assets.generated.bin`, the index in `worker/assets.generated.js`. The build stops when the package gets close to Cloudflare's 3 MB limit. `worker/index.js` serves those files, sets cache and security headers, redirects `f1-contracts.com` to `www.f1-contracts.com` and moved pages (`MOVED`), and answers unknown paths with a 404 page in the visitor's language (`dist/404.html`, `dist/<lang>/404.html`). Packing the files into the Worker means a deploy needs only an API token, with no separate asset upload.
+The site is deployed as the Cloudflare Worker `f1contracts` (`wrangler.jsonc`). `npm run build` pre-renders the pages and packs every file in `dist/` into the Worker: the bytes in `worker/assets.generated.bin`, the index in `worker/assets.generated.js`. The build stops when the package gets close to Cloudflare's 3 MB limit. `worker/index.js` serves those files, sets cache and security headers, redirects `f1-contracts.com` to `www.f1-contracts.com` and moved pages (`MOVED`), sends old season addresses (`/out-of-contract/<past year>`, former teammate pairs) and `/<lang>/` versions of English-only pages to the current page (`elsewhere`), and answers unknown paths with a 404 page in the visitor's language (`dist/404.html`, `dist/<lang>/404.html`). Packing the files into the Worker means a deploy needs only an API token, with no separate asset upload.
 
 **Automatic deploys (optional):** In the Cloudflare dashboard, open the `f1contracts` Worker → Settings → Builds → Connect, and pick this repo. Use:
 
@@ -93,7 +96,7 @@ Every push to `main` then deploys.
 
 **Search engines:** `npm run deploy` finishes by sending the pages that changed since the live version to IndexNow, used by Bing, DuckDuckGo, Yandex and others (fallback: sitemap `lastmod` within 2 days). The key file is `public/<key>.txt`. `npm run indexnow:all` submits every page.
 
-**Manual deploy:** `npx wrangler login` (or set `CLOUDFLARE_API_TOKEN`) and then `npm run deploy`.
+**Manual deploy:** `npx wrangler login` (or set `CLOUDFLARE_API_TOKEN`) and then `npm run deploy`. It stops when `origin/main` has commits your checkout lacks, so an older build never replaces a newer one: merge `main` and run it again.
 
 ### Email alerts
 

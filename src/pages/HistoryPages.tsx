@@ -15,13 +15,15 @@ import {
   type Rumour,
   type Season,
 } from '../data/history';
-import { formatChangeDate, href, rumourText, t } from '../i18n';
+import { formatChangeDate, href, lang, rumourText, t } from '../i18n';
 import { tx } from '../i18n/extra';
 import { pastByName, pastPath } from '../data/past';
 import { DriverCard } from '../components/DriverCard';
 import { Eyebrow, H2, Page, PageTitle } from '../components/Shell';
 import { juniorsFaq, latamFaq, seasonFaq } from '../seo-extra';
+import { GuideList } from '../components/GuideLayout';
 import { Faq } from './DriverPage';
+import { TEAM_CHANGES } from './guide';
 
 const lede = 'mt-6 max-w-2xl text-lg leading-relaxed text-muted';
 const chip = 'inline-block border-2 px-3 py-2 font-cond text-lg font-extrabold italic';
@@ -186,6 +188,12 @@ export function SeasonsIndex() {
           </a>
         ))}
       </div>
+      {lang() === 'en' && (
+        <>
+          <H2>Read more</H2>
+          <GuideList guides={[TEAM_CHANGES]} />
+        </>
+      )}
     </Page>
   );
 }

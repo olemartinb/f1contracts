@@ -109,6 +109,8 @@ for (const page of all) {
 await writeFile(path.join(dist, 'page-hashes.json'), JSON.stringify(hashes));
 await writeFile(path.join(root, '.indexnow-urls.json'), JSON.stringify({ compared: Boolean(live), urls: changed }));
 if (live) console.log(`${changed.length} page(s) changed since the live version`);
+const gone = Object.keys(live ?? {}).filter((u) => !Object.hasOwn(hashes, u));
+if (gone.length) console.warn(`WARNING: ${gone.length} live page(s) are missing from this build; if that is intended, redirect them in worker/index.js (MOVED):\n  ${gone.slice(0, 20).join('\n  ')}`);
 
 const prefixed = (code, p) => (code === 'en' ? p : `/${code}${p === '/' ? '' : p}`);
 const seen = new Set();
@@ -122,6 +124,8 @@ for (const page of all) {
         `<link rel="alternate" hreflang="x-default" href="${esc(siteUrl + page.path)}" />`,
       ]
     : [];
+  // Structured data gets the same date as the sitemap.
+  for (const block of page.jsonLd) if (['Article', 'WebPage'].includes(block['@type'])) block.dateModified = page.lastmod;
   const head = [
     `<title>${esc(page.title)}</title>`,
     `<meta name="description" content="${esc(page.description)}" />`,
@@ -145,8 +149,8 @@ for (const page of all) {
       /<html lang="[^"]*">/,
       `<html lang="${htmlLang(page.lang)}" data-lang="${page.lang}"${page.hydrate ? ` data-app="${page.hydrate}"` : ''}>`,
     )
-    .replace('<!--seo-head-->', head.join('\n    '))
-    .replace('<!--app-html-->', page.html);
+    .replace('<!--seo-head-->', () => head.join('\n    '))
+    .replace('<!--app-html-->', () => page.html);
   if (!page.hydrate) out = out.replace(appScript, '');
   const file = page.url === '/' ? path.join(dist, 'index.html') : path.join(dist, page.url, 'index.html');
   await mkdir(path.dirname(file), { recursive: true });
@@ -159,7 +163,7 @@ for (const nf of [...notFoundPages(), ...alertPages()]) {
     .replace(/<html lang="[^"]*">/, `<html lang="${htmlLang(nf.lang)}" data-lang="${nf.lang}">`)
     .replace(/<meta name="robots"[^>]*>\s*/, '')
     .replace('<!--seo-head-->', [`<title>${esc(nf.title)}</title>`, '<meta name="robots" content="noindex" />', ...shared].join('\n    '))
-    .replace('<!--app-html-->', nf.html)
+    .replace('<!--app-html-->', () => nf.html)
     .replace(appScript, '');
   const file = nf.url.endsWith('.html') ? path.join(dist, nf.url) : path.join(dist, nf.url, 'index.html');
   await mkdir(path.dirname(file), { recursive: true });

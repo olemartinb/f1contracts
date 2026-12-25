@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ArrowUpRight, ChevronDown, Search, X } from 'lucide-react';
-import { data, driverPath, driverUpdated, getTeam, gridDrivers, lastName, type Driver } from '../data';
+import { data, driverPath, driverUpdated, getTeam, gridDrivers, lastName, plain, type Driver } from '../data';
 import { formatShortDate, href, noteOf, t } from '../i18n';
 import { cellsFor, YEARS, type Cell } from './cells';
 import { textColor } from '../color';
@@ -23,7 +23,7 @@ function sortDrivers(list: Driver[], mode: SortMode) {
       Number(!!b.optionYear) - Number(!!a.optionYear) ||
       Number(a.basis === 'reported') - Number(b.basis === 'reported') ||
       teamOrder.get(a.team)! - teamOrder.get(b.team)! ||
-      lastName(a.name).localeCompare(lastName(b.name))
+      lastName(a.name).localeCompare(lastName(b.name), 'en')
     );
   });
 }
@@ -223,12 +223,12 @@ export function Grid() {
   };
 
   const rows = useMemo(() => {
-    const q = query.trim().toLowerCase();
+    const q = plain(query.trim());
     return sortDrivers(
       gridDrivers.filter(
         (d) =>
           (team === 'all' || d.team === team) &&
-          (!q || d.name.toLowerCase().includes(q) || getTeam(d.team).name.toLowerCase().includes(q)),
+          (!q || plain(d.name).includes(q) || plain(getTeam(d.team).name).includes(q)),
       ),
       mode,
     );

@@ -1,4 +1,5 @@
 // French translations for the season archive, team facts, juniors, Latin America, rumours and grid builder pages.
+import { yearSpan } from './years';
 import type { ExtraDict } from './extra-en';
 
 /** "de Max" but "d'Oscar": French elides before a vowel. */
@@ -121,7 +122,7 @@ const extra: ExtraDict = {
   },
   past: {
     eyebrow: 'Ancien pilote de F1',
-    h1b: (first, last) => `carrière en F1 ${first}–${last}`,
+    h1b: (first, last) => `carrière en F1 ${yearSpan(first, last)}`,
     lede: (name, last, team, y) => `${name} a couru pour la dernière fois en Formule 1 en ${last}, chez ${team}, et n'est pas sur la grille ${y}.`,
     nationality: 'Nationalité',
     seasons: 'En F1',
@@ -398,14 +399,14 @@ const extra: ExtraDict = {
     rumoursDesc: (y, names) => `Les dernières rumeurs du marché des pilotes de F1 pour ${y} : ${names}. Chaque rumeur avec ses sources et son statut, démentie ou confirmée.`,
     builderTitle: (y) => `Composez votre grille de F1 ${y} : pronostiquez chaque baquet`,
     builderDesc: (y) => `Faites votre pronostic pour la grille de Formule 1 ${y} : placez chaque pilote dans un baquet.`,
-    pastTitle: (name, first, last) => `${name} : carrière F1 ${first}–${last}, contrat et après`,
-    pastDesc: (name, first, last, teams, exit) => `${name} a couru en Formule 1 de ${first} à ${last} pour ${teams}. ${exit}`,
+    pastTitle: (name, first, last) => `${name} : carrière F1 ${yearSpan(first, last)}, contrat et après`,
+    pastDesc: (name, first, last, teams, exit) => `${name} a couru en Formule 1 ${first === last ? `en ${first}` : `de ${first} à ${last}`} pour ${teams}. ${exit}`,
     formerTitle: (first) => `Anciens pilotes de F1 depuis ${first} : que font-ils aujourd'hui ?`,
     formerDesc: (n, first, names) => `${n} pilotes qui ont couru en F1 depuis ${first} et ont quitté la grille, dont ${names} : carrières, départs et ce qu'ils font aujourd'hui.`,
     salariesTitle: (y) => `Salaires des pilotes de F1 ${y} : combien gagne chacun`,
     salariesTitleAhead: (n, y) => `Salaires des pilotes de F1 ${n} (chiffres ${y})`,
     salariesDesc: (y, top) => `Les salaires de base de tous les pilotes de F1 en ${y}, du plus élevé au plus bas : ${top}. Avec sources, fin de contrat et ce qui n'est pas inclus.`,
-    principalsTitle: (y) => `Directeurs d'écurie F1 ${y} : qui dirige chaque écurie et leurs contrats`,
+    principalsTitle: (y) => `Directeurs d'écurie F1 ${y} : noms et contrats`,
     principalsDesc: (y, n, names) => `Les ${n} directeurs d'écurie de F1 en ${y} et la durée de leurs contrats : ${names}. Avec sources.`,
     principalTitleEnd: (name, team, end) => `Contrat ${deN(name)} : directeur ${deN(team)} jusqu'en ${end}`,
     principalTitle: (name, team) => `Contrat ${deN(name)}, directeur ${deN(team)}`,

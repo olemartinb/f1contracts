@@ -21,7 +21,7 @@ const lastYear = (p: PastDriver) => Math.max(...p.career.map((s) => s.to));
 /** Most recent first; anyone who has since returned to f1data.json is left out. */
 export const pastDrivers: PastDriver[] = (pastJson.drivers as PastDriver[])
   .filter((p) => !onGrid.has(p.name))
-  .sort((a, b) => lastYear(b) - lastYear(a) || a.name.localeCompare(b.name));
+  .sort((a, b) => lastYear(b) - lastYear(a) || a.name.localeCompare(b.name, 'en'));
 export const pastUpdated: string = pastJson.updated;
 
 export const pastPath = (p: PastDriver) => `/drivers/${p.id}`;

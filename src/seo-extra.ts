@@ -33,7 +33,7 @@ import { tx } from './i18n/extra';
 import { OWNER } from './config';
 import { GUIDES_INDEX, type Guide } from './pages/guide';
 import type { FaqItem } from './faq';
-import { clip, crumbsLd, faqLd, ownerLd, reserveFaq, titled, type PageMeta } from './seo';
+import { clip, countryLd, crumbsLd, faqLd, ownerLd, reserveFaq, titled, type PageMeta } from './seo';
 
 export function seasonFaq(s: Season): FaqItem[] {
   const tr = t();
@@ -202,6 +202,14 @@ export function pastMeta(site: string, p: PastDriver): PageMeta {
         { name: x.crumbs.former, path: '/drivers/former' },
         { name: p.name, path: pastPath(p) },
       ]),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: p.name,
+        jobTitle: 'Former Formula 1 driver',
+        nationality: countryLd(p.nationality),
+        url: `${site}${href(pastPath(p))}`,
+      },
       faqLd(pastFaq(p)),
     ],
   };
@@ -356,7 +364,14 @@ export function formerPrincipalMeta(site: string, p: FormerPrincipal): PageMeta 
         { name: x.crumbs.principals, path: '/team-principals' },
         { name: p.name, path: principalPath(p) },
       ]),
-      { '@context': 'https://schema.org', '@type': 'Person', name: p.name, jobTitle: 'Former Formula 1 team principal' },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Person',
+        name: p.name,
+        jobTitle: 'Former Formula 1 team principal',
+        nationality: countryLd(p.nationality),
+        url: `${site}${href(principalPath(p))}`,
+      },
       faqLd(formerBossFaq(p)),
     ],
   };
@@ -442,6 +457,8 @@ export function principalMeta(site: string, p: Principal): PageMeta {
         '@type': 'Person',
         name: p.name,
         jobTitle: 'Formula 1 team principal',
+        nationality: countryLd(p.nationality),
+        url: `${site}${href(principalPath(p))}`,
         worksFor: { '@type': 'SportsTeam', name: team, sport: 'Formula 1' },
       },
       faqLd(bossFaq(p)),

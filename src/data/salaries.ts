@@ -17,7 +17,7 @@ export const forbes = salariesJson.forbes;
 export const salaries: Salary[] = salariesJson.drivers
   .filter((s) => driverById.has(s.id))
   .map((s) => ({ driver: driverById.get(s.id)!, min: s.min, max: 'max' in s ? (s as { max?: number }).max : undefined }))
-  .sort((a, b) => b.min - a.min || a.driver.name.localeCompare(b.driver.name));
+  .sort((a, b) => b.min - a.min || a.driver.name.localeCompare(b.driver.name, 'en'));
 
 export const salaryOfDriver = (id: string) => salaries.find((s) => s.driver.id === id);
 /** Sum of the reported figures (lower end of any range), in millions. */

@@ -5,7 +5,7 @@ import { homeFaq, whenEnds, type FaqItem } from './faq';
 import { currentDriver, nextSeasonChanges, teamInfo } from './data/history';
 import { reserveOf } from './data/reserves';
 import { principalOfTeam } from './data/principals';
-import { pastByName, pastPath } from './data/past';
+import { countryName, pastByName, pastPath } from './data/past';
 import { tx } from './i18n/extra';
 import { salaryOfDriver, salarySeason, salarySource } from './data/salaries';
 import { salaryMoney } from './money';
@@ -221,6 +221,8 @@ export function oocFaq(y: number): FaqItem[] {
 
 // ---------- Structured data ----------
 
+export const countryLd = (code: string) => ({ '@type': 'Country', name: countryName(code, 'en') });
+
 export const faqLd = (items: FaqItem[]) => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
@@ -295,6 +297,7 @@ export function driverMeta(site: string, d: Driver): PageMeta {
         '@type': 'Person',
         name: d.name,
         jobTitle: 'Formula 1 driver',
+        nationality: countryLd(d.nationality),
         url: `${site}${href(driverPath(d))}`,
         memberOf: { '@type': 'SportsTeam', name: team.name, sport: 'Formula 1', url: `${site}${href(teamPath(team))}` },
       },
@@ -450,7 +453,7 @@ export function privacyMeta(): PageMeta {
   return {
     path: '/privacy',
     title: 'Privacy | F1 Contracts',
-    description: 'How F1 Contracts handles analytics, ads and cookies.',
+    description: 'How F1 Contracts handles your data: anonymous visitor statistics, Google ads and cookies, the email alerts, and how to have your address deleted.',
     lastmod: data.updated,
     priority: '0.2',
     jsonLd: [],

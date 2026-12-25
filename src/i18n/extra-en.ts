@@ -1,5 +1,7 @@
 // Text for the season archive, team facts, junior drivers and Latin America pages.
 // One object per language in src/i18n/extra.ts; this English one defines the shape.
+import { yearSpan } from './years';
+
 const en = {
   nav: {
     seasons: 'Past seasons',
@@ -141,7 +143,7 @@ const en = {
   },
   past: {
     eyebrow: 'Former F1 driver',
-    h1b: (first: number, last: number) => `F1 career ${first}–${last}`,
+    h1b: (first: number, last: number) => `F1 career ${yearSpan(first, last)}`,
     lede: (name: string, last: number, team: string, y: number) =>
       `${name} last raced in Formula 1 in ${last}, with ${team}, and is not on the ${y} grid.`,
     nationality: 'Nationality',
@@ -441,9 +443,9 @@ const en = {
     rumoursDesc: (y: number, names: string) => `The latest F1 driver market rumours for ${y}: ${names}. Each rumour with its sources and whether it was denied or confirmed.`,
     builderTitle: (y: number) => `Build Your ${y} F1 Grid: Predict Every Seat`,
     builderDesc: (y: number) => `Make your own ${y} Formula 1 grid prediction: put every driver in a seat for next season.`,
-    pastTitle: (name: string, first: number, last: number) => `${name}: F1 Career ${first}–${last}, Contract and Life After`,
+    pastTitle: (name: string, first: number, last: number) => `${name}: F1 Career ${yearSpan(first, last)}, Contract and Life After`,
     pastDesc: (name: string, first: number, last: number, teams: string, exit: string) =>
-      `${name} raced in Formula 1 from ${first} to ${last} for ${teams}. ${exit}`,
+      `${name} raced in Formula 1 ${first === last ? `in ${first}` : `from ${first} to ${last}`} for ${teams}. ${exit}`,
     formerTitle: (first: number) => `Former F1 Drivers Since ${first}: Where Are They Now?`,
     formerDesc: (n: number, first: number, names: string) =>
       `${n} drivers who raced in F1 since ${first} and left the grid, including ${names}: careers, exits and what they do now.`,

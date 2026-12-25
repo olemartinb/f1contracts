@@ -1,4 +1,5 @@
 // German translations for the season archive, team facts, juniors, Latin America, rumours and grid builder pages.
+import { yearSpan } from './years';
 import type { ExtraDict } from './extra-en';
 
 const extra: ExtraDict = {
@@ -118,7 +119,7 @@ const extra: ExtraDict = {
   },
   past: {
     eyebrow: 'Ehemaliger F1-Fahrer',
-    h1b: (first, last) => `F1-Karriere ${first}–${last}`,
+    h1b: (first, last) => `F1-Karriere ${yearSpan(first, last)}`,
     lede: (name, last, team, y) => `${name} fuhr zuletzt ${last} in der Formel 1, für ${team}, und steht nicht im Startfeld ${y}.`,
     nationality: 'Nationalität',
     seasons: 'In der F1',
@@ -395,8 +396,8 @@ const extra: ExtraDict = {
     rumoursDesc: (y, names) => `Die neuesten Gerüchte vom Formel-1-Fahrermarkt für ${y}: ${names}. Jedes Gerücht mit Quellen und ob es dementiert oder bestätigt wurde.`,
     builderTitle: (y) => `Bau dein Formel-1-Startfeld ${y}: Tipp für jedes Cockpit`,
     builderDesc: (y) => `Erstelle deinen Tipp für das Formel-1-Feld ${y}: Setz jeden Fahrer in ein Cockpit.`,
-    pastTitle: (name, first, last) => `${name}: F1-Karriere ${first}–${last}, Vertrag und heute`,
-    pastDesc: (name, first, last, teams, exit) => `${name} fuhr von ${first} bis ${last} in der Formel 1 für ${teams}. ${exit}`,
+    pastTitle: (name, first, last) => `${name}: F1-Karriere ${yearSpan(first, last)}, Vertrag und heute`,
+    pastDesc: (name, first, last, teams, exit) => `${name} fuhr ${first === last ? first : `von ${first} bis ${last}`} in der Formel 1 für ${teams}. ${exit}`,
     formerTitle: (first) => `Ehemalige F1-Fahrer seit ${first}: Was machen sie heute?`,
     formerDesc: (n, first, names) => `${n} Fahrer, die seit ${first} in der F1 gefahren sind und das Startfeld verlassen haben, darunter ${names}: Karrieren, Abschiede und was sie heute machen.`,
     salariesTitle: (y) => `F1-Gehälter ${y}: Was jeder Fahrer verdient`,
