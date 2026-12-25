@@ -186,7 +186,7 @@ export function TeamsIndex() {
 
 export function DriversIndex() {
   const tr = t();
-  const sorted = [...gridDrivers].sort((a, b) => lastName(a.name).localeCompare(lastName(b.name)));
+  const sorted = [...gridDrivers].sort((a, b) => lastName(a.name).localeCompare(lastName(b.name), 'en'));
   return (
     <Page more crumbs={[{ name: tr.crumbs.home, href: '/' }, { name: tr.crumbs.drivers, href: '/drivers' }]}>
       <Eyebrow>{tr.driversIndex.eyebrow(gridDrivers.length)}</Eyebrow>

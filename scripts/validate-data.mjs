@@ -4,18 +4,23 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
-const dir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'src', 'data');
+// Another data folder can be given as an argument (tests/validate.test.mjs).
+const dir = process.argv[2] ?? path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', 'src', 'data');
 const load = async (f) => JSON.parse(await readFile(path.join(dir, f), 'utf8'));
-const [f1, changes, teamInfo, principals, reserves, juniors, rumours, salaries, careers, past] = await Promise.all(
-  ['f1data', 'changes', 'teamInfo', 'principals', 'reserves', 'juniors', 'rumours', 'salaries', 'careers', 'pastDrivers'].map((n) =>
+const [f1, changes, teamInfo, principals, reserves, juniors, rumours, salaries, careers, past, seasons] = await Promise.all(
+  ['f1data', 'changes', 'teamInfo', 'principals', 'reserves', 'juniors', 'rumours', 'salaries', 'careers', 'pastDrivers', 'seasons'].map((n) =>
     load(`${n}.json`),
   ),
 );
 
 const errors = [];
 const err = (file, msg) => errors.push(`${file}: ${msg}`);
-const DAY = /^\d{4}-\d{2}-\d{2}$/;
-const MONTH = /^\d{4}-\d{2}(-\d{2})?$/;
+const warnings = [];
+// Real calendar dates only: 2026-02-30 and 2026-13 would be shown as another day or as "Invalid Date".
+const realDate = (s) => new Date(`${s}T12:00:00Z`).toJSON()?.slice(0, 10) === s;
+const DAY = { test: (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) && realDate(s) };
+const MONTH = { test: (s) => DAY.test(s) || (/^\d{4}-\d{2}$/.test(s) && realDate(`${s}-01`)) };
+const now = process.env.TODAY ?? new Date().toISOString().slice(0, 10);
 const isUrl = (u) => typeof u === 'string' && /^https:\/\/[^\s]+$/.test(u);
 const checkSource = (file, where, s) => {
   if (!s || !s.label || !isUrl(s.url)) err(file, `${where}: source needs a label and an https url`);
@@ -34,8 +39,19 @@ if (!(f1.currentSeason <= f1.nextSeason)) err('f1data.json', 'currentSeason must
 for (const d of f1.drivers) {
   if (!teamIds.has(d.team)) err('f1data.json', `${d.id}: unknown team ${d.team}`);
   if (!Number.isInteger(d.contractEnd)) err('f1data.json', `${d.id}: contractEnd must be a year`);
+  else if (d.status !== 'leaving' && d.contractEnd < f1.nextSeason) err('f1data.json', `${d.id}: contractEnd ${d.contractEnd} is before the ${f1.nextSeason} season`);
+  if (d.optionYear !== undefined && !(d.optionYear > d.contractEnd)) err('f1data.json', `${d.id}: optionYear must be after contractEnd`);
+  if (!['signed', 'unsigned', 'leaving'].includes(d.status)) err('f1data.json', `${d.id}: unknown status ${d.status}`);
+  if (!['official', 'reported'].includes(d.basis)) err('f1data.json', `${d.id}: unknown basis ${d.basis}`);
   if (d.updated && !DAY.test(d.updated)) err('f1data.json', `${d.id}: "updated" must be YYYY-MM-DD`);
   checkSource('f1data.json', d.id, d.source);
+}
+
+const grid = f1.drivers.filter((d) => d.status !== 'leaving');
+for (const n of dupes(grid.map((d) => d.number).filter(Boolean))) err('f1data.json', `two drivers have number ${n}`);
+for (const id of teamIds) {
+  const n = grid.filter((d) => d.team === id).length;
+  if (n > 2) err('f1data.json', `${id} has ${n} drivers; mark the one who goes as "leaving"`);
 }
 
 // Contract changes: the key "date|driver-or-team" must point at a real page
@@ -47,6 +63,8 @@ for (const c of changes.entries) {
   if (!c.driver && !c.team) err('changes.json', `${where}: needs a driver or a team`);
   checkSource('changes.json', where, c.source);
 }
+// Translations and alert emails are looked up by this key, so a second change with the same one would show the wrong text.
+for (const k of dupes(changes.entries.map((c) => `${c.date}|${c.driver ?? c.team ?? ''}`))) err('changes.json', `two changes for ${k}: merge them`);
 // Month-only dates sit anywhere within their month.
 const dates = changes.entries.map((c) => c.date.slice(0, 7));
 if (dates.some((d, i) => i > 0 && d > dates[i - 1])) err('changes.json', 'entries must be newest first');
@@ -92,6 +110,15 @@ for (const r of rumours.rumours) {
 }
 for (const p of past.drivers) for (const s of p.sources ?? []) checkSource('pastDrivers.json', p.id, s);
 
+// Things that become due as time passes. Warnings, so they never stop an unrelated deploy.
+for (const p of principals.principals)
+  if (p.successor?.confirmed && now >= `${p.successor.season}-01-01`)
+    warnings.push(`principals.json: ${p.successor.name} should have taken over from ${p.name} (${p.team}); check it, then update principals.json and teamInfo.json`);
+if (f1.currentSeason < f1.nextSeason && now >= `${f1.nextSeason}-03-15`) warnings.push(`f1data.json: the ${f1.nextSeason} season has started; set currentSeason to ${f1.nextSeason} (README, "Season start")`);
+if (f1.currentSeason === f1.nextSeason && now >= `${f1.nextSeason}-12-15`) warnings.push(`f1data.json: the ${f1.nextSeason} season is over; archive it and move nextSeason forward (README, "Season end")`);
+if (!seasons[f1.nextSeason - 1]) err('seasons.json', `missing the ${f1.nextSeason - 1} season, which ${f1.nextSeason} is compared with`);
+
+for (const w of warnings) console.warn(`WARNING ${w}`);
 if (errors.length) {
   console.error(`Data check failed (${errors.length}):\n  ${errors.join('\n  ')}`);
   process.exit(1);

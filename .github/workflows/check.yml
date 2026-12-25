@@ -1,5 +1,5 @@
 # Independent check for every pull request (including the daily auto-update) and every push to main:
-# data validation, type check, lint and a full build with no missing translations.
+# data validation, type check, lint a full build with no missing translations, and tests of the built site, the Worker and the data check.
 name: Check
 on:
   pull_request:
@@ -20,3 +20,4 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run build
+      - run: npm test

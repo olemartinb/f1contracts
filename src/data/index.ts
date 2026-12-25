@@ -62,6 +62,8 @@ export const leavingDrivers = data.drivers.filter((d) => d.status === 'leaving')
 
 
 export const lastName = (name: string) => name.split(' ').slice(-1)[0];
+/** Lower case without accents, so a search for "perez" finds Pérez. */
+export const plain = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
 export const driverById = new Map(data.drivers.map((d) => [d.id, d]));
 
