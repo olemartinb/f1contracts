@@ -53,6 +53,8 @@ const en = {
   closeDetails: (name: string) => `Close details for ${name}`,
   fullPage: 'Full contract page →',
   updatedOn: (date: string) => `Updated ${date}`,
+  /** For contract dates: set at every review, also when nothing changed. */
+  checkedOn: (date: string) => `Last checked ${date}`,
   advertisement: 'Advertisement',
 
   nav: { grid: 'Grid', market: 'Market', teams: 'Teams', changes: 'Changes', faq: 'FAQ' },
@@ -120,7 +122,7 @@ const en = {
       `Each box shows the seasons a driver is signed for, from ${y} on. Teams often keep contract length private, so “Reported” means the end year comes from media reports.`,
     marketEyebrow: 'Next silly season',
     marketTitle: (n: number, y: number) => `${n} drivers out of contract after ${y}`,
-    marketLede: (y: number) => `These deals end with the ${y} season, which makes the ${y + 1} driver market one of the biggest in years.`,
+    marketLede: (y: number) => `These deals end with the ${y} season. Some include options that could keep the driver where he is.`,
     marketLink: (y: number) => `See the full ${y} driver market →`,
     leavingAfter: (y: number) => `Leaving after ${y}`,
     latestEyebrow: 'Contract news',
@@ -150,8 +152,6 @@ const en = {
     rookiesJoin: (names: string, count: number) => `${names} ${count === 1 ? 'joins' : 'join'} the grid as ${count === 1 ? 'a rookie' : 'rookies'}.`,
     noLeaving: (y: number) => `No driver has confirmed an exit after the ${y} season.`,
     whenEndsQ: (name: string) => `When does ${name}'s contract end?`,
-    whenEndsA: (name: string, team: string, phrase: string) => `${name} is under contract with ${team} ${phrase}.`,
-    reportedNote: 'The exact length has not been officially confirmed, so this is based on media reports.',
     longestQ: 'Who has the longest contract in F1?',
     longestA: (names: string, count: number, y: number) =>
       `${names} ${count === 1 ? 'is' : 'are'} signed until the end of ${y}, the longest deals on the grid.`,
@@ -160,14 +160,6 @@ const en = {
       'Each entry links to its source: team announcements where they exist, otherwise reporting from major F1 outlets. Teams often do not publish contract lengths, so entries marked "reported" are the best public information, not confirmed terms. This site is not affiliated with Formula 1 or any team.',
     isLeavingQ: (name: string, team: string) => `Is ${name} leaving ${team}?`,
     yes: 'Yes.',
-    officialQ: (name: string) => `Is ${name}'s contract length official?`,
-    officialYes: (team: string, last: string) => `Yes. The end year has been confirmed by ${team} or by ${last}.`,
-    officialNo: (team: string, src: string) =>
-      `No. ${team} has not published the length, so the end year comes from media reporting (${src}).`,
-    teammateQ: (name: string, y: number) => `Who is ${name}'s teammate in ${y}?`,
-    contractIn: (name: string, short: string) => `${name} (contract ${short})`,
-    numberQ: (name: string) => `What is ${name}'s race number?`,
-    numberA: (name: string, n: number, y: number) => `${name} raced with number ${n} in ${y}.`,
     whoDrivesQ: (team: string, y: number) => `Who drives for ${team} in ${y}?`,
     teamEndsQ: (name: string, team: string) => `When does ${name}'s ${team} contract end?`,
     teamEndsA: (name: string, phrase: string, reported: boolean) =>
@@ -185,15 +177,13 @@ const en = {
     gridRookiesNone: (y: number) => `No rookie has been confirmed for ${y} yet.`,
     newTeamsQ: (y: number) => `Are there new F1 teams in ${y}?`,
     newTeamsA: (y: number, n: number) => `No new team has been confirmed for ${y}. The grid stays at ${n} teams, the same as in 2026, when Cadillac joined as the 11th team and Audi took over Sauber.`,
-    careerQ: (name: string) => `Which F1 teams has ${name} driven for?`,
-    careerA: (name: string, list: string) => `${name} has raced in F1 for ${list}.`,
-    careerNone: (name: string, team: string, y: number) => `${name}'s F1 debut comes with ${team} in ${y}.`,
   },
 
   driver: {
     contract: 'contract',
     leaves: (name: string, team: string, y: number) => `${name} leaves ${team} after the ${y} season.`,
     underContract: (name: string, team: string, phrase: string) => `${name} is under contract with ${team} ${phrase}.`,
+    accordingToReports: 'according to media reports',
     factTeam: 'Team',
     factNumber: (y: number) => `Number (${y})`,
     factOption: 'Option',

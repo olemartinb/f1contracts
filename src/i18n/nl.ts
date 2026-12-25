@@ -54,6 +54,8 @@ const nl: Dict = {
   closeDetails: (name: string) => `Details van ${name} sluiten`,
   fullPage: 'Volledige contractpagina →',
   updatedOn: (date: string) => `Bijgewerkt op ${date}`,
+  /** For contract dates: set at every review, also when nothing changed. */
+  checkedOn: (date: string) => `Laatst gecontroleerd op ${date}`,
   advertisement: 'Advertentie',
 
   nav: { grid: 'Grid', market: 'Rijdersmarkt', teams: 'Teams', changes: 'Nieuws', faq: 'FAQ' },
@@ -121,7 +123,7 @@ const nl: Dict = {
       `Elk vak toont de seizoenen waarvoor een coureur vanaf ${y} onder contract staat. Teams houden de looptijd vaak geheim; ‘Volgens media’ betekent dat het eindjaar uit mediaberichten komt.`,
     marketEyebrow: 'De volgende rijdersmarkt',
     marketTitle: (n: number, y: number) => `${n} coureurs zonder contract na ${y}`,
-    marketLede: (y: number) => `Deze contracten lopen af na het seizoen ${y}, waardoor de rijdersmarkt van ${y + 1} een van de grootste in jaren wordt.`,
+    marketLede: (y: number) => `Deze contracten lopen eind ${y} af. Sommige bevatten een optie op verlenging.`,
     marketLink: (y: number) => `Bekijk de hele rijdersmarkt van ${y} →`,
     leavingAfter: (y: number) => `Vertrekken na ${y}`,
     latestEyebrow: 'Contractnieuws',
@@ -151,8 +153,6 @@ const nl: Dict = {
     rookiesJoin: (names: string, count: number) => `${names} ${count === 1 ? 'komt als rookie op de grid' : 'komen als rookies op de grid'}.`,
     noLeaving: (y: number) => `Geen enkele coureur heeft een vertrek na het seizoen ${y} bevestigd.`,
     whenEndsQ: (name: string) => `Wanneer loopt het contract van ${name} af?`,
-    whenEndsA: (name: string, team: string, phrase: string) => `${name} staat onder contract bij ${team} ${phrase}.`,
-    reportedNote: 'De exacte looptijd is niet officieel bevestigd en is gebaseerd op mediaberichten.',
     longestQ: 'Wie heeft het langste contract in de F1?',
     longestA: (names: string, count: number, y: number) =>
       `${names} ${count === 1 ? 'staat' : 'staan'} onder contract tot het einde van ${y}, de langste contracten op de grid.`,
@@ -161,13 +161,6 @@ const nl: Dict = {
       'Elk gegeven linkt naar de bron: aankondigingen van teams waar die er zijn, anders berichten van grote F1-media. Teams maken de looptijd vaak niet bekend, dus gegevens met ‘volgens media’ zijn de beste openbare informatie, geen bevestigde feiten. Deze site is niet verbonden aan de Formule 1 of een team.',
     isLeavingQ: (name: string, team: string) => `Vertrekt ${name} bij ${team}?`,
     yes: 'Ja.',
-    officialQ: (name: string) => `Is de looptijd van het contract van ${name} officieel?`,
-    officialYes: (team: string, last: string) => `Ja. Het eindjaar is bevestigd door ${team} of door ${last} zelf.`,
-    officialNo: (team: string, src: string) => `Nee. ${team} heeft de looptijd niet bekendgemaakt, dus het eindjaar komt uit mediaberichten (${src}).`,
-    teammateQ: (name: string, y: number) => `Wie is in ${y} de teamgenoot van ${name}?`,
-    contractIn: (name: string, short: string) => `${name} (contract ${short})`,
-    numberQ: (name: string) => `Met welk nummer rijdt ${name}?`,
-    numberA: (name: string, n: number, y: number) => `${name} reed in ${y} met nummer ${n}.`,
     whoDrivesQ: (team: string, y: number) => `Wie rijdt er in ${y} voor ${team}?`,
     teamEndsQ: (name: string, team: string) => `Wanneer loopt het contract van ${name} bij ${team} af?`,
     teamEndsA: (name: string, phrase: string, reported: boolean) =>
@@ -185,15 +178,13 @@ const nl: Dict = {
     gridRookiesNone: (y: number) => `Er is nog geen rookie bevestigd voor ${y}.`,
     newTeamsQ: (y: number) => `Komen er in ${y} nieuwe teams in de Formule 1?`,
     newTeamsA: (y: number, n: number) => `Voor ${y} is geen nieuw team bevestigd. Het veld blijft op ${n} teams, net als in 2026, toen Cadillac als 11e team instapte en Audi Sauber overnam.`,
-    careerQ: (name: string) => `Voor welke F1-teams heeft ${name} gereden?`,
-    careerA: (name: string, list: string) => `${name} heeft in de F1 gereden voor ${list}.`,
-    careerNone: (name: string, team: string, y: number) => `${name} maakt in ${y} het F1-debuut bij ${team}.`,
   },
 
   driver: {
     contract: 'contract',
     leaves: (name: string, team: string, y: number) => `${name} verlaat ${team} na het seizoen ${y}.`,
     underContract: (name: string, team: string, phrase: string) => `${name} staat onder contract bij ${team} ${phrase}.`,
+    accordingToReports: 'volgens de media',
     factTeam: 'Team',
     factNumber: (y: number) => `Nummer (${y})`,
     factOption: 'Optie',

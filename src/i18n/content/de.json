@@ -4,9 +4,9 @@
     "isack-hadjar": "Red Bull zog im September 2026 die Option für 2027. Teamchef Laurent Mekies bezeichnete den zugrunde liegenden Vertrag als sehr langfristig, nannte aber kein Enddatum.",
     "lando-norris": "Weltmeister 2025. Unterschrieb im August 2026 bis mindestens Ende 2030, mit einer mehrjährigen Option darüber hinaus. Kehrt 2027 zur Startnummer 4 zurück.",
     "oscar-piastri": "Mehrjährige Verlängerung im März 2025. McLaren nannte kein Enddatum; Berichten zufolge mindestens bis 2028.",
-    "charles-leclerc": "Vor dem Großen Preis von Monaco 2026 verlängert. Ferrari nannte keine Laufzeit; Sky Sports berichtet von Ende 2028.",
+    "charles-leclerc": "Vor dem Großen Preis von Monaco 2026 verlängert. Ferrari nannte keine Laufzeit; Sky Sports berichtet von Ende 2028, The Race geht von einer Laufzeit über 2030 hinaus aus.",
     "lewis-hamilton": "Ferrari hat die Laufzeit nie bestätigt. Berichten zufolge bis 2027, mit einer Option für 2028, die nur Hamilton ziehen kann.",
-    "george-russell": "Eins-plus-eins-Vertrag aus dem Jahr 2025. Toto Wolff hat ihn für 2027 bestätigt.",
+    "george-russell": "Unterschrieb 2025 laut Berichten einen 1+1-Vertrag; Mercedes hat die Laufzeit nicht veröffentlicht. Toto Wolff hat ihn für 2027 bestätigt.",
     "kimi-antonelli": "Weltmeister 2026, Titel in Mexiko-Stadt gesichert. Für 2027 bestätigt; laut Berichten hält Mercedes Optionen darüber hinaus. Behält 2027 die Startnummer 12, statt mit der Nummer 1 des Weltmeisters zu fahren.",
     "fernando-alonso": "Im September 2026 verlängert. Alonso sagt, der neue Vertrag gilt nur für 2027.",
     "lance-stroll": "Im September 2026 zusammen mit Alonso verlängert, laut Team langfristig. Kein Enddatum genannt; mindestens 2027.",
@@ -51,7 +51,7 @@
   "salary": {
     "lewis-hamilton": {
       "q": "Muss Lewis Hamilton 2027 auf Gehalt verzichten?",
-      "a": "Im Dezember 2026 berichteten mehrere Medien, dass eine Leistungsklausel in seinem Ferrari-Vertrag sein Fixgehalt für 2027 um rund 20 Millionen Euro senken könnte, weil Ferrari in seinen ersten beiden Saisons nicht Konstrukteursweltmeister wurde. Ferrari hat die Zahlen dementiert, und die Vertragsdetails sind nicht veröffentlicht. An der Laufzeit ändert der Bericht nichts: Der Vertrag läuft bis 2027, laut Berichten mit einer Option für 2028."
+      "a": "Nein, sagt Ferrari. Im Dezember 2026 berichteten mehrere Medien, eine Klausel werde sein Gehalt für 2027 um rund 20 Millionen Euro senken, weil Ferrari in seinen ersten beiden Saisons nicht Konstrukteursweltmeister wurde. Ein Ferrari-Sprecher sagte Auto Motor und Sport, dass die Berichte nicht stimmen. Die Vertragsdetails sind nicht veröffentlicht."
     }
   },
   "rumours": {
@@ -62,7 +62,7 @@
     "bearman-ferrari-2028": "Berichten zufolge verlangte Bearman von Ferrari die Zusicherung, 2028 als Erster für ein Ferrari-Cockpit infrage zu kommen; ein Medium schreibt, Ferrari habe seinen Vertrag über 2027 hinaus verlängert. Für 2027 unterschrieb er einen neuen Haas-Vertrag. Ferrari hat keine Pläne für 2028 verkündet.",
     "lawson-2028": "Lawson unterschrieb bei Racing Bulls nur für ein Jahr, bis 2027. Der New Zealand Herald nennt Audi und Williams als wahrscheinlichste Teams für 2028.",
     "dunne-2028": "Laut PlanetF1 haben mindestens drei Mittelfeldteams dem Alpine-Akademiefahrer einen Weg zu einem Stammcockpit 2028 angeboten, mit einem Testprogramm 2027. Die Teams wurden nicht genannt.",
-    "sainz-exit-2028": "Die spanische Zeitung AS berichtete, dass Sainz' neuer mehrjähriger Williams-Vertrag einen kleinen Ausstieg nach 2027 erlaubt, falls ein Topteam ihm ein Cockpit für 2028 anbietet. Williams hat die Bedingungen nicht veröffentlicht.",
+    "sainz-exit-2028": "Die spanische Zeitung AS berichtete, dass Sainz' neuer mehrjähriger Williams-Vertrag eine kleine Hintertür für einen Abschied nach 2027 offenlässt, falls ein Topteam ihm ein Cockpit für 2028 anbietet. Williams hat die Bedingungen nicht veröffentlicht.",
     "verstappen-ferrari-2028": "Im Juli hieß es, Verstappens Lager habe mit Ferrari über ein Cockpit für 2028 gesprochen. Im August verlängerte er bei Red Bull bis Ende 2030; der neue Vertrag soll leistungsabhängige Ausstiegsklauseln enthalten."
   },
   "past": {

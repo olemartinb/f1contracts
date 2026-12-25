@@ -27,12 +27,13 @@ export const pastUpdated: string = pastJson.updated;
 export const pastPath = (p: PastDriver) => `/drivers/${p.id}`;
 export const pastByName = new Map(pastDrivers.map((p) => [p.name, p]));
 
-/** Career summary helpers. Stand-in drives count for the span but not for the "last team". */
+/** Career summary helpers. A regular seat wins over stand-in drives in the same last year. */
 export const pastSpan = (p: PastDriver) => ({ first: firstYear(p), last: lastYear(p) });
 export function lastTeam(p: PastDriver) {
-  const regular = p.career.filter((s) => !s.standIn);
-  const pool = regular.length ? regular : p.career;
-  return pool.reduce((a, b) => (b.to > a.to || (b.to === a.to && b.from >= a.from) ? b : a)).team;
+  const end = lastYear(p);
+  const latest = p.career.filter((s) => s.to === end);
+  const regular = latest.filter((s) => !s.standIn);
+  return (regular.length ? regular : latest).reduce((a, b) => (b.from >= a.from ? b : a)).team;
 }
 /** Teams in the order first driven for, without repeats. */
 export const pastTeams = (p: PastDriver) => [...new Set(p.career.map((s) => s.team))];

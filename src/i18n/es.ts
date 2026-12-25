@@ -54,6 +54,8 @@ const es: Dict = {
   closeDetails: (name: string) => `Cerrar detalles de ${name}`,
   fullPage: 'Ficha completa del contrato →',
   updatedOn: (date: string) => `Actualizado: ${date}`,
+  /** For contract dates: set at every review, also when nothing changed. */
+  checkedOn: (date: string) => `Última revisión: ${date}`,
   advertisement: 'Publicidad',
 
   nav: { grid: 'Parrilla', market: 'Mercado', teams: 'Equipos', changes: 'Novedades', faq: 'Preguntas' },
@@ -121,7 +123,7 @@ const es: Dict = {
       `Cada casilla muestra las temporadas que un piloto tiene firmadas desde ${y}. Los equipos no suelen publicar la duración, así que «Según prensa» indica que el año final procede de los medios.`,
     marketEyebrow: 'El próximo mercado',
     marketTitle: (n: number, y: number) => `${n} pilotos sin contrato tras ${y}`,
-    marketLede: (y: number) => `Estos contratos terminan con la temporada ${y}, lo que convierte el mercado de ${y + 1} en uno de los más grandes en años.`,
+    marketLede: (y: number) => `Estos contratos terminan a finales de ${y}. Algunos incluyen opciones de renovación.`,
     marketLink: (y: number) => `Ver todo el mercado de ${y} →`,
     leavingAfter: (y: number) => `Se marchan tras ${y}`,
     latestEyebrow: 'Noticias de contratos',
@@ -151,8 +153,6 @@ const es: Dict = {
     rookiesJoin: (names: string, count: number) => `${names} ${count === 1 ? 'llega a la parrilla como novato' : 'llegan a la parrilla como novatos'}.`,
     noLeaving: (y: number) => `Ningún piloto ha confirmado su salida tras la temporada ${y}.`,
     whenEndsQ: (name: string) => `¿Cuándo termina el contrato de ${name}?`,
-    whenEndsA: (name: string, team: string, phrase: string) => `${name} tiene contrato con ${team} ${phrase}.`,
-    reportedNote: 'La duración exacta no se ha confirmado oficialmente, así que se basa en informaciones de prensa.',
     longestQ: '¿Quién tiene el contrato más largo de la F1?',
     longestA: (names: string, count: number, y: number) =>
       `${names} ${count === 1 ? 'tiene contrato' : 'tienen contrato'} hasta el final de ${y}, los más largos de la parrilla.`,
@@ -161,13 +161,6 @@ const es: Dict = {
       'Cada dato enlaza a su fuente: comunicados de los equipos cuando existen y, si no, informaciones de los principales medios de F1. Los equipos no suelen publicar la duración, así que lo marcado «según prensa» es la mejor información pública, no un dato confirmado. Esta web no tiene relación con la Fórmula 1 ni con ningún equipo.',
     isLeavingQ: (name: string, team: string) => `¿Deja ${name} el equipo ${team}?`,
     yes: 'Sí.',
-    officialQ: (name: string) => `¿Es oficial la duración del contrato de ${name}?`,
-    officialYes: (team: string, last: string) => `Sí. El año final lo han confirmado ${team} o el propio ${last}.`,
-    officialNo: (team: string, src: string) => `No. ${team} no ha publicado la duración, así que el año final procede de la prensa (${src}).`,
-    teammateQ: (name: string, y: number) => `¿Quién es el compañero de ${name} en ${y}?`,
-    contractIn: (name: string, short: string) => `${name} (contrato ${short})`,
-    numberQ: (name: string) => `¿Qué dorsal lleva ${name}?`,
-    numberA: (name: string, n: number, y: number) => `${name} corrió con el número ${n} en ${y}.`,
     whoDrivesQ: (team: string, y: number) => `¿Quién corre con ${team} en ${y}?`,
     teamEndsQ: (name: string, team: string) => `¿Cuándo termina el contrato de ${name} con ${team}?`,
     teamEndsA: (name: string, phrase: string, reported: boolean) =>
@@ -185,15 +178,13 @@ const es: Dict = {
     gridRookiesNone: (y: number) => `Aún no se ha confirmado ningún novato para ${y}.`,
     newTeamsQ: (y: number) => `¿Hay equipos nuevos en la F1 en ${y}?`,
     newTeamsA: (y: number, n: number) => `No se ha confirmado ningún equipo nuevo para ${y}. La parrilla sigue con ${n} equipos, igual que en 2026, cuando Cadillac entró como el 11.º equipo y Audi se hizo cargo de Sauber.`,
-    careerQ: (name: string) => `¿En qué equipos de F1 ha corrido ${name}?`,
-    careerA: (name: string, list: string) => `${name} ha corrido en la F1 con ${list}.`,
-    careerNone: (name: string, team: string, y: number) => `${name} debuta en la F1 con ${team} en ${y}.`,
   },
 
   driver: {
     contract: 'contrato',
     leaves: (name: string, team: string, y: number) => `${name} deja ${team} tras la temporada ${y}.`,
     underContract: (name: string, team: string, phrase: string) => `${name} tiene contrato con ${team} ${phrase}.`,
+    accordingToReports: 'según la prensa',
     factTeam: 'Equipo',
     factNumber: (y: number) => `Dorsal (${y})`,
     factOption: 'Opción',

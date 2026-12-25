@@ -65,10 +65,13 @@ const all = pages(siteUrl);
 // live file (first run, offline) the dates come from the data files. Deploys submit only changed pages
 // to IndexNow (.indexnow-urls.json, read by scripts/indexnow.mjs).
 const today = new Date().toISOString().slice(0, 10);
-// Only the main content counts: a change to the shared header or footer is not a change to every page.
-const mainContent = (html) => html.match(/<main[\s\S]*<\/main>/)?.[0] ?? html;
+// Only the main content counts: a change to the shared header or footer is not a change to every page, and neither is
+// a new "Last checked" date (<time>) on its own.
+const mainContent = (html) => (html.match(/<main[\s\S]*<\/main>/)?.[0] ?? html).replace(/<time[\s\S]*?<\/time>/g, '');
 const contentHash = (p) =>
   createHash('sha256').update([p.title, p.description, mainContent(p.html)].join('\n')).digest('hex').slice(0, 16);
+const legacyHash = (p) =>
+  createHash('sha256').update([p.title, p.description, p.html.match(/<main[\s\S]*<\/main>/)?.[0] ?? p.html].join('\n')).digest('hex').slice(0, 16);
 let live = null;
 try {
   const res = await fetch(`${siteUrl}/page-hashes.json?b=${Date.now()}`, { signal: AbortSignal.timeout(15000) });
@@ -83,7 +86,8 @@ for (const page of all) {
   const h = contentHash(page);
   const prev = live?.[page.url];
   if (live) {
-    if (prev?.h === h) page.lastmod = prev.d;
+    // Hashes made before 25 December 2026 include the <time> tags: compare with those too, until every page has a new one.
+    if (prev && (prev.h === h || prev.h === legacyHash(page))) page.lastmod = prev.d;
     else {
       page.lastmod = today;
       changed.push(`${siteUrl}${page.url}`);

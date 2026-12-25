@@ -2,7 +2,7 @@
   "_about": "Team leadership and power unit for the current season. principalNote marks a boss who leads the team without the team principal title.",
   "_sources": [
     { "label": "Formula1.com: 2026 team principals", "url": "https://www.formula1.com/en/latest/article/who-are-the-2026-team-principals.2Jrw5LEJbEoX2gM5OtFL8K" },
-    { "label": "RACER: Budkowski replaces Lowdon at Cadillac", "url": "https://racer.com/2026/08/12/budkowski-replaces-lowdon-as-cadillac-f1-team-principal" },
+    { "team": "cadillac", "label": "RACER: Budkowski replaces Lowdon at Cadillac", "url": "https://racer.com/2026/08/12/budkowski-replaces-lowdon-as-cadillac-f1-team-principal" },
     { "label": "The Race: 2026 F1 team engines", "url": "https://the-race.com/formula-1/2026-f1-team-engines" }
   ],
   "mclaren": { "principal": "Andrea Stella", "powerUnit": "Mercedes", "base": "Woking", "country": "GB", "since": 1966 },

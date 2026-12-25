@@ -108,7 +108,7 @@ export function TeamPage({ team }: { team: Team }) {
           </dl>
           <p className="mt-3 text-sm text-muted">
             {tr.faq.sources}:{' '}
-            {[...teamInfoSources, ...(next ? (boss?.sources ?? []) : []), ...(reserve?.sources ?? [])].filter((src, i, all) => all.findIndex((o) => o.url === src.url) === i).map((src, i) => (
+            {[...teamInfoSources.filter((src) => !src.team || src.team === team.id), ...(next ? (boss?.sources ?? []) : []), ...(reserve?.sources ?? [])].filter((src, i, all) => all.findIndex((o) => o.url === src.url) === i).map((src, i) => (
               <span key={src.url}>
                 {i > 0 && ', '}
                 <a href={src.url} target="_blank" rel="noopener" className="underline-offset-4 hover:text-flag hover:underline">

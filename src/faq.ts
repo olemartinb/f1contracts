@@ -12,13 +12,17 @@ const byId = (id: string) => {
   return d;
 };
 
-/** "When does X's contract end?" with the reported caveat and the note. */
+/** "X is under contract with Y until ...", with "according to media reports" when the end year is not confirmed. */
+export function underContract(d: Driver): string {
+  const tr = t();
+  const phrase = tr.contractPhrase(d);
+  return tr.driver.underContract(d.name, getTeam(d.team).name, d.basis === 'reported' ? `${phrase}, ${tr.driver.accordingToReports}` : phrase);
+}
+
+/** "When does X's contract end?" with the note. */
 export function whenEnds(d: Driver): FaqItem {
   const tr = t();
-  const a = [tr.faq.whenEndsA(d.name, getTeam(d.team).name, tr.contractPhrase(d))];
-  if (d.basis === 'reported') a.push(tr.faq.reportedNote);
-  a.push(noteOf(d));
-  return { q: tr.faq.whenEndsQ(d.name), a: a.join(' ') };
+  return { q: tr.faq.whenEndsQ(d.name), a: `${underContract(d)} ${noteOf(d)}` };
 }
 
 /** Questions on the home page, in the current language. */

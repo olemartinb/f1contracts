@@ -24,14 +24,14 @@ import {
   type Principal,
 } from './data/principals';
 import { reserveOf, reservesConfirmed, reservesUpdated } from './data/reserves';
-import { salaries, salariesUpdated, salaryOfDriver, salarySeason, salarySource, salaryTotal } from './data/salaries';
+import { salaries, salariesUpdated, salarySeason, salaryTotal } from './data/salaries';
 import { nextRookies, rookiesBySeason, secondSeason } from './data/rookies';
 import { coveredFor, pairPath, pairs, safeSeason, teammatesSince, verdict, type Pair } from './data/compare';
 import { salaryMoney } from './money';
-import { href, pastText, rumourText, t } from './i18n';
+import { href, pastText, t } from './i18n';
 import { tx } from './i18n/extra';
 import { OWNER } from './config';
-import { GUIDE } from './pages/guide';
+import { GUIDES_INDEX, type Guide } from './pages/guide';
 import type { FaqItem } from './faq';
 import { clip, crumbsLd, faqLd, ownerLd, reserveFaq, titled, type PageMeta } from './seo';
 
@@ -141,18 +141,6 @@ export function latamMeta(site: string): PageMeta {
   };
 }
 
-export function rumoursFaq(): FaqItem[] {
-  const r = tx().rumours;
-  const y = data.nextSeason + 1;
-  const open = rumours.filter((x) => x.status === 'rumour');
-  return [
-    { q: r.latestQ(y), a: open.map((x) => `${r.title(x.driver, x.to, x.year)}: ${rumourText(x)}`).join(' ') },
-    ...rumours
-      .filter((x) => x.to && x.status !== 'confirmed')
-      .map((x) => ({ q: r.q(x.driver, x.to!, x.year), a: `${r.status[x.status]}. ${rumourText(x)}` })),
-  ];
-}
-
 export function rumoursMeta(site: string): PageMeta {
   const tr = t();
   const x = tx();
@@ -164,7 +152,7 @@ export function rumoursMeta(site: string): PageMeta {
     description: clip(x.meta.rumoursDesc(y, tr.list(names))),
     lastmod: rumours[0]?.date.length === 10 ? rumours[0].date : data.updated,
     priority: '0.8',
-    jsonLd: [crumbsLd(site, [{ name: tr.crumbs.home, path: '/' }, { name: x.rumours.h1, path: '/rumours' }]), faqLd(rumoursFaq())],
+    jsonLd: [crumbsLd(site, [{ name: tr.crumbs.home, path: '/' }, { name: x.rumours.h1, path: '/rumours' }])],
   };
 }
 
@@ -291,12 +279,15 @@ export function bossNotes(p: Principal): string[] {
   return notes;
 }
 
+/** The season a team principal leads the team in: the current one when a successor is confirmed for the next. */
+const bossSeason = (p: Principal) => (p.successor?.confirmed ? data.currentSeason : data.nextSeason);
+
 export function bossFaq(p: Principal): FaqItem[] {
   const x = tx();
   const b = x.bosses;
   const team = principalTeam(p).name;
   const notes = bossNotes(p);
-  const y = data.nextSeason;
+  const y = bossSeason(p);
   return [
     { q: b.untilQ(p.name), a: notes.join(' ') },
     { q: b.sinceQ(p.name, team), a: b.sinceA(p.name, team, monthYear(p.since)) },
@@ -318,9 +309,10 @@ function currentBoss(teamId: string): string {
   if (!p) return '';
   const x = tx().team;
   const team = principalTeam(p).name;
-  if (p.title === 'advisor') return x.advisorA(p.name, team, data.nextSeason);
+  if (p.title === 'advisor') return x.advisorA(p.name, team, bossSeason(p));
   if (p.title === 'interim') return x.interimA(p.name, team);
-  return x.principalA(p.name, team, data.nextSeason);
+  const next = p.successor?.confirmed ? ` ${tx().bosses.successorConfirmedNote(p.successor.name, team, p.successor.season)}` : '';
+  return x.principalA(p.name, team, bossSeason(p)) + next;
 }
 
 const exitText = (p: FormerPrincipal) => tx().bosses.former[p.reason](p.name, principalTeam(p).name, monthYear(p.until));
@@ -481,26 +473,6 @@ export function teammatesText(p: Pair): string {
     : c.teammatesNew(p.a.name, p.b.name, p.team.name, data.nextSeason);
 }
 
-export function compareFaq(p: Pair): FaqItem[] {
-  const c = tx().compare;
-  const A = lastName(p.a.name);
-  const B = lastName(p.b.name);
-  const items: FaqItem[] = [{ q: c.saferQ(A, B, safeSeason), a: compareVerdict(p) }];
-  const [hi, lo] = p.a.contractEnd >= p.b.contractEnd ? [p.a, p.b] : [p.b, p.a];
-  items.push({
-    q: c.longerQ(A, B),
-    a: hi.contractEnd === lo.contractEnd ? c.sameEndA(p.a.name, p.b.name, hi.contractEnd) : c.longerA(hi.name, hi.contractEnd, lo.name, lo.contractEnd),
-  });
-  const sa = salaryOfDriver(p.a.id);
-  const sb = salaryOfDriver(p.b.id);
-  if (sa && sb) {
-    const [top, low] = sa.min >= sb.min ? [sa, sb] : [sb, sa];
-    items.push({ q: c.earnsQ(A, B), a: c.earnsA(top.driver.name, salaryMoney(top), low.driver.name, salaryMoney(low), salarySeason, salarySource.label) });
-  }
-  items.push({ q: c.teammatesQ(A, B), a: teammatesText(p) });
-  return items;
-}
-
 export function compareIndexFaq(): FaqItem[] {
   const c = tx().compare;
   const tr = t();
@@ -545,7 +517,6 @@ export function compareMeta(site: string, p: Pair): PageMeta {
         { name: x.crumbs.compare, path: '/compare' },
         { name: `${A} vs ${B}`, path: pairPath(p) },
       ]),
-      faqLd(compareFaq(p)),
     ],
   };
 }
@@ -611,26 +582,39 @@ export function aboutMeta(site: string): PageMeta {
   };
 }
 
-export function guideMeta(site: string): PageMeta {
-  const url = `${site}${GUIDE.path}`;
+export function guidesIndexMeta(site: string): PageMeta {
+  const g = GUIDES_INDEX;
   return {
-    path: GUIDE.path,
-    title: GUIDE.title,
-    description: clip(GUIDE.desc),
+    path: g.path,
+    title: g.title,
+    description: clip(g.desc),
+    lastmod: data.updated,
+    priority: '0.6',
+    jsonLd: [crumbsLd(site, [{ name: t().crumbs.home, path: '/' }, { name: g.nav, path: g.path }])],
+  };
+}
+
+export function guideMeta(site: string, g: Guide): PageMeta {
+  const url = `${site}${g.path}`;
+  return {
+    path: g.path,
+    title: g.title,
+    description: clip(g.desc),
     lastmod: data.updated,
     priority: '0.7',
     jsonLd: [
-      crumbsLd(site, [{ name: t().crumbs.home, path: '/' }, { name: GUIDE.nav, path: GUIDE.path }]),
+      crumbsLd(site, [{ name: t().crumbs.home, path: '/' }, { name: GUIDES_INDEX.nav, path: GUIDES_INDEX.path }, { name: g.nav, path: g.path }]),
       {
         '@context': 'https://schema.org',
         '@type': 'Article',
-        headline: GUIDE.title,
-        description: GUIDE.desc,
+        headline: g.title,
+        description: g.desc,
         url,
         mainEntityOfPage: url,
-        datePublished: GUIDE.published,
+        datePublished: g.published,
         inLanguage: 'en',
         image: `${site}/og.png`,
+        author: ownerLd(site),
         publisher: ownerLd(site),
       },
     ],

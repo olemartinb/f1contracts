@@ -83,7 +83,7 @@
       "nationality": "FRA",
       "team": "red-bull",
       "contractEnd": 2027,
-      "basis": "official",
+      "basis": "reported",
       "status": "signed",
       "note": "Red Bull took up its option for 2027 in September 2026. Team boss Laurent Mekies called the underlying contract very long-term, but gave no end date.",
       "source": {
@@ -134,7 +134,7 @@
       "contractEnd": 2028,
       "basis": "reported",
       "status": "signed",
-      "note": "Extended before the 2026 Monaco Grand Prix. Ferrari did not give the length; Sky Sports reports the end of 2028.",
+      "note": "Extended before the 2026 Monaco Grand Prix. Ferrari did not give the length; Sky Sports reports the end of 2028, while The Race understands it runs beyond 2030.",
       "source": {
         "label": "Sky Sports",
         "url": "https://www.skysports.com/f1/news/12433/13550326/charles-leclerc-ferrari-driver-extends-contract-with-team-ahead-of-home-monaco-grand-prix"
@@ -159,11 +159,11 @@
       "updated": "2026-12-24",
       "salary": {
         "q": "Is Lewis Hamilton taking a pay cut in 2027?",
-        "a": "In December 2026 several outlets reported that a performance clause in his Ferrari contract could cut his fixed 2027 salary by around €20 million, because Ferrari did not win the constructors' title in his first two seasons. Ferrari denied the figures, and the contract terms have not been published. The report does not change the length of his deal: it runs through 2027, with a reported 2028 option.",
+        "a": "Ferrari says no. In December 2026 several outlets reported that a clause would cut his 2027 salary by around €20 million, because Ferrari had not won the constructors' title in his first two seasons. A Ferrari spokesperson told Auto Motor und Sport that the reports are not true. The contract terms have not been published.",
         "sources": [
           {
-            "label": "Particle",
-            "url": "https://particle.news/story/hamilton-to-lose-20-million-after-ferrari-contract-clause-is-triggered"
+            "label": "Auto Motor und Sport",
+            "url": "https://www.auto-motor-und-sport.de/formel-1/ferrari-hamilton-gehalt-geruechte/"
           },
           {
             "label": "F1 Live Pulse",
@@ -182,7 +182,7 @@
       "contractEnd": 2027,
       "basis": "reported",
       "status": "signed",
-      "note": "One-plus-one deal signed in 2025. Toto Wolff has confirmed him for 2027.",
+      "note": "Signed in 2025 on what was reported as a one-plus-one deal; Mercedes has not published the length. Toto Wolff has confirmed him for 2027.",
       "source": {
         "label": "Motorsport.com",
         "url": "https://www.motorsport.com/f1/news/mercedes-to-keep-driver-line-up-for-f1-2027-says-toto-wolff/10833944/"
@@ -324,7 +324,7 @@
       "nationality": "BRA",
       "team": "audi",
       "contractEnd": 2027,
-      "basis": "official",
+      "basis": "reported",
       "status": "signed",
       "note": "Under contract until at least the end of 2027.",
       "source": {
@@ -372,7 +372,7 @@
       "nationality": "GBR",
       "team": "haas",
       "contractEnd": 2027,
-      "basis": "official",
+      "basis": "reported",
       "status": "signed",
       "note": "Haas confirmed his new contract for 2027 ahead of the Qatar Grand Prix, completing the 2027 grid. Reported as a one-year deal.",
       "source": {
