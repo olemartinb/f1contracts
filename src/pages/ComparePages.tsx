@@ -8,7 +8,7 @@ import { salaryMoney } from '../money';
 import { href, t } from '../i18n';
 import { tx } from '../i18n/extra';
 import { Eyebrow, H2, Page, PageTitle } from '../components/Shell';
-import { compareFaq, compareIndexFaq, compareVerdict, teammatesText } from '../seo-extra';
+import { compareIndexFaq, compareVerdict, teammatesText } from '../seo-extra';
 import { Faq } from './DriverPage';
 
 const lede = 'mt-6 max-w-2xl text-lg leading-relaxed text-muted';
@@ -129,7 +129,7 @@ export function ComparePage({ pair: p }: { pair: Pair }) {
         </a>
       </Eyebrow>
       <PageTitle main={vs(p)} outline={c.h1b} />
-      <p className={lede}>{c.lede(p.a.name, p.b.name, p.team.name, y)}</p>
+      <p className={lede}>{compareVerdict(p)}</p>
 
       <table className="mt-10 w-full table-fixed border-collapse border-2 border-line text-left">
         <thead>
@@ -160,9 +160,7 @@ export function ComparePage({ pair: p }: { pair: Pair }) {
         </tbody>
       </table>
 
-      <H2>{c.safeTitle(safeSeason)}</H2>
-      <p className="max-w-2xl text-lg leading-relaxed">{compareVerdict(p)}</p>
-      <p className="mt-3 max-w-2xl text-lg leading-relaxed">{teammatesText(p)}</p>
+      <p className="mt-8 max-w-2xl text-lg leading-relaxed">{teammatesText(p)}</p>
       <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
         <span className="text-muted">{tr.faq.sources}:</span>
         {sources.map((s) => (
@@ -172,9 +170,6 @@ export function ComparePage({ pair: p }: { pair: Pair }) {
           </a>
         ))}
       </p>
-
-      <H2>{tr.driver.questions}</H2>
-      <Faq items={compareFaq(p)} />
 
       <H2>{c.otherPairs}</H2>
       <ul className="flex flex-wrap gap-2">

@@ -1,16 +1,18 @@
+import { Fragment } from 'react';
 import { ArrowUpRight, Plus } from 'lucide-react';
 import { rumoursFor } from '../data/history';
 import { tx } from '../i18n/extra';
 import { salaryOfDriver, salarySource } from '../data/salaries';
 import { RumourList } from './HistoryPages';
-import { careerOf, changesFor, data, driverPath, driverUpdated, getTeam, gridDrivers, stintYears, teamPath, type Change, type Driver } from '../data';
-import { changeText, formatChangeDate, formatDate, href, lang, noteOf, t } from '../i18n';
+import { careerOf, changesFor, data, driverPath, driverUpdated, getTeam, gridDrivers, lastName, stintYears, teamPath, type Change, type Driver } from '../data';
+import { changeText, formatChangeDate, formatDate, href, lang, noteOf, salaryOf, t } from '../i18n';
 import { GUIDES } from './guide';
 import { Flag, Meter } from '../components/Grid';
 import { cellsFor } from '../components/cells';
 import { DriverCard } from '../components/DriverCard';
 import { Eyebrow, H2, Page, PageTitle } from '../components/Shell';
 import { driverFaq, teammatesOf } from '../seo';
+import { underContract } from '../faq';
 import { pairOf } from '../data/compare';
 import { CompareLink } from './ComparePages';
 import { AlertForm } from '../components/AlertForm';
@@ -65,6 +67,7 @@ export default function DriverPage({ driver: d }: { driver: Driver }) {
   const mates = teammatesOf(d);
   const sameEnd = gridDrivers.filter((x) => x.contractEnd === d.contractEnd && x.id !== d.id && !x.optionBeyond);
   const history = changesFor(d.id);
+  const salary = salaryOf(d);
   const leaving = d.status === 'leaving';
   const guide = lang() === 'en' ? GUIDES.find((g) => g.driver === d.id) : undefined;
 
@@ -101,7 +104,7 @@ export default function DriverPage({ driver: d }: { driver: Driver }) {
           </div>
         </div>
         <p className="mt-4 text-lg leading-relaxed">
-          {leaving ? dr.leaves(d.name, team.name, d.contractEnd) : dr.underContract(d.name, team.name, tr.contractPhrase(d))}
+          {leaving ? dr.leaves(d.name, team.name, d.contractEnd) : underContract(d)}
         </p>
         <p className="mt-2 text-sm text-muted">
           <time dateTime={driverUpdated(d)}>{tr.checkedOn(formatDate(driverUpdated(d)))}</time>
@@ -133,6 +136,20 @@ export default function DriverPage({ driver: d }: { driver: Driver }) {
         {tr.source}: {d.source.label}
         <ArrowUpRight className="h-4 w-4" aria-hidden />
       </a>
+      {salary && (
+        <>
+          <h3 className="mt-6 text-lg font-semibold">{salary.q}</h3>
+          <p className="mt-2 max-w-2xl text-lg leading-relaxed text-muted">{salary.a}</p>
+          <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+            <span className="text-muted">{tr.faq.sources}:</span>
+            {salary.sources.map((s) => (
+              <a key={s.url} href={s.url} target="_blank" rel="noopener" className="font-semibold text-flag hover:underline">
+                {s.label}
+              </a>
+            ))}
+          </p>
+        </>
+      )}
       {guide && (
         <p className="mt-3">
           <a href={guide.path} className="font-semibold text-flag underline-offset-4 hover:underline">
@@ -192,11 +209,16 @@ export default function DriverPage({ driver: d }: { driver: Driver }) {
       {!leaving && sameEnd.length > 0 && (
         <>
           <H2>{dr.alsoOut(d.contractEnd)}</H2>
-          <div className="grid gap-3 sm:grid-cols-2">
-            {sameEnd.map((m) => (
-              <DriverCard key={m.id} driver={m} />
+          <p className="max-w-2xl text-lg leading-relaxed">
+            {sameEnd.map((m, i) => (
+              <Fragment key={m.id}>
+                {i > 0 && ', '}
+                <a href={href(driverPath(m))} className="font-semibold text-flag hover:underline">
+                  {lastName(m.name)}
+                </a>
+              </Fragment>
             ))}
-          </div>
+          </p>
         </>
       )}
 

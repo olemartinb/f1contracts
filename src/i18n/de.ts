@@ -123,7 +123,7 @@ const de: Dict = {
       `Jedes Feld zeigt die Saisons, für die ein Fahrer ab ${y} unter Vertrag steht. Teams halten die Laufzeit oft geheim; „Laut Medien“ heißt, dass das Endjahr aus Medienberichten stammt.`,
     marketEyebrow: 'Der nächste Fahrermarkt',
     marketTitle: (n: number, y: number) => `${n} Fahrer ohne Vertrag nach ${y}`,
-    marketLede: (y: number) => `Diese Verträge enden mit der Saison ${y}. Damit wird der Fahrermarkt für ${y + 1} einer der größten seit Jahren.`,
+    marketLede: (y: number) => `Diese Verträge laufen Ende ${y} aus. Einige enthalten Optionen zur Verlängerung.`,
     marketLink: (y: number) => `Zum ganzen Fahrermarkt ${y} →`,
     leavingAfter: (y: number) => `Gehen nach ${y}`,
     latestEyebrow: 'Vertrags-News',
@@ -142,7 +142,7 @@ const de: Dict = {
     salaryA: (name: string, team: string) =>
       `${team} hat das Gehalt von ${name} nicht veröffentlicht, die Zahlen in den Medien sind Schätzungen. Diese Seite verfolgt Vertragslaufzeiten und Optionen statt Gehälter, weil sich nur diese überprüfen lassen.`,
     sources: 'Quellen',
-    outAfterQ: (y: number) => `Welche F1-Fahrer haben nach ${y} keinen Vertrag?`,
+    outAfterQ: (y: number) => `Welche F1-Verträge laufen Ende ${y} aus?`,
     outAfterA: (n: number, y: number, names: string) =>
       `Bei ${n} Fahrern endet der Vertrag nach der Saison ${y}: ${names}. Einige Verträge enthalten Optionen für Team oder Fahrer.`,
     completeQ: (y: number) => `Ist das F1-Startfeld ${y} komplett?`,
@@ -153,8 +153,6 @@ const de: Dict = {
     rookiesJoin: (names: string, count: number) => `${names} ${count === 1 ? 'kommt als Rookie neu ins Feld' : 'kommen als Rookies neu ins Feld'}.`,
     noLeaving: (y: number) => `Kein Fahrer hat einen Abschied nach der Saison ${y} bestätigt.`,
     whenEndsQ: (name: string) => `Wann endet der Vertrag von ${name}?`,
-    whenEndsA: (name: string, team: string, phrase: string) => `${name} steht bei ${team} unter Vertrag, ${phrase}.`,
-    reportedNote: 'Die genaue Laufzeit ist nicht offiziell bestätigt, die Angabe stützt sich auf Medienberichte.',
     longestQ: 'Wer hat den längsten Vertrag in der Formel 1?',
     longestA: (names: string, count: number, y: number) =>
       `${names} ${count === 1 ? 'ist' : 'sind'} bis Ende ${y} unter Vertrag, die längsten Verträge im Feld.`,
@@ -163,13 +161,6 @@ const de: Dict = {
       'Jeder Eintrag verlinkt seine Quelle: Mitteilungen der Teams, wo es sie gibt, sonst Berichte großer F1-Medien. Teams veröffentlichen Laufzeiten oft nicht; mit „laut Medien“ markierte Einträge sind die beste öffentliche Information, keine bestätigten Fakten. Diese Seite hat keine Verbindung zur Formel 1 oder zu einem Team.',
     isLeavingQ: (name: string, team: string) => `Verlässt ${name} das Team ${team}?`,
     yes: 'Ja.',
-    officialQ: (name: string) => `Ist die Vertragslaufzeit von ${name} offiziell?`,
-    officialYes: (team: string, last: string) => `Ja. Das Endjahr wurde von ${team} oder von ${last} selbst bestätigt.`,
-    officialNo: (team: string, src: string) => `Nein. ${team} hat die Laufzeit nicht veröffentlicht, das Endjahr stammt aus Medienberichten (${src}).`,
-    teammateQ: (name: string, y: number) => `Wer ist ${y} der Teamkollege von ${name}?`,
-    contractIn: (name: string, short: string) => `${name} (Vertrag ${short})`,
-    numberQ: (name: string) => `Welche Startnummer hat ${name}?`,
-    numberA: (name: string, n: number, y: number) => `${name} fuhr ${y} mit der Nummer ${n}.`,
     whoDrivesQ: (team: string, y: number) => `Wer fährt ${y} für ${team}?`,
     teamEndsQ: (name: string, team: string) => `Wann endet der Vertrag von ${name} bei ${team}?`,
     teamEndsA: (name: string, phrase: string, reported: boolean) =>
@@ -187,15 +178,13 @@ const de: Dict = {
     gridRookiesNone: (y: number) => `Für ${y} ist noch kein Rookie bestätigt.`,
     newTeamsQ: (y: number) => `Gibt es ${y} neue Teams in der Formel 1?`,
     newTeamsA: (y: number, n: number) => `Für ${y} ist kein neues Team bestätigt. Das Feld bleibt bei ${n} Teams wie 2026, als Cadillac als 11. Team dazukam und Audi Sauber übernahm.`,
-    careerQ: (name: string) => `Für welche F1-Teams ist ${name} gefahren?`,
-    careerA: (name: string, list: string) => `${name} ist in der F1 für ${list} gefahren.`,
-    careerNone: (name: string, team: string, y: number) => `${name} gibt ${y} bei ${team} das F1-Debüt.`,
   },
 
   driver: {
     contract: 'Vertrag',
     leaves: (name: string, team: string, y: number) => `${name} verlässt ${team} nach der Saison ${y}.`,
-    underContract: (name: string, team: string, phrase: string) => `${name} steht bei ${team} unter Vertrag, ${phrase}.`,
+    underContract: (name: string, team: string, phrase: string) => `${name} hat bei ${team} einen Vertrag ${phrase}.`,
+    accordingToReports: 'laut Medienberichten',
     factTeam: 'Team',
     factNumber: (y: number) => `Nummer (${y})`,
     factOption: 'Option',

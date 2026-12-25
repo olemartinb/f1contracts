@@ -67,6 +67,7 @@ export function PrincipalsIndex() {
                     {p.title === 'advisor' && ` · ${b.advisorTag}`}
                     {p.title === 'interim' && ` · ${b.interimTag}`}
                     <span className="sm:hidden"> · {monthYear(p.since)}</span>
+                    {p.successor?.confirmed && <span className="block">{x.team.nextPrincipal(p.successor.name, p.successor.season)}</span>}
                   </span>
                 </th>
                 <td className="hidden px-3 py-3 text-muted sm:table-cell">{monthYear(p.since)}</td>

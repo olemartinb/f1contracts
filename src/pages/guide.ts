@@ -33,8 +33,16 @@ export const TEAM_CHANGES: Guide = {
   published: '2026-12-25',
 };
 
+export const OPEN_SEATS: Guide = {
+  path: '/guides/which-f1-seats-could-open-in-2028',
+  nav: 'Which F1 seats could open in 2028',
+  title: 'Which F1 Seats Could Open in 2028? Every Team, With Sources',
+  desc: 'Team by team: which 2028 seats are really open, who has an option, and who is waiting. What teams and drivers have said, and what is only reported.',
+  published: '2026-12-25',
+};
+
 /** Newest first. */
-export const GUIDES = [TEAM_CHANGES, VERSTAPPEN_CLAUSE, GUIDE];
+export const GUIDES = [OPEN_SEATS, TEAM_CHANGES, VERSTAPPEN_CLAUSE, GUIDE];
 
 export const GUIDES_INDEX: Guide = {
   path: '/guides',

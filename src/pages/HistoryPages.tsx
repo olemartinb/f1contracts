@@ -20,7 +20,7 @@ import { tx } from '../i18n/extra';
 import { pastByName, pastPath } from '../data/past';
 import { DriverCard } from '../components/DriverCard';
 import { Eyebrow, H2, Page, PageTitle } from '../components/Shell';
-import { juniorsFaq, latamFaq, rumoursFaq, seasonFaq } from '../seo-extra';
+import { juniorsFaq, latamFaq, seasonFaq } from '../seo-extra';
 import { Faq } from './DriverPage';
 
 const lede = 'mt-6 max-w-2xl text-lg leading-relaxed text-muted';
@@ -367,8 +367,6 @@ export function RumoursPage() {
           {x.builder.cta(y)}
         </a>
       </p>
-      <H2>{tr.driver.questions}</H2>
-      <Faq items={rumoursFaq()} />
     </Page>
   );
 }

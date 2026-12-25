@@ -4,9 +4,9 @@
     "isack-hadjar": "A Red Bull exerceu em setembro de 2026 sua opção para 2027. O chefe da equipe, Laurent Mekies, disse que o contrato de base é de prazo muito longo, mas não informou a data final.",
     "lando-norris": "Campeão mundial de 2025. Assinou em agosto de 2026 até pelo menos o fim de 2030, com opção plurianual depois disso. Volta ao número 4 em 2027.",
     "oscar-piastri": "Renovação plurianual assinada em março de 2025. A McLaren não divulgou o fim; a imprensa fala em pelo menos 2028.",
-    "charles-leclerc": "Renovado antes do GP de Mônaco de 2026. A Ferrari não divulgou a duração; a Sky Sports informa que vai até o fim de 2028.",
+    "charles-leclerc": "Renovado antes do GP de Mônaco de 2026. A Ferrari não divulgou a duração; a Sky Sports informa que vai até o fim de 2028, enquanto o The Race entende que passa de 2030.",
     "lewis-hamilton": "A Ferrari nunca confirmou a duração. Segundo a imprensa, vai até 2027, com uma opção para 2028 que só Hamilton pode exercer.",
-    "george-russell": "Contrato de um mais um assinado em 2025. Toto Wolff o confirmou para 2027.",
+    "george-russell": "Assinou em 2025 um contrato que, segundo a imprensa, é de um mais um; a Mercedes não divulgou a duração. Toto Wolff o confirmou para 2027.",
     "kimi-antonelli": "Campeão mundial de 2026, título garantido na Cidade do México. Confirmado para 2027; segundo a imprensa, a Mercedes tem opções além disso. Mantém o número 12 em 2027 em vez de usar o número 1 de campeão.",
     "fernando-alonso": "Renovado em setembro de 2026. Alonso disse que o novo contrato cobre apenas 2027.",
     "lance-stroll": "Renovado com Alonso em setembro de 2026, no que a equipe chamou de contrato de longo prazo. Sem data de fim; pelo menos 2027.",
@@ -51,7 +51,7 @@
   "salary": {
     "lewis-hamilton": {
       "q": "Lewis Hamilton vai ter corte de salário em 2027?",
-      "a": "Em dezembro de 2026, vários veículos informaram que uma cláusula de desempenho no contrato com a Ferrari pode reduzir o salário fixo de 2027 em cerca de 20 milhões de euros, porque a Ferrari não venceu o título de construtores nas duas primeiras temporadas dele. A Ferrari negou os números, e os termos do contrato não foram divulgados. A notícia não muda a duração do contrato: vai até 2027, com uma opção para 2028 segundo a imprensa."
+      "a": "A Ferrari diz que não. Em dezembro de 2026, vários veículos informaram que uma cláusula cortaria cerca de 20 milhões de euros do salário dele em 2027, porque a Ferrari não tinha vencido o título de construtores nas duas primeiras temporadas dele. Um porta-voz da Ferrari disse à Auto Motor und Sport que as notícias não são verdadeiras. Os termos do contrato não foram divulgados."
     }
   },
   "rumours": {

@@ -18,13 +18,13 @@ All data lives in [`src/data/f1data.json`](src/data/f1data.json). For each drive
 | `contractEnd` | Last season covered by the current deal |
 | `optionYear` | An extra season available through an option (drawn as a striped bar) |
 | `optionBeyond` | `true` when the deal has an open-ended option after `contractEnd` |
-| `basis` | `official`: the end year was confirmed by the team or driver. `reported`: from media reports |
+| `basis` | `official`: the end year was confirmed by the team or driver. `reported`: from media reports, or the team confirmed the driver for next season without saying when the contract ends |
 | `status` | `signed`, `unsigned` (team confirmed but no contract yet) or `leaving` (not on next season's grid) |
 | `rookie` | `true` for a driver's first season |
 | `source` | Link shown next to the note. Always add one. |
 | `updated` | Date the entry was last changed or re-checked (`YYYY-MM-DD`). Shown as "Updated …" on the site. |
 | `careers.json` | Teams and seasons each driver has raced for, in `src/data/careers.json` (`standIn` marks stand-in drives). Shown as "F1 career" and a FAQ on the driver page. |
-| `salary` | Optional: a salary story in the news, as `{ q, a, sources, date }`. Shown as a question on the driver page; translate `q` and `a` under `salary` in `src/i18n/content/<lang>.json`. Say what is reported and what is confirmed; the site does not publish salary figures as fact. |
+| `salary` | Optional: a salary story in the news, as `{ q, a, sources, date }`. Shown under the contract details on the driver page; translate `q` and `a` under `salary` in `src/i18n/content/<lang>.json`. Say what is reported and what is confirmed; the site does not publish salary figures as fact. |
 
 Bump `updated` whenever you change the data, and add a dated entry to [`src/data/changes.json`](src/data/changes.json) (newest first is not required; the site sorts them). Each entry has a `date` (`YYYY-MM-DD`, or `YYYY-MM` if only the month is known), a `driver` or `team` id, the `text` and a `source`. Changes show on the home page, on `/changes` and on the driver and team pages.
 
@@ -47,7 +47,11 @@ Text for these pages is in `src/i18n/extra-en.ts` (English, the template) and `s
 
 Every driver and team gets its own pre-rendered page (`/drivers/<id>`, `/teams/<id>`), plus `/drivers`, `/teams` and `/changes`, all listed in `sitemap.xml`. There is also a `/driver-market` page for the next season's market, a `/grid` page with the confirmed line-up, `/out-of-contract/<year>` pages for later years, and an RSS feed of changes at `/changes.xml`.
 
-The About page (`/about`, texts under `about` in `src/i18n/extra-*.ts`) says who runs the site and how contracts are checked. The owner's name, photo and GitHub link are in `OWNER` in `src/config.ts`. The guide `/guides/how-f1-contracts-work` (`src/pages/ContractsGuidePage.tsx`) is in English only; its numbers come from `f1data.json`, but its driver examples (Verstappen, Hamilton, Russell, Bottas, Colapinto) are written by hand: check them when one of those contracts changes. `/guides/verstappen-exit-clause` (`src/pages/VerstappenClausePage.tsx`, English only) is written by hand except the table of rivals' contracts: update it when there is news about Verstappen's contract. Titles and dates of both are in `src/pages/guide.ts`.
+The About page (`/about`, texts under `about` in `src/i18n/extra-*.ts`) says who runs the site and how contracts are checked. The owner's name, photo and GitHub link are in `OWNER` in `src/config.ts`. The guide `/guides/how-f1-contracts-work` (`src/pages/ContractsGuidePage.tsx`) is in English only; its numbers come from `f1data.json`, but its driver examples (Verstappen, Hamilton, Russell, Bottas, Colapinto) are written by hand: check them when one of those contracts changes. `/guides/verstappen-exit-clause` (`src/pages/VerstappenClausePage.tsx`, English only) is written by hand except the table of rivals' contracts: update it when there is news about Verstappen's contract. `/guides/how-often-f1-drivers-change-teams` (`src/pages/TeamChangesPage.tsx`) gets its numbers from `seasons.json` and `f1data.json` through `src/data/seats.ts`, but the text about the quiet and busy winters is written by hand: check it when a season is added. `/guides/which-f1-seats-could-open-in-2028` (`src/pages/OpenSeatsPage.tsx`) is written by hand from its sources: check it when one of the 2027 contracts changes. Titles and dates of all articles are in `src/pages/guide.ts`; `/guides` lists them.
+
+Dates: `updated` on a driver is the day the contract was last checked and is shown as "Last checked". It sits in a `<time>` tag, which `scripts/prerender.mjs` ignores when it decides whether a page has changed, so a check without changes does not give a new date in the sitemap. The date in `src/Privacy.tsx` is written by hand: change it only when the policy changes.
+
+**On 1 January 2027** Jonathan Wheatley takes over from Adrian Newey as Aston Martin team principal: make him the principal in `principals.json` and `teamInfo.json`, and move Newey to `former` (reason `handover`, next `stays`).
 
 `npm run build` renders a social preview image for each driver and the market page into `public/og/` (`scripts/og-images.mjs`, using Playwright and the Barlow fonts in `scripts/og/`). Where Playwright isn't installed, the committed images are kept. Seasons in `f1data.json`: `nextSeason` is the season the site is about (its grid, its contracts), and `currentSeason` is the season being raced or last raced. The yearly cycle:
 

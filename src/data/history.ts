@@ -64,7 +64,7 @@ export interface TeamInfo {
   /** ISO country code of the base. */
   country: string;
 }
-const info = teamInfoJson as unknown as Record<string, TeamInfo> & { _sources: { label: string; url: string }[] };
+const info = teamInfoJson as unknown as Record<string, TeamInfo> & { _sources: { label: string; url: string; team?: string }[] };
 export const teamInfo = (id: string): TeamInfo | undefined => (id.startsWith('_') ? undefined : info[id]);
 export const teamInfoSources = info._sources;
 

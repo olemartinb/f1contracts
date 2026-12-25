@@ -4,10 +4,10 @@
     "isack-hadjar": "Red Bull ha esercitato a settembre 2026 l'opzione per il 2027. Il team principal Laurent Mekies ha definito il contratto di base a lunghissimo termine, senza indicare una scadenza.",
     "lando-norris": "Campione del mondo 2025. Ha firmato ad agosto 2026 fino almeno alla fine del 2030, con un'opzione pluriennale successiva. Nel 2027 torna al numero 4.",
     "oscar-piastri": "Rinnovo pluriennale firmato a marzo 2025. McLaren non ha indicato la scadenza; la stampa parla di almeno il 2028.",
-    "charles-leclerc": "Rinnovato prima del GP di Monaco 2026. Ferrari non ha comunicato la durata; Sky Sports riporta fino alla fine del 2028.",
+    "charles-leclerc": "Rinnovato prima del GP di Monaco 2026. Ferrari non ha comunicato la durata; Sky Sports riporta fino alla fine del 2028, mentre secondo The Race va oltre il 2030.",
     "lewis-hamilton": "Ferrari non ha mai confermato la durata. Secondo la stampa arriva fino al 2027, con un'opzione per il 2028 che solo Hamilton può esercitare.",
-    "george-russell": "Contratto uno più uno firmato nel 2025. Toto Wolff lo ha confermato per il 2027.",
-    "kimi-antonelli": "Campione del mondo 2026, titolo conquistato a Città del Messico. Confermato per il 2027; secondo la stampa Mercedes ha opzioni oltre. Nel 2027 tiene il numero 12 invece di usare il numero 1 da campione.",
+    "george-russell": "Nel 2025 ha firmato un contratto che secondo la stampa è un 1+1; Mercedes non ha comunicato la durata. Toto Wolff lo ha confermato per il 2027.",
+    "kimi-antonelli": "Campione del mondo 2026, titolo conquistato a Città del Messico. Confermato per il 2027; secondo la stampa Mercedes avrebbe opzioni anche per gli anni successivi. Nel 2027 tiene il numero 12 invece di usare il numero 1 da campione.",
     "fernando-alonso": "Rinnovato a settembre 2026. Alonso ha detto che il nuovo contratto copre solo il 2027.",
     "lance-stroll": "Rinnovato con Alonso a settembre 2026 con quello che il team ha chiamato un contratto a lungo termine. Nessuna scadenza indicata; almeno il 2027.",
     "alexander-albon": "Rinnovo di un anno annunciato ad agosto 2026.",
@@ -51,7 +51,7 @@
   "salary": {
     "lewis-hamilton": {
       "q": "Lewis Hamilton avrà un taglio dello stipendio nel 2027?",
-      "a": "A dicembre 2026 diversi media hanno riportato che una clausola legata alle prestazioni nel suo contratto Ferrari potrebbe ridurre il suo stipendio fisso 2027 di circa 20 milioni di euro, perché Ferrari non ha vinto il titolo costruttori nelle sue prime due stagioni. Ferrari ha smentito le cifre e i termini del contratto non sono pubblici. La notizia non cambia la durata del contratto: fino al 2027, con un'opzione per il 2028 secondo la stampa."
+      "a": "Ferrari dice di no. A dicembre 2026 diversi media hanno riportato che una clausola avrebbe ridotto il suo stipendio 2027 di circa 20 milioni di euro, perché Ferrari non aveva vinto il titolo costruttori nelle sue prime due stagioni. Un portavoce della Ferrari ha detto ad Auto Motor und Sport che le notizie non sono vere. I termini del contratto non sono pubblici."
     }
   },
   "rumours": {

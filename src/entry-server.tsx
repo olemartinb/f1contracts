@@ -19,7 +19,8 @@ import { ContractsGuidePage } from './pages/ContractsGuidePage';
 import { VerstappenClausePage } from './pages/VerstappenClausePage';
 import { TeamChangesPage } from './pages/TeamChangesPage';
 import { GuidesPage } from './components/GuideLayout';
-import { GUIDE, TEAM_CHANGES, VERSTAPPEN_CLAUSE } from './pages/guide';
+import { OpenSeatsPage } from './pages/OpenSeatsPage';
+import { GUIDE, OPEN_SEATS, TEAM_CHANGES, VERSTAPPEN_CLAUSE } from './pages/guide';
 import { ContactPage } from './pages/ContactPage';
 import NotFound from './pages/NotFound';
 import { AlertPage } from './pages/AlertPages';
@@ -113,6 +114,7 @@ export function pages(site: string): RenderedPage[] {
   for (const l of LANGS) for (const def of pageDefs()) out.push(renderIn(l.code, def, site, true));
   out.push(renderIn('en', { meta: (s) => guideMeta(s, GUIDE), node: () => <ContractsGuidePage /> }, site, false));
   out.push(renderIn('en', { meta: guidesIndexMeta, node: () => <GuidesPage /> }, site, false));
+  out.push(renderIn('en', { meta: (s) => guideMeta(s, OPEN_SEATS), node: () => <OpenSeatsPage /> }, site, false));
   out.push(renderIn('en', { meta: (s) => guideMeta(s, TEAM_CHANGES), node: () => <TeamChangesPage /> }, site, false));
   out.push(renderIn('en', { meta: (s) => guideMeta(s, VERSTAPPEN_CLAUSE), node: () => <VerstappenClausePage /> }, site, false));
   out.push(renderIn('en', { meta: () => privacyMeta(), node: () => <Privacy /> }, site, false));

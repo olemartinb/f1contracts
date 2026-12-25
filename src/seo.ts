@@ -1,6 +1,6 @@
 // Page titles, descriptions, FAQs and structured data for every pre-rendered page, in the current language.
-import { careerOf, changes, data, driverPath, stintYears, getTeam, gridDrivers, lastName, leavingDrivers, teamDrivers, teamPath, type Driver, type Team } from './data';
-import { changeText, href, noteOf, salaryOf, t } from './i18n';
+import { careerOf, changes, data, driverPath, getTeam, gridDrivers, lastName, leavingDrivers, teamDrivers, teamPath, type Driver, type Team } from './data';
+import { changeText, href, noteOf, t } from './i18n';
 import { homeFaq, whenEnds, type FaqItem } from './faq';
 import { currentDriver, nextSeasonChanges, teamInfo } from './data/history';
 import { reserveOf } from './data/reserves';
@@ -35,7 +35,6 @@ export function teamInfoFaq(tm: Team): FaqItem[] {
         successorText(tm),
       ].filter(Boolean).join(' '),
     },
-    { q: x.puQ(tm.name), a: x.puA(tm.name, info.powerUnit, y) },
     ...reserveFaq(tm),
   ];
 }
@@ -100,35 +99,17 @@ export function driverFaq(d: Driver): FaqItem[] {
   const tr = t();
   const f = tr.faq;
   const team = getTeam(d.team).name;
-  const mates = teammatesOf(d);
   const items: FaqItem[] = [];
   if (d.status === 'leaving') {
     items.push({ q: f.isLeavingQ(d.name, team), a: `${f.yes} ${noteOf(d)}` });
   } else {
     items.push(whenEnds(d));
-    items.push({
-      q: f.officialQ(d.name),
-      a: d.basis === 'official' ? f.officialYes(team, lastName(d.name)) : f.officialNo(team, d.source.label),
-    });
-    if (mates.length) {
-      items.push({ q: f.teammateQ(d.name, data.nextSeason), a: `${tr.list(mates.map((m) => f.contractIn(m.name, tr.contractShort(m))))}.` });
-    }
-    if (d.number) items.push({ q: f.numberQ(d.name), a: f.numberA(d.name, d.number, data.currentSeason) });
-    const salary = salaryOf(d);
-    if (salary) items.push({ q: salary.q, a: `${salary.a} ${f.sources}: ${salary.sources.map((x) => x.label).join(', ')}.` });
     const pay = salaryOfDriver(d.id);
     items.push({
       q: f.salaryQ(d.name),
       a: pay ? tx().salaries.driverA(d.name, salarySeason, salaryMoney(pay), salarySource.label) : f.salaryA(d.name, team),
     });
   }
-  const career = careerOf(d);
-  items.push({
-    q: f.careerQ(d.name),
-    a: career.length
-      ? f.careerA(d.name, tr.list(career.map((s) => `${s.team} (${stintYears(s)}${s.standIn ? `, ${tr.driver.standIn}` : ''})`)))
-      : f.careerNone(d.name, team, data.nextSeason),
-  });
   return items;
 }
 
