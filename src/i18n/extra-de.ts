@@ -287,6 +287,15 @@ const extra: ExtraDict = {
     secondA: (list, y) => `${list}, nach der Rookie-Saison ${y}.`,
     link: (y) => `F1-Rookies ${y} →`,
   },
+  search: {
+    label: 'Fahrer, Team oder Teamchef suchen',
+    button: 'Suche',
+    close: 'Schließen',
+    hint: 'Namen eingeben oder Fahrer wählen:',
+    none: 'Nichts gefunden. Versuch es nur mit dem Nachnamen.',
+    count: '{n} Treffer',
+    one: '1 Treffer',
+  },
   builder: {
     eyebrow: 'Dein Tipp',
     h1: 'Bau das',
@@ -295,6 +304,7 @@ const extra: ExtraDict = {
     pool: 'Fahrer',
     empty: 'Freies Cockpit',
     pick: (name) => `Jetzt ein Cockpit für ${name} antippen`,
+    choose: (team) => `Wähle einen Fahrer für ${team}`,
     reset: 'Neu anfangen',
     signed: (y) => `Mit Vertrag für ${y}`,
     others: 'Weitere Fahrer',

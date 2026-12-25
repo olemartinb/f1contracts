@@ -22,7 +22,7 @@ export function YearLinks({ current }: { current?: number }) {
       <li>
         <a
           href={href('/driver-market')}
-          className="inline-block border-2 border-line px-3 py-1.5 font-cond text-lg font-extrabold italic hover:border-paint"
+          className="inline-block border-2 border-line px-3 py-2 font-cond text-lg font-extrabold italic hover:border-paint"
         >
           {data.nextSeason}
         </a>
@@ -32,7 +32,7 @@ export function YearLinks({ current }: { current?: number }) {
           <a
             href={href(`/out-of-contract/${y}`)}
             aria-current={y === current ? 'page' : undefined}
-            className={`inline-block border-2 px-3 py-1.5 font-cond text-lg font-extrabold italic ${
+            className={`inline-block border-2 px-3 py-2 font-cond text-lg font-extrabold italic ${
               y === current ? 'border-paint bg-paint text-tar' : 'border-line hover:border-paint'
             }`}
           >

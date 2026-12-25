@@ -15,7 +15,7 @@ export function AlertForm({ topic, title }: { topic: string; title: string }) {
       </p>
       <p className="mt-2 text-sm text-muted">
         {a.body}{' '}
-        <a href="/privacy" className="underline underline-offset-4 hover:text-paint">
+        <a href="/privacy" className="tap underline underline-offset-4 hover:text-paint">
           {a.privacy}
         </a>
       </p>
@@ -33,10 +33,10 @@ export function AlertForm({ topic, title }: { topic: string; title: string }) {
             maxLength={254}
             autoComplete="email"
             placeholder={a.emailLabel}
-            className="w-full border-2 border-line bg-tar px-3 py-2 text-paint placeholder:text-muted focus:border-flag focus:outline-none"
+            className="w-full border-2 border-edge bg-tar px-3 py-2.5 text-base text-paint placeholder:text-muted focus:border-flag focus:outline-none"
           />
         </label>
-        <button type="submit" className="bg-flag px-4 py-2 font-semibold text-tar hover:opacity-90">
+        <button type="submit" className="bg-flag px-4 py-3 font-semibold text-tar hover:opacity-90">
           {a.button}
         </button>
       </div>

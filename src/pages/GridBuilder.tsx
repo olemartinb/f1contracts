@@ -1,6 +1,6 @@
 // /grid-builder: an interactive prediction of next-but-one season's grid. Pre-rendered with the drivers
 // already signed for that season, then hydrated in the browser (src/main.tsx).
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { data, gridDrivers, leavingDrivers } from '../data';
 import { juniors, rumours } from '../data/history';
@@ -70,6 +70,9 @@ export default function GridBuilderPage() {
   const b = tx().builder;
   const [seats, setSeats] = useState<(string | null)[]>(initialSeats);
   const [picked, setPicked] = useState<string | null>(null);
+  /** An empty seat tapped first: the next driver picked goes there. */
+  const [target, setTarget] = useState<number | null>(null);
+  const pool = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const saved = load();
@@ -87,7 +90,13 @@ export default function GridBuilderPage() {
 
   const placeAt = (i: number) => {
     if (!picked) {
-      if (seats[i]) setPicked(seats[i]);
+      if (seats[i]) {
+        setPicked(seats[i]);
+        setTarget(null);
+      } else {
+        setTarget(i);
+        pool.current?.scrollIntoView({ block: 'start' });
+      }
       return;
     }
     const next = seats.map((k) => (k === picked ? null : k));
@@ -95,9 +104,20 @@ export default function GridBuilderPage() {
     save(next);
     setPicked(null);
   };
+  const pick = (key: string) => {
+    if (target === null) {
+      setPicked(picked === key ? null : key);
+      return;
+    }
+    save(seats.map((k, i) => (i === target ? key : k)));
+    document.getElementById(`seat-${target}`)?.focus({ preventScroll: true });
+    document.getElementById(`seat-${target}`)?.scrollIntoView({ block: 'center' });
+    setTarget(null);
+  };
   const clearAt = (i: number) => save(seats.map((k, j) => (j === i ? null : k)));
   const reset = () => {
     setPicked(null);
+    setTarget(null);
     save(initialSeats());
   };
 
@@ -119,12 +139,12 @@ export default function GridBuilderPage() {
         <p className="mt-4 border-l-4 border-flag pl-3 text-sm">{b.noscript}</p>
       </noscript>
 
-      <div className="sticky top-0 z-10 -mx-4 mt-8 border-b border-line bg-tar/95 px-4 py-3 backdrop-blur sm:mx-0 sm:px-0">
+      <div className="sticky top-14 z-10 -mx-4 mt-8 border-b border-line bg-tar/95 px-4 py-3 backdrop-blur sm:mx-0 sm:px-0">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="min-h-[1.5rem] text-sm font-semibold text-flag" aria-live="polite">
-            {pickedName ? b.pick(pickedName) : ''}
+            {pickedName ? b.pick(pickedName) : target !== null ? b.choose(data.teams[Math.floor(target / 2)].name) : ''}
           </p>
-          <button type="button" onClick={reset} className="border-2 border-line px-3 py-1.5 text-sm font-semibold hover:border-paint">
+          <button type="button" onClick={reset} className="border-2 border-line px-3 py-2.5 text-sm font-semibold hover:border-paint">
             {b.reset}
           </button>
         </div>
@@ -145,21 +165,22 @@ export default function GridBuilderPage() {
                   <div key={slot} className="relative">
                     <button
                       type="button"
+                      id={`seat-${i}`}
                       onClick={() => placeAt(i)}
                       aria-label={e ? `${tm.name}: ${e.name}` : `${tm.name}: ${b.empty}`}
                       className={`flex min-h-[3rem] w-full items-center px-2 py-1.5 text-left text-sm font-semibold ${
                         e ? '' : 'border-2 border-dashed border-line text-muted'
-                      } ${picked && picked === k ? 'outline outline-2 outline-flag' : ''} ${picked && !e ? 'border-flag text-flag' : ''}`}
+                      } ${picked && picked === k ? 'outline outline-2 outline-flag' : ''} ${(picked && !e) || target === i ? 'border-flag text-flag' : ''}`}
                       style={e ? { background: tm.color, color: inkOn(tm.color) } : undefined}
                     >
-                      <span className="pr-5 leading-tight">{e ? e.name : b.empty}</span>
+                      <span className={`leading-tight ${e ? 'pr-8' : ''}`}>{e ? e.name : b.empty}</span>
                     </button>
                     {e && (
                       <button
                         type="button"
                         onClick={() => clearAt(i)}
                         aria-label={`${tm.name}: ${e.name} ✕`}
-                        className="absolute right-1 top-1 p-0.5"
+                        className="absolute inset-y-0 right-0 flex w-10 items-center justify-center"
                         style={{ color: inkOn(tm.color) }}
                       >
                         <X className="h-4 w-4" aria-hidden />
@@ -173,7 +194,9 @@ export default function GridBuilderPage() {
         ))}
       </div>
 
-      <H2>{b.pool}</H2>
+      <div ref={pool} className="scroll-mt-32">
+        <H2>{b.pool}</H2>
+      </div>
       {groups.map(([title, list]) =>
         list.length ? (
           <div key={title} className="mb-6">
@@ -183,9 +206,9 @@ export default function GridBuilderPage() {
                 <li key={e.key}>
                   <button
                     type="button"
-                    onClick={() => setPicked(picked === e.key ? null : e.key)}
+                    onClick={() => pick(e.key)}
                     aria-pressed={picked === e.key}
-                    className={`border-2 px-3 py-1.5 text-sm font-semibold ${
+                    className={`border-2 px-3 py-2.5 text-sm font-semibold ${
                       picked === e.key ? 'border-flag bg-flag text-tar' : 'border-line hover:border-paint'
                     }`}
                     style={e.color && picked !== e.key ? { borderLeftColor: e.color, borderLeftWidth: 6 } : undefined}

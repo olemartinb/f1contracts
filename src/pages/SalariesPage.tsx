@@ -63,8 +63,8 @@ export function SalariesPage() {
                 <td className="py-3 pl-3 pr-1 font-cond text-lg font-black italic tabular-nums text-muted sm:pl-4">
                   {rank === i + 1 ? rank : ''}
                 </td>
-                <th scope="row" className="px-3 py-3 font-normal">
-                  <a href={href(driverPath(d))} className="font-cond text-lg font-black uppercase italic leading-tight hover:text-flag">
+                <th scope="row" className="relative px-3 py-3 font-normal">
+                  <a href={href(driverPath(d))} className="stretch font-cond text-lg font-black uppercase italic leading-tight hover:text-flag">
                     {d.name}
                   </a>
                   <span className="block text-sm text-muted">

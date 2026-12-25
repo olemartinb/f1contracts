@@ -290,6 +290,15 @@ const extra: ExtraDict = {
     secondA: (list, y) => `${list}, après une saison de rookie en ${y}.`,
     link: (y) => `Rookies de F1 en ${y} →`,
   },
+  search: {
+    label: 'Chercher un pilote, une écurie ou un directeur',
+    button: 'Chercher',
+    close: 'Fermer',
+    hint: 'Tapez un nom ou choisissez un pilote :',
+    none: 'Aucun résultat. Essayez avec le nom de famille seul.',
+    count: '{n} résultats',
+    one: '1 résultat',
+  },
   builder: {
     eyebrow: 'Votre pronostic',
     h1: 'Composez la',
@@ -298,6 +307,7 @@ const extra: ExtraDict = {
     pool: 'Pilotes',
     empty: 'Baquet libre',
     pick: (name) => `Touchez maintenant un baquet pour ${name}`,
+    choose: (team) => `Choisissez un pilote pour ${team}`,
     reset: 'Recommencer',
     signed: (y) => `Sous contrat pour ${y}`,
     others: 'Autres pilotes',

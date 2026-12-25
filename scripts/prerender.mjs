@@ -17,7 +17,7 @@ const ssrDir = path.join(root, 'dist-ssr');
 const siteUrl = (process.env.SITE_URL?.trim() || 'https://www.f1-contracts.com').replace(/\/+$/, '');
 const beaconToken = process.env.CF_BEACON_TOKEN?.trim() || undefined;
 
-const { pages, notFoundPages, alertPages, alertData, adsense, feedItems, LANGS, htmlLang, missing } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href);
+const { pages, notFoundPages, alertPages, alertData, adsense, feedItems, searchIndexes, LANGS, htmlLang, missing } = await import(pathToFileURL(path.join(ssrDir, 'entry-server.js')).href);
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const jsonLd = (obj) => JSON.stringify(obj).replace(/</g, '\\u003c');
@@ -44,6 +44,10 @@ for (const prefix of ['barlow-condensed-latin-900-italic', 'barlow-latin-400-nor
   const file = assetFiles.find((f) => f.startsWith(prefix) && f.endsWith('.woff2'));
   if (file) shared.push(`<link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin />`);
 }
+// Site search (src/search/client.ts). `src` comes first so the tag is not removed with the app script below.
+const searchFile = assetFiles.find((f) => /^search-.*\.js$/.test(f));
+if (!searchFile) throw new Error('dist/assets has no search script');
+shared.push(`<script src="/assets/${searchFile}" type="module"></script>`);
 if (beaconToken) {
   shared.push(
     `<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='${jsonLd({ token: beaconToken })}'></script>`,
@@ -161,6 +165,9 @@ await writeFile(
 
 const gaps = missing();
 if (gaps.length) throw new Error(`Missing translations (add them to src/i18n/content/*.json):\n  ${gaps.join('\n  ')}`);
+
+// The search index of each language
+for (const { url, index } of searchIndexes()) await writeFile(path.join(dist, url), JSON.stringify(index));
 
 // robots.txt and sitemap.xml
 await writeFile(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);

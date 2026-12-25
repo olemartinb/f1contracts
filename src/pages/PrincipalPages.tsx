@@ -58,8 +58,8 @@ export function PrincipalsIndex() {
             const team = principalTeam(p);
             return (
               <tr key={p.id} className="border-b border-line align-top">
-                <th scope="row" className="border-l-4 px-3 py-3 font-normal sm:px-4" style={{ borderLeftColor: team.color }}>
-                  <a href={href(principalPath(p))} className="font-cond text-lg font-black uppercase italic leading-tight hover:text-flag">
+                <th scope="row" className="relative border-l-4 px-3 py-3 font-normal sm:px-4" style={{ borderLeftColor: team.color }}>
+                  <a href={href(principalPath(p))} className="stretch font-cond text-lg font-black uppercase italic leading-tight hover:text-flag">
                     {p.name}
                   </a>
                   <span className="block text-sm text-muted">
@@ -86,7 +86,7 @@ export function PrincipalsIndex() {
           <ul className="divide-y divide-line border-y border-line">
             {formerPrincipals.map((p) => (
               <li key={p.id} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 py-3">
-                <a href={href(principalPath(p))} className="font-cond text-lg font-black uppercase italic leading-tight hover:text-flag">
+                <a href={href(principalPath(p))} className="tap font-cond text-lg font-black uppercase italic leading-tight hover:text-flag">
                   {p.name}
                 </a>
                 <span className="text-sm text-muted">
@@ -118,7 +118,7 @@ function Sources({ items }: { items: { label: string; url: string }[] }) {
     <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
       <span className="text-muted">{t().faq.sources}:</span>
       {items.map((s) => (
-        <a key={s.url} href={s.url} target="_blank" rel="noopener" className="inline-flex items-center gap-1 font-semibold text-flag hover:underline">
+        <a key={s.url} href={s.url} target="_blank" rel="noopener" className="inline-flex min-h-[36px] items-center gap-1 font-semibold text-flag hover:underline">
           {s.label}
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
         </a>
@@ -137,14 +137,14 @@ function OtherBosses({ not }: { not: string }) {
           .filter((o) => o.id !== not)
           .map((o) => (
             <li key={o.id}>
-              <a href={href(principalPath(o))} className="inline-block border-2 border-line px-3 py-1.5 text-sm font-semibold hover:border-paint">
+              <a href={href(principalPath(o))} className="inline-block border-2 border-line px-3 py-2.5 text-sm font-semibold hover:border-paint">
                 {o.name} <span className="text-muted">· {principalTeam(o).name}</span>
               </a>
             </li>
           ))}
       </ul>
       <p className="mt-10">
-        <a href={href('/team-principals')} className="font-cond text-xl font-black uppercase italic text-flag hover:underline">
+        <a href={href('/team-principals')} className="tap font-cond text-xl font-black uppercase italic text-flag hover:underline">
           {b.indexLink}
         </a>
       </p>
@@ -167,7 +167,7 @@ export function PrincipalPage({ principal: p }: { principal: Principal }) {
       ]}
     >
       <Eyebrow>
-        <a href={href(teamPath(team))} className="hover:underline">
+        <a href={href(teamPath(team))} className="tap hover:underline">
           {b.eyebrowOne(team.name)}
         </a>
       </Eyebrow>
@@ -176,7 +176,7 @@ export function PrincipalPage({ principal: p }: { principal: Principal }) {
 
       <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
         <Fact label={b.colTeam}>
-          <a href={href(teamPath(team))} className="hover:text-flag">
+          <a href={href(teamPath(team))} className="tap hover:text-flag">
             {team.name}
           </a>
         </Fact>
@@ -218,7 +218,7 @@ export function FormerPrincipalPage({ principal: p }: { principal: FormerPrincip
       ]}
     >
       <Eyebrow>
-        <a href={href(teamPath(team))} className="hover:underline">
+        <a href={href(teamPath(team))} className="tap hover:underline">
           {b.former.eyebrow(team.name)}
         </a>
       </Eyebrow>
@@ -227,7 +227,7 @@ export function FormerPrincipalPage({ principal: p }: { principal: FormerPrincip
 
       <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
         <Fact label={b.colTeam}>
-          <a href={href(teamPath(team))} className="hover:text-flag">
+          <a href={href(teamPath(team))} className="tap hover:text-flag">
             {team.name}
           </a>
         </Fact>

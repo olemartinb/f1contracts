@@ -34,6 +34,7 @@ import { rumours, seasons } from './data/history';
 import { ReservesPage } from './pages/ReservesPage';
 import { formerPrincipalMeta, reservesMeta, builderMeta, aboutMeta, guideMeta, guidesIndexMeta, contactMeta, compareIndexMeta, compareMeta, rookiesMeta, formerIndexMeta, principalMeta, principalsMeta, salariesMeta, juniorsMeta, latamMeta, pastMeta, rumoursMeta, seasonMeta, seasonsIndexMeta } from './seo-extra';
 import { adsense } from './config';
+import { searchIndex } from './search/data';
 import { changes, data, driverById, driverPath, teamById, teamPath } from './data';
 import { changeKey, changeText, formatChangeDate, href, LANGS, missingTranslations, setLang, setPath, t, type Lang } from './i18n';
 import {
@@ -128,6 +129,16 @@ export function notFoundPages() {
     setLang(l.code);
     setPath('/');
     return { lang: l.code, url: href('/404.html'), title: `${notFoundTitle()} | F1 Contracts`, html: html(<NotFound />) };
+  });
+  setLang('en');
+  return out;
+}
+
+/** The site search's index, one per language. */
+export function searchIndexes() {
+  const out = LANGS.map((l) => {
+    setLang(l.code);
+    return { url: href('/search-index.json'), index: searchIndex() };
   });
   setLang('en');
   return out;

@@ -33,6 +33,7 @@ const bytes = (path) => new Uint8Array(packed, assets[path].start, assets[path].
 function cacheControl(path) {
   if (path.startsWith('/assets/')) return 'public, max-age=31536000, immutable';
   if (path.endsWith('.html')) return 'public, max-age=0, must-revalidate';
+  if (path.endsWith('/search-index.json')) return 'public, max-age=600'; // has contract years, like the pages
   return 'public, max-age=86400';
 }
 
