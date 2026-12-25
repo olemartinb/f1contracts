@@ -36,8 +36,8 @@ export function ReservesPage() {
             const confirmed = row.season >= y && row.drivers.length > 0;
             return (
               <tr key={team.id} className="border-b border-line align-top">
-                <th scope="row" className="border-l-4 px-3 py-3 font-semibold sm:px-4" style={{ borderLeftColor: team.color }}>
-                  <a href={href(teamPath(team))} className="hover:text-flag">
+                <th scope="row" className="relative border-l-4 px-3 py-3 font-semibold sm:px-4" style={{ borderLeftColor: team.color }}>
+                  <a href={href(teamPath(team))} className="stretch hover:text-flag">
                     {team.name}
                   </a>
                 </th>
@@ -45,10 +45,10 @@ export function ReservesPage() {
                   <span className={`font-cond text-lg font-black uppercase italic leading-tight ${confirmed ? '' : 'text-muted'}`}>
                     {row.drivers.length ? tr.list(row.drivers) : x.team.reserveNone}
                   </span>
-                  <span className="mt-0.5 flex flex-wrap gap-x-3 text-sm text-muted">
+                  <span className="mt-0.5 flex flex-wrap items-center gap-x-3 text-sm text-muted">
                     <span>{row.season >= y ? row.drivers.length > 0 && r.confirmed(y) : x.team.reserveOld(row.season, y)}</span>
                     {row.sources.map((s) => (
-                      <a key={s.url} href={s.url} target="_blank" rel="noopener" className="inline-flex items-center gap-0.5 font-semibold text-flag hover:underline">
+                      <a key={s.url} href={s.url} target="_blank" rel="noopener" className="inline-flex min-h-[32px] items-center gap-0.5 font-semibold text-flag hover:underline">
                         {s.label}
                         <ArrowUpRight className="h-3 w-3" aria-hidden />
                       </a>

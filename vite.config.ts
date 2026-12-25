@@ -28,6 +28,8 @@ function slimData(): Plugin {
 }
 
 // https://vitejs.dev/config/
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [slimData(), react()],
-});
+  // The site search is its own small script, loaded on every page (scripts/prerender.mjs adds the tag).
+  build: { rollupOptions: { input: isSsrBuild ? undefined : { index: 'index.html', search: 'src/search/client.ts' } } },
+}));

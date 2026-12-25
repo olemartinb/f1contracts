@@ -18,11 +18,11 @@ function TeamExtras({ teamId }: { teamId: string }) {
   const pair = pairs.find((p) => p.team.id === teamId);
   if (!boss && !pair) return null;
   return (
-    <span className="mt-0.5 flex flex-wrap gap-x-3 text-sm font-normal text-muted">
+    <span className="flex flex-wrap items-center gap-x-4 text-sm font-normal text-muted">
       {boss && (
         <span>
           {boss.title === 'advisor' ? x.team.advisor : boss.title === 'interim' ? x.team.interim : x.team.principal}:{' '}
-          <a href={href(principalPath(boss))} className="font-semibold text-paint hover:text-flag">
+          <a href={href(principalPath(boss))} className="inline-block py-1.5 font-semibold text-paint hover:text-flag">
             {boss.name}
           </a>
           {boss.successor && (
@@ -36,7 +36,7 @@ function TeamExtras({ teamId }: { teamId: string }) {
         </span>
       )}
       {pair && (
-        <a href={href(pairPath(pair))} className="font-semibold text-flag hover:underline">
+        <a href={href(pairPath(pair))} className="inline-block py-1.5 font-semibold text-flag hover:underline">
           {x.gridMore.compare} →
         </a>
       )}
@@ -73,7 +73,7 @@ export function GridPage() {
           <tbody key={team.id} className="border-b border-line">
             <tr>
               <th scope="colgroup" colSpan={2} className="border-l-4 px-4 pb-1 pt-4" style={{ borderLeftColor: team.color }}>
-                <a href={href(teamPath(team))} className="font-cond text-xl font-black uppercase italic hover:text-flag">
+                <a href={href(teamPath(team))} className="block font-cond text-xl font-black uppercase italic hover:text-flag">
                   {team.name}
                 </a>
                 <TeamExtras teamId={team.id} />
@@ -83,19 +83,21 @@ export function GridPage() {
               .filter((d) => d.team === team.id)
               .map((d) => (
                 <tr key={d.id}>
-                  <td className="border-l-4 px-4 py-2" style={{ borderLeftColor: team.color }}>
-                    <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                      <span className="w-7 text-right font-cond text-xl font-black italic tabular-nums" style={{ color: textColor(team.color) }}>
+                  <td className="relative border-l-4 px-4 py-2.5" style={{ borderLeftColor: team.color }}>
+                    <span className="flex items-center gap-x-2">
+                      <span className="w-7 shrink-0 text-right font-cond text-xl font-black italic tabular-nums" style={{ color: textColor(team.color) }}>
                         {d.number ?? '?'}
                       </span>
-                      <a href={href(driverPath(d))} className="font-semibold hover:text-flag">
-                        {d.name}
-                      </a>
-                      {d.rookie && <Flag>{tr.rookie}</Flag>}
-                      {d.status === 'unsigned' && <Flag>{tr.unsigned}</Flag>}
+                      <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+                        <a href={href(driverPath(d))} className="stretch font-semibold hover:text-flag">
+                          {d.name}
+                        </a>
+                        {d.rookie && <Flag>{tr.rookie}</Flag>}
+                        {d.status === 'unsigned' && <Flag>{tr.unsigned}</Flag>}
+                      </span>
                     </span>
                   </td>
-                  <td className="px-4 py-2 text-right align-top font-cond text-xl font-black italic tabular-nums">
+                  <td className="px-4 py-2.5 text-right align-top font-cond text-xl font-black italic tabular-nums">
                     {d.contractEnd}
                     {(d.optionYear || d.optionBeyond) && <span className="text-flag">+</span>}
                   </td>
@@ -109,11 +111,11 @@ export function GridPage() {
 
       <H2>{g.newTitle(y)}</H2>
       {changeLines.length ? (
-        <ul className="space-y-2 text-lg leading-relaxed">
+        <ul className="space-y-3 text-lg leading-relaxed">
           {changeLines.map((l) => (
             <li key={l.text}>
               {l.path ? (
-                <a href={href(l.path)} className="font-semibold hover:text-flag">
+                <a href={href(l.path)} className="tap font-semibold hover:text-flag">
                   {l.text}
                 </a>
               ) : (
@@ -126,7 +128,7 @@ export function GridPage() {
         <p className="text-muted">{g.noChanges}</p>
       )}
       <p className="mt-4">
-        <a href={href('/rookies')} className="font-semibold text-flag hover:underline">
+        <a href={href('/rookies')} className="tap font-semibold text-flag hover:underline">
           {tx().rookies.link(y)}
         </a>
       </p>
@@ -140,8 +142,8 @@ export function GridPage() {
       </p>
       <ul className="mt-6 grid gap-x-8 sm:grid-cols-2">
         {out.map((d) => (
-          <li key={d.id} className="flex items-baseline justify-between gap-3 border-b border-line py-2">
-            <a href={href(driverPath(d))} className="font-semibold hover:text-flag">
+          <li key={d.id} className="relative flex items-baseline justify-between gap-3 border-b border-line py-3">
+            <a href={href(driverPath(d))} className="stretch font-semibold hover:text-flag">
               {d.name}
             </a>
             <span className="text-sm text-muted">

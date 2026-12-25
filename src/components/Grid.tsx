@@ -46,7 +46,7 @@ export function Meter({ cells, color, labels = true }: { cells: Cell[]; color: s
         ))}
       </div>
       {labels && (
-        <div className="mt-1 flex gap-[3px] font-cond text-[10px] font-semibold tabular-nums text-muted" aria-hidden>
+        <div className="mt-1 flex gap-[3px] font-cond text-[11px] font-semibold tabular-nums text-muted" aria-hidden>
           {YEARS.map((y) => (
             <span key={y} className="flex-1">
               {String(y).slice(2)}
@@ -61,7 +61,7 @@ export function Meter({ cells, color, labels = true }: { cells: Cell[]; color: s
 
 export function Flag({ children }: { children: React.ReactNode }) {
   return (
-    <span className="inline-block bg-flag px-1.5 py-px align-middle font-body text-[10px] font-bold uppercase not-italic leading-tight tracking-wider text-tar">
+    <span className="inline-block bg-flag px-1.5 py-px align-middle font-body text-[11px] font-bold uppercase not-italic leading-tight tracking-wider text-tar">
       {children}
     </span>
   );
@@ -129,7 +129,7 @@ function Slot({
               <span className="block truncate text-xs text-muted sm:text-sm">{team.name}</span>
             </span>
             <span className="hidden shrink-0 text-right sm:block">
-              <span className="block font-body text-[10px] font-semibold uppercase tracking-widest text-muted">{endLabel}</span>
+              <span className="block font-body text-[11px] font-semibold uppercase tracking-widest text-muted">{endLabel}</span>
               <span className="block font-cond text-3xl font-black italic leading-none tabular-nums">{endYear}</span>
             </span>
           </span>
@@ -141,7 +141,7 @@ function Slot({
           <span className="mt-2 flex items-end justify-between gap-2">
             {/* Phones: end year sits here so the name gets the full width above. */}
             <span className="min-w-0 sm:hidden">
-              <span className="block font-body text-[9px] font-semibold uppercase tracking-widest text-muted">{endLabel}</span>
+              <span className="block font-body text-[11px] font-semibold uppercase tracking-wide text-muted">{endLabel}</span>
               <span className="block font-cond text-xl font-black italic leading-none tabular-nums">{endYear}</span>
             </span>
             <span className="flex flex-wrap gap-1 max-sm:hidden">{flags}</span>
@@ -166,29 +166,31 @@ function Slot({
             <button
               type="button"
               onClick={onToggle}
-              className="-mr-1 -mt-1 shrink-0 p-1 text-muted hover:text-paint"
+              className="-mr-3 -mt-3 shrink-0 p-3 text-muted hover:text-paint"
               aria-label={tr.closeDetails(driver.name)}
             >
               <X className="h-5 w-5" />
             </button>
           </div>
           <p className="mt-3 leading-relaxed">{noteOf(driver)}</p>
+          <div className="mt-2 flex flex-wrap items-center gap-x-5">
+          <a
+            href={href(driverPath(driver))}
+            className="inline-flex min-h-[44px] items-center gap-1 font-semibold underline underline-offset-4"
+          >
+            {tr.fullPage}
+          </a>
           <a
             href={driver.source.url}
             target="_blank"
             rel="noopener"
-            className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-flag underline-offset-4 hover:underline"
+            className="inline-flex min-h-[44px] items-center gap-1 text-sm font-semibold text-flag underline-offset-4 hover:underline"
           >
             {tr.source}: {driver.source.label}
             <ArrowUpRight className="h-4 w-4" aria-hidden />
           </a>
-          <time dateTime={driverUpdated(driver)} className="ml-4 mt-3 inline-block text-sm text-muted">{tr.checkedOn(formatShortDate(driverUpdated(driver)))}</time>
-          <a
-            href={href(driverPath(driver))}
-            className="mt-3 ml-4 inline-flex items-center gap-1 text-sm font-semibold underline underline-offset-4"
-          >
-            {tr.fullPage}
-          </a>
+          <time dateTime={driverUpdated(driver)} className="inline-block py-1 text-sm text-muted">{tr.checkedOn(formatShortDate(driverUpdated(driver)))}</time>
+          </div>
         </div>
       </details>
     </li>
@@ -235,7 +237,14 @@ export function Grid() {
   // Close the open slot on Escape or a tap outside it.
   useEffect(() => {
     if (!openId) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpenId(null);
+    const panel = document.getElementById(`slot-${openId}`);
+    // The panel hangs below its slot, so near the bottom of the screen it would open out of sight.
+    panel?.scrollIntoView({ block: 'nearest' });
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (panel?.contains(document.activeElement)) panel.parentElement?.querySelector('summary')?.focus();
+      setOpenId(null);
+    };
     const onDown = (e: PointerEvent) => {
       const slot = (e.target as Element).closest?.('[data-slot]');
       if (!slot || slot.getAttribute('data-slot') !== openId) setOpenId(null);
@@ -259,7 +268,7 @@ export function Grid() {
               type="button"
               onClick={() => chooseView(v)}
               aria-pressed={view === v}
-              className={`px-3 py-1.5 font-cond text-base font-extrabold uppercase italic tracking-wide transition ${
+              className={`px-3 py-2 font-cond text-base font-extrabold uppercase italic tracking-wide transition ${
                 view === v ? 'bg-paint text-tar' : 'text-muted hover:text-paint'
               }`}
             >
@@ -274,7 +283,7 @@ export function Grid() {
               type="button"
               onClick={() => setMode(m)}
               aria-pressed={mode === m}
-              className={`px-3 py-1.5 font-cond text-base font-extrabold uppercase italic tracking-wide transition ${
+              className={`px-3 py-2 font-cond text-base font-extrabold uppercase italic tracking-wide transition ${
                 mode === m ? 'bg-paint text-tar' : 'text-muted hover:text-paint'
               }`}
             >
@@ -290,7 +299,7 @@ export function Grid() {
               id="team-filter"
               value={team}
               onChange={(e) => setTeam(e.target.value)}
-              className="w-full appearance-none border-2 border-line bg-tar2 py-2 pl-3 pr-9 text-sm text-paint focus:border-flag focus:outline-none sm:w-48"
+              className="w-full appearance-none border-2 border-edge bg-tar2 py-2.5 pl-3 pr-9 text-base text-paint focus:border-flag focus:outline-none sm:w-48"
             >
               <option value="all">{g.allTeams}</option>
               {data.teams.map((t) => (
@@ -310,7 +319,7 @@ export function Grid() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder={g.searchPlaceholder}
-              className="w-full border-2 border-line bg-tar2 py-2 pl-9 pr-3 text-sm text-paint placeholder:text-muted focus:border-flag focus:outline-none sm:w-60"
+              className="w-full border-2 border-edge bg-tar2 py-2.5 pl-9 pr-3 text-base text-paint placeholder:text-muted focus:border-flag focus:outline-none sm:w-60"
             />
           </label>
         </div>
@@ -385,7 +394,7 @@ function ContractList({ rows, mode }: { rows: Driver[]; mode: SortMode }) {
                       </span>
                     </span>
                     <span className="shrink-0 text-right">
-                      <span className="block font-body text-[9px] font-semibold uppercase tracking-widest text-muted">{tr.endLabel(d)}</span>
+                      <span className="block font-body text-[11px] font-semibold uppercase tracking-widest text-muted">{tr.endLabel(d)}</span>
                       <span className="block font-cond text-xl font-black italic leading-none tabular-nums">
                         {d.contractEnd}
                         {(d.optionYear || d.optionBeyond) && <span className="text-flag">+</span>}
@@ -426,7 +435,7 @@ function Legend() {
         {g.legendUnsigned}
       </li>
       <li className="flex items-center gap-2">
-        <span className="font-body text-[10px] font-semibold uppercase tracking-widest text-paint">{g.legendReportedTag}</span>
+        <span className="font-body text-[11px] font-semibold uppercase tracking-widest text-paint">{g.legendReportedTag}</span>
         {g.legendReported}
       </li>
     </ul>

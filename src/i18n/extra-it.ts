@@ -288,6 +288,15 @@ const extra: ExtraDict = {
     secondA: (list, y) => `${list}, dopo la stagione da esordiente nel ${y}.`,
     link: (y) => `Esordienti in F1 nel ${y} →`,
   },
+  search: {
+    label: 'Cerca pilota, team o team principal',
+    button: 'Cerca',
+    close: 'Chiudi',
+    hint: 'Scrivi un nome o scegli un pilota:',
+    none: 'Nessun risultato. Prova solo con il cognome.',
+    count: '{n} risultati',
+    one: '1 risultato',
+  },
   builder: {
     eyebrow: 'Il tuo pronostico',
     h1: 'Costruisci la',
@@ -296,6 +305,7 @@ const extra: ExtraDict = {
     pool: 'Piloti',
     empty: 'Sedile libero',
     pick: (name) => `Ora tocca un sedile per ${name}`,
+    choose: (team) => `Scegli un pilota per ${team}`,
     reset: 'Ricomincia',
     signed: (y) => `Sotto contratto per il ${y}`,
     others: 'Altri piloti',

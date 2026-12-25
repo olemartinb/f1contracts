@@ -44,25 +44,25 @@ export function CompareIndex() {
 
       <table className="mt-10 w-full border-collapse border-2 border-line text-left">
         <thead>
-          <tr className="border-b-2 border-line text-xs font-semibold uppercase tracking-widest text-muted">
-            <th scope="col" className="px-3 py-3 sm:px-4">{c.colPair}</th>
-            <th scope="col" className="px-3 py-3 text-right">{c.colEnds}</th>
-            <th scope="col" className="px-3 py-3 text-right sm:px-4">{c.colSafer(safeSeason)}</th>
+          <tr className="border-b-2 border-line text-xs font-semibold uppercase max-[359px]:tracking-tight tracking-widest text-muted">
+            <th scope="col" className="px-2 py-3 min-[360px]:px-3 sm:px-4">{c.colPair}</th>
+            <th scope="col" className="px-2 py-3 min-[360px]:px-3 text-right">{c.colEnds}</th>
+            <th scope="col" className="px-2 py-3 min-[360px]:px-3 text-right sm:px-4">{c.colSafer(safeSeason)}</th>
           </tr>
         </thead>
         <tbody>
           {pairs.map((p) => (
             <tr key={p.team.id} className="border-b border-line align-top">
-              <th scope="row" className="border-l-4 px-3 py-3 font-normal sm:px-4" style={{ borderLeftColor: p.team.color }}>
-                <a href={href(pairPath(p))} className="font-cond text-lg font-black uppercase italic leading-tight hover:text-flag">
+              <th scope="row" className="relative border-l-4 px-2 py-3 min-[360px]:px-3 font-normal sm:px-4" style={{ borderLeftColor: p.team.color }}>
+                <a href={href(pairPath(p))} className="stretch font-cond text-lg font-black uppercase italic leading-tight hover:text-flag">
                   {vs(p)}
                 </a>
                 <span className="block text-sm text-muted">{p.team.name}</span>
               </th>
-              <td className="whitespace-nowrap px-3 py-3 text-right font-cond text-lg font-extrabold italic tabular-nums">
+              <td className="px-3 min-[360px]:whitespace-nowrap py-3 text-right font-cond text-base min-[360px]:text-lg font-extrabold italic tabular-nums">
                 <Ends d={p.a} /> · <Ends d={p.b} />
               </td>
-              <td className="px-3 py-3 text-right font-cond text-lg font-extrabold uppercase italic sm:px-4">
+              <td className="px-2 py-3 min-[360px]:px-3 text-right font-cond text-base min-[360px]:text-lg font-extrabold uppercase italic sm:px-4">
                 <SaferCell p={p} />
               </td>
             </tr>
@@ -124,7 +124,7 @@ export function ComparePage({ pair: p }: { pair: Pair }) {
     >
       <div className="mb-4 h-1.5 w-24" style={{ background: p.team.color }} aria-hidden />
       <Eyebrow>
-        <a href={href(teamPath(p.team))} className="hover:underline">
+        <a href={href(teamPath(p.team))} className="tap hover:underline">
           {c.eyebrow(p.team.name, y)}
         </a>
       </Eyebrow>
@@ -136,8 +136,8 @@ export function ComparePage({ pair: p }: { pair: Pair }) {
           <tr className="border-b-2 border-line">
             <td className="w-[34%] px-3 py-3 sm:px-4" />
             {ds.map((d) => (
-              <th key={d.id} scope="col" className="px-3 py-3 sm:px-4">
-                <a href={href(driverPath(d))} className="font-cond text-lg font-black uppercase italic leading-tight hover:text-flag sm:text-2xl">
+              <th key={d.id} scope="col" className="relative px-3 py-3 sm:px-4">
+                <a href={href(driverPath(d))} className="stretch font-cond text-lg font-black uppercase italic leading-tight hover:text-flag sm:text-2xl">
                   {d.name}
                 </a>
               </th>
@@ -164,7 +164,7 @@ export function ComparePage({ pair: p }: { pair: Pair }) {
       <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
         <span className="text-muted">{tr.faq.sources}:</span>
         {sources.map((s) => (
-          <a key={s.url} href={s.url} target="_blank" rel="noopener" className="inline-flex items-center gap-1 font-semibold text-flag hover:underline">
+          <a key={s.url} href={s.url} target="_blank" rel="noopener" className="inline-flex min-h-[36px] items-center gap-1 font-semibold text-flag hover:underline">
             {s.label}
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
           </a>
@@ -177,14 +177,14 @@ export function ComparePage({ pair: p }: { pair: Pair }) {
           .filter((o) => o.team.id !== p.team.id)
           .map((o) => (
             <li key={o.team.id}>
-              <a href={href(pairPath(o))} className="inline-block border-2 border-line px-3 py-1.5 text-sm font-semibold hover:border-paint">
+              <a href={href(pairPath(o))} className="inline-block border-2 border-line px-3 py-2.5 text-sm font-semibold hover:border-paint">
                 {vs(o)} <span className="text-muted">· {o.team.name}</span>
               </a>
             </li>
           ))}
       </ul>
       <p className="mt-10">
-        <a href={href('/compare')} className="font-cond text-xl font-black uppercase italic text-flag hover:underline">
+        <a href={href('/compare')} className="tap font-cond text-xl font-black uppercase italic text-flag hover:underline">
           {c.indexLink}
         </a>
       </p>
@@ -196,7 +196,7 @@ export function ComparePage({ pair: p }: { pair: Pair }) {
 export function CompareLink({ pair: p }: { pair: Pair }) {
   return (
     <p className="mt-4">
-      <a href={href(pairPath(p))} className="font-semibold text-flag hover:underline">
+      <a href={href(pairPath(p))} className="tap font-semibold text-flag hover:underline">
         {tx().compare.link(lastName(p.a.name), lastName(p.b.name))}
       </a>
     </p>

@@ -331,6 +331,15 @@ const en = {
     secondA: (list: string, y: number) => `${list}, after a rookie season in ${y}.`,
     link: (y: number) => `F1 rookies for ${y} →`,
   },
+  search: {
+    label: 'Search driver, team or team boss',
+    button: 'Search',
+    close: 'Close',
+    hint: 'Type a name, or pick a driver:',
+    none: 'Nothing found. Try just the surname.',
+    count: '{n} matches',
+    one: '1 match',
+  },
   builder: {
     eyebrow: 'Your prediction',
     h1: 'Build the',
@@ -340,6 +349,7 @@ const en = {
     pool: 'Drivers',
     empty: 'Empty seat',
     pick: (name: string) => `Now tap a seat for ${name}`,
+    choose: (team: string) => `Choose a driver for ${team}`,
     reset: 'Start again',
     signed: (y: number) => `Signed for ${y}`,
     others: 'Other drivers',

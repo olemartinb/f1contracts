@@ -288,6 +288,15 @@ const extra: ExtraDict = {
     secondA: (list, y) => `${list}, na een rookieseizoen in ${y}.`,
     link: (y) => `F1-rookies voor ${y} →`,
   },
+  search: {
+    label: 'Zoek coureur, team of teambaas',
+    button: 'Zoeken',
+    close: 'Sluiten',
+    hint: 'Typ een naam of kies een coureur:',
+    none: 'Niets gevonden. Probeer alleen de achternaam.',
+    count: '{n} resultaten',
+    one: '1 resultaat',
+  },
   builder: {
     eyebrow: 'Jouw voorspelling',
     h1: 'Bouw de',
@@ -296,6 +305,7 @@ const extra: ExtraDict = {
     pool: 'Coureurs',
     empty: 'Vrij zitje',
     pick: (name) => `Tik nu op een zitje voor ${name}`,
+    choose: (team) => `Kies een coureur voor ${team}`,
     reset: 'Opnieuw beginnen',
     signed: (y) => `Getekend voor ${y}`,
     others: 'Andere coureurs',

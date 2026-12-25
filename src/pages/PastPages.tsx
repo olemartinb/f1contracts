@@ -64,7 +64,7 @@ export function PastDriverPage({ driver: p }: { driver: PastDriver }) {
         <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm">
           <span className="text-muted">{ps.sources}:</span>
           {p.sources.map((s) => (
-            <a key={s.url} href={s.url} target="_blank" rel="noopener" className="inline-flex items-center gap-1 font-semibold text-flag hover:underline">
+            <a key={s.url} href={s.url} target="_blank" rel="noopener" className="inline-flex min-h-[36px] items-center gap-1 font-semibold text-flag hover:underline">
               {s.label}
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
             </a>
@@ -93,7 +93,7 @@ export function PastDriverPage({ driver: p }: { driver: PastDriver }) {
               <li key={s.year}>
                 <a
                   href={href(seasonPath(s.year))}
-                  className="inline-block border-2 border-line px-3 py-1.5 font-cond text-lg font-extrabold italic hover:border-paint"
+                  className="inline-block border-2 border-line px-3 py-2 font-cond text-lg font-extrabold italic hover:border-paint"
                 >
                   F1 {s.year}
                 </a>
@@ -107,10 +107,10 @@ export function PastDriverPage({ driver: p }: { driver: PastDriver }) {
       <Faq items={pastFaq(p)} />
 
       <p className="mt-10 flex flex-wrap gap-x-6 gap-y-2">
-        <a href={href('/drivers/former')} className="font-cond text-xl font-black uppercase italic text-flag hover:underline">
+        <a href={href('/drivers/former')} className="tap font-cond text-xl font-black uppercase italic text-flag hover:underline">
           {ps.indexLink}
         </a>
-        <a href={href('/drivers')} className="font-cond text-xl font-black uppercase italic text-flag hover:underline">
+        <a href={href('/drivers')} className="tap font-cond text-xl font-black uppercase italic text-flag hover:underline">
           {tr.crumbs.drivers} →
         </a>
       </p>

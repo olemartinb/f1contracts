@@ -21,12 +21,12 @@ export function Faq({ items }: { items: { q: string; a: string }[] }) {
   return (
     <div className="divide-y divide-line border-y border-line">
       {items.map((item) => (
-        <details key={item.q} className="group py-4">
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
+        <details key={item.q} className="group">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold">
             <h3 className="text-base sm:text-lg">{item.q}</h3>
             <Plus className="h-5 w-5 shrink-0 text-flag transition group-open:rotate-45" aria-hidden />
           </summary>
-          <p className="mt-3 leading-relaxed text-muted">{item.a}</p>
+          <p className="pb-5 leading-relaxed text-muted">{item.a}</p>
         </details>
       ))}
     </div>
@@ -41,7 +41,7 @@ export function NewsList({ items }: { items: Change[] }) {
           <p className="text-xs font-semibold uppercase tracking-widest text-muted">{formatChangeDate(c.date)}</p>
           <p className="mt-1 leading-relaxed">
             {changeText(c)}{' '}
-            <a href={c.source.url} target="_blank" rel="noopener" className="text-sm font-semibold text-flag hover:underline">
+            <a href={c.source.url} target="_blank" rel="noopener" className="tap text-sm font-semibold text-flag hover:underline">
               {c.source.label}
             </a>
           </p>
@@ -80,7 +80,7 @@ export default function DriverPage({ driver: d }: { driver: Driver }) {
       ]}
     >
       <Eyebrow>
-        <a href={href(teamPath(team))} className="hover:underline">
+        <a href={href(teamPath(team))} className="tap hover:underline">
           {team.name}
         </a>
         {d.number ? ` · #${d.number}` : ''}
@@ -116,8 +116,6 @@ export default function DriverPage({ driver: d }: { driver: Driver }) {
         )}
       </section>
 
-      <AlertForm topic={`driver:${d.id}`} title={tx().alerts.titleDriver(d.name)} />
-
       <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-5 sm:grid-cols-4">
         <Fact label={dr.factTeam}>{team.name}</Fact>
         <Fact label={dr.factNumber(data.currentSeason)}>{d.number ?? dr.tba}</Fact>
@@ -152,11 +150,13 @@ export default function DriverPage({ driver: d }: { driver: Driver }) {
       )}
       {guide && (
         <p className="mt-3">
-          <a href={guide.path} className="font-semibold text-flag underline-offset-4 hover:underline">
+          <a href={guide.path} className="tap font-semibold text-flag underline-offset-4 hover:underline">
             {guide === GUIDE ? guide.nav : `${guide.nav}: what is known`}
           </a>
         </p>
       )}
+
+      <AlertForm topic={`driver:${d.id}`} title={tx().alerts.titleDriver(d.name)} />
 
       {careerOf(d).length > 0 && (
         <>
@@ -187,7 +187,7 @@ export default function DriverPage({ driver: d }: { driver: Driver }) {
           <H2>{tx().rumours.driverTitle}</H2>
           <RumourList items={rumoursFor(d.id)} />
           <p className="mt-4">
-            <a href={href('/rumours')} className="font-semibold text-flag hover:underline">
+            <a href={href('/rumours')} className="tap font-semibold text-flag hover:underline">
               {tx().rumours.seeAll}
             </a>
           </p>
@@ -239,7 +239,7 @@ export default function DriverPage({ driver: d }: { driver: Driver }) {
       <p className="mt-12">
         <a
           href={href('/#grid')}
-          className="inline-flex items-center gap-1 border-2 border-paint px-4 py-2 font-cond text-lg font-extrabold uppercase italic hover:bg-paint hover:text-tar"
+          className="inline-flex items-center gap-1 border-2 border-paint px-4 py-2.5 font-cond text-lg font-extrabold uppercase italic hover:bg-paint hover:text-tar"
         >
           {dr.seeGrid(data.nextSeason)}
         </a>

@@ -2,7 +2,7 @@ import { ArrowUpRight, Plus } from 'lucide-react';
 import { changes, data, driverById, driverPath, getTeam, gridDrivers, lastName, leavingDrivers, teamById, teamPath } from './data';
 import { changeText, formatChangeDate, formatDate, href, noteOf, t } from './i18n';
 import { tx } from './i18n/extra';
-import { MoreLinks, SiteFooter, SiteHeader } from './components/Shell';
+import { MoreLinks, SearchLink, SiteFooter, SiteHeader } from './components/Shell';
 import { Flag, Grid } from './components/Grid';
 import { homeFaq } from './faq';
 import { AdSlot } from './components/AdSlot';
@@ -53,8 +53,8 @@ export default function App() {
       <main>
         {/* Hero */}
         <section className="tarmac">
-          <div className="mx-auto max-w-6xl px-4 pb-14 pt-12 sm:px-6 sm:pb-20 sm:pt-20">
-            <p className="mb-5 font-body text-sm text-muted">
+          <div className="mx-auto max-w-6xl px-4 pb-10 pt-6 sm:px-6 sm:pb-20 sm:pt-20">
+            <p className="mb-3 font-body text-sm sm:mb-5 text-muted">
               {h.updated} <time dateTime={data.updated}>{formatDate(data.updated)}</time>
             </p>
             <h1 className="text-balance break-words font-cond text-[12vw] font-black uppercase italic leading-[0.85] tracking-tight sm:text-8xl lg:text-[124px]">
@@ -62,8 +62,11 @@ export default function App() {
               <span className="outline-text block">{h.h1b(next)}</span>
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">{h.lede}</p>
+            <div className="mt-6">
+              <SearchLink big />
+            </div>
 
-            <dl className="mt-10 grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-4">
+            <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4">
               <Stat value={<>{signed}<span className="text-muted">/{gridDrivers.length}</span></>} label={h.statSigned(next)} />
               <Stat value={expiringNext.length} label={h.statOut(next)} />
               <Stat value={longest} label={h.statLongest(longestNames.join(' & '))} />
@@ -98,12 +101,12 @@ export default function App() {
               {expiringNext.map((d) => {
                 const team = getTeam(d.team);
                 return (
-                  <li key={d.id} className="flex items-center gap-3 border-b border-line py-3">
+                  <li key={d.id} className="relative flex items-center gap-3 border-b border-line py-3">
                     <span className="w-8 text-right font-cond text-2xl font-black italic tabular-nums" style={{ color: textColor(team.color) }}>
                       {d.number ?? '?'}
                     </span>
                     <div className="min-w-0 flex-1">
-                      <a href={href(driverPath(d))} className="block truncate font-cond text-lg font-extrabold uppercase leading-tight hover:text-flag">
+                      <a href={href(driverPath(d))} className="stretch block truncate font-cond text-lg font-extrabold uppercase leading-tight hover:text-flag">
                         {d.name}
                       </a>
                       <p className="text-sm text-muted">{team.name}</p>
@@ -131,7 +134,7 @@ export default function App() {
                         <span className="font-body text-sm font-normal normal-case text-muted">· {getTeam(d.team).name}</span>
                       </p>
                       <p className="text-sm text-muted sm:flex-1">{noteOf(d)}</p>
-                      <a href={d.source.url} target="_blank" rel="noopener" className="inline-flex items-center gap-0.5 text-sm font-semibold text-flag hover:underline">
+                      <a href={d.source.url} target="_blank" rel="noopener" className="inline-flex items-center gap-0.5 text-sm font-semibold text-flag hover:underline tap self-start">
                         {d.source.label} <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
                       </a>
                     </li>
@@ -158,11 +161,11 @@ export default function App() {
                   </p>
                   <p className="mt-1.5 leading-relaxed">
                     {driver ? (
-                      <a href={href(driverPath(driver))} className="hover:text-flag">
+                      <a href={href(driverPath(driver))} className="stretch hover:text-flag">
                         {text}
                       </a>
                     ) : team ? (
-                      <a href={href(teamPath(team))} className="hover:text-flag">
+                      <a href={href(teamPath(team))} className="stretch hover:text-flag">
                         {text}
                       </a>
                     ) : (
@@ -174,7 +177,7 @@ export default function App() {
             })}
           </ol>
           <p className="mt-6">
-            <a href={href('/changes')} className="font-semibold text-flag underline-offset-4 hover:underline">
+            <a href={href('/changes')} className="tap font-semibold text-flag underline-offset-4 hover:underline">
               {h.allChanges}
             </a>
           </p>
@@ -187,26 +190,26 @@ export default function App() {
           <SectionHeading id="teams" eyebrow={h.lineupsEyebrow(next)} title={h.lineupsTitle}>
             {h.lineupsLede(data.teams.length)}
           </SectionHeading>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {data.teams.map((team) => {
               const drivers = gridDrivers.filter((d) => d.team === team.id);
               return (
                 <article key={team.id} className="border-2 border-line bg-tar2">
                   <div className="h-1.5" style={{ background: team.color }} aria-hidden />
-                  <div className="p-5">
+                  <div className="px-5 pb-3 pt-5">
                     <h3 className="font-cond text-2xl font-black uppercase italic leading-none">
-                      <a href={href(teamPath(team))} className="hover:text-flag">
+                      <a href={href(teamPath(team))} className="tap block hover:text-flag">
                         {team.name}
                       </a>
                     </h3>
-                    <ul className="mt-4 space-y-2.5">
+                    <ul className="mt-3">
                       {drivers.map((d) => (
-                        <li key={d.id} className="flex items-center justify-between gap-3">
+                        <li key={d.id} className="relative flex min-h-[44px] items-center justify-between gap-3">
                           <span className="flex min-w-0 items-center gap-2.5">
                             <span className="w-7 shrink-0 text-right font-cond text-xl font-black italic tabular-nums" style={{ color: textColor(team.color) }}>
                               {d.number ?? '?'}
                             </span>
-                            <a href={href(driverPath(d))} className="truncate hover:text-flag">
+                            <a href={href(driverPath(d))} className="stretch truncate hover:text-flag">
                               {d.name}
                             </a>
                             {d.rookie && <Flag>{tr.rookie}</Flag>}
@@ -234,12 +237,12 @@ export default function App() {
             <SectionHeading id="faq" eyebrow={h.faqEyebrow} title={h.faqTitle} />
             <div className="divide-y divide-line border-y border-line">
               {homeFaq().map((item) => (
-                <details key={item.q} className="group py-5">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
+                <details key={item.q} className="group">
+                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-5 font-semibold">
                     <h3 className="text-lg">{item.q}</h3>
                     <Plus className="h-5 w-5 shrink-0 text-flag transition group-open:rotate-45" aria-hidden />
                   </summary>
-                  <p className="mt-3 leading-relaxed text-muted">{item.a}</p>
+                  <p className="pb-5 leading-relaxed text-muted">{item.a}</p>
                 </details>
               ))}
             </div>

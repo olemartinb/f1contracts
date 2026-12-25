@@ -32,7 +32,7 @@ export function DriverCard({ driver, showTeam = true }: { driver: Driver; showTe
           {showTeam && <span className="block text-sm text-muted">{team.name}</span>}
         </span>
         <span className="shrink-0 text-right">
-          <span className="block font-body text-[10px] font-semibold uppercase tracking-widest text-muted">{label}</span>
+          <span className="block font-body text-[11px] font-semibold uppercase tracking-widest text-muted">{label}</span>
           <span className="block font-cond text-2xl font-black italic leading-none tabular-nums">
             {driver.contractEnd}
             {(driver.optionYear || driver.optionBeyond) && <span className="text-flag">+</span>}

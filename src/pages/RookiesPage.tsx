@@ -15,11 +15,11 @@ function NameLink({ name }: { name: string }) {
   const p = d ? undefined : pastByName.get(name);
   const path = d ? driverPath(d) : p ? pastPath(p) : undefined;
   return path ? (
-    <a href={href(path)} className="font-semibold hover:text-flag">
+    <a href={href(path)} className="inline-block py-1.5 font-semibold hover:text-flag">
       {name}
     </a>
   ) : (
-    <span className="font-semibold">{name}</span>
+    <span className="inline-block py-1.5 font-semibold">{name}</span>
   );
 }
 
@@ -75,7 +75,7 @@ export function RookiesPage() {
             ))}
           </ul>
           <p className="mt-4">
-            <a href={href('/juniors')} className="font-semibold text-flag hover:underline">
+            <a href={href('/juniors')} className="tap font-semibold text-flag hover:underline">
               {r.juniorsLink}
             </a>
           </p>
@@ -93,9 +93,9 @@ export function RookiesPage() {
         <tbody>
           {rookiesBySeason().map((s) => (
             <tr key={s.year} className="border-b border-line align-top">
-              <th scope="row" className="px-3 py-3 font-cond text-lg font-black italic tabular-nums sm:px-4">
+              <th scope="row" className="relative px-3 py-3 font-cond text-lg font-black italic tabular-nums sm:px-4">
                 {s.year < data.nextSeason ? (
-                  <a href={href(`/seasons/${s.year}`)} className="hover:text-flag">
+                  <a href={href(`/seasons/${s.year}`)} className="stretch hover:text-flag">
                     {s.year}
                   </a>
                 ) : (
@@ -104,7 +104,7 @@ export function RookiesPage() {
               </th>
               <td className="px-3 py-3 sm:px-4">
                 {s.names.length ? (
-                  <span className="flex flex-wrap gap-x-4 gap-y-1">
+                  <span className="-my-1.5 flex flex-wrap gap-x-4">
                     {s.names.map((n) => (
                       <NameLink key={n} name={n} />
                     ))}

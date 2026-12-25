@@ -8,6 +8,7 @@ export default {
         tar2: '#2F3237',
         paint: '#F4F4F0', // white line paint
         line: '#474A50',
+        edge: '#7F838B', // borders of form fields (3:1 against both backgrounds)
         muted: '#A9ACB3',
         flag: '#FFD400', // yellow flag
       },

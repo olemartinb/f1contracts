@@ -26,7 +26,7 @@ import { Faq } from './DriverPage';
 import { TEAM_CHANGES } from './guide';
 
 const lede = 'mt-6 max-w-2xl text-lg leading-relaxed text-muted';
-const chip = 'inline-block border-2 px-3 py-1.5 font-cond text-lg font-extrabold italic';
+const chip = 'inline-block border-2 px-3 py-2 font-cond text-lg font-extrabold italic';
 
 /** A driver's name, linked to their contract page (current grid) or former-driver page. */
 function Name({ name }: { name: string }) {
@@ -34,7 +34,7 @@ function Name({ name }: { name: string }) {
   const p = d ? undefined : pastByName.get(name);
   const to = d ? driverPath(d) : p ? pastPath(p) : undefined;
   return to ? (
-    <a href={href(to)} className="font-semibold underline-offset-4 hover:text-flag hover:underline">
+    <a href={href(to)} className="tap font-semibold underline-offset-4 hover:text-flag hover:underline">
       {name}
     </a>
   ) : (
@@ -71,7 +71,7 @@ function List({ title, items }: { title: string; items: React.ReactNode[] }) {
     <div>
       <h3 className="mb-2 text-xs font-bold uppercase tracking-[0.2em] text-paint">{title}</h3>
       {items.length ? (
-        <ul className="space-y-1.5">
+        <ul className="space-y-3">
           {items.map((it, i) => (
             <li key={i}>{it}</li>
           ))}
@@ -120,7 +120,7 @@ export function SeasonPage({ season }: { season: Season }) {
             <tr key={tm.team} className="border-b border-line align-top">
               <th scope="row" className="px-4 py-3 font-cond text-lg font-black uppercase italic">{tm.team}</th>
               <td className="px-4 py-3">
-                <span className="flex flex-col gap-1 sm:flex-row sm:gap-4">
+                <span className="-my-1.5 flex flex-col sm:flex-row sm:gap-4 [&>*]:py-1.5">
                   {tm.drivers.map((d) => (
                     <Name key={d} name={d} />
                   ))}
@@ -233,7 +233,7 @@ export function JuniorsPage() {
                 <span className="text-right">
                   <span className="font-cond text-lg font-black uppercase italic">{backerName(d)}</span>
                   {d.seriesTeam && <span className="ml-2 text-sm text-muted">{d.seriesTeam}</span>}
-                  <a href={d.source.url} target="_blank" rel="noopener" className="ml-3 inline-flex items-center gap-0.5 text-xs font-semibold text-flag hover:underline">
+                  <a href={d.source.url} target="_blank" rel="noopener" className="tap ml-3 inline-flex items-center gap-0.5 text-xs font-semibold text-flag hover:underline">
                     {d.source.label}
                     <ArrowUpRight className="h-3 w-3" aria-hidden />
                   </a>
@@ -260,7 +260,7 @@ export function JuniorsPage() {
                     <span className="text-right">
                       <span className="font-cond text-lg font-black uppercase italic">{d.series === 'reserve' ? j.reserve : d.series}</span>
                       {d.seriesTeam && <span className="ml-2 text-sm text-muted">{d.seriesTeam}</span>}
-                      <a href={d.source.url} target="_blank" rel="noopener" className="ml-3 inline-flex items-center gap-0.5 text-xs font-semibold text-flag hover:underline">
+                      <a href={d.source.url} target="_blank" rel="noopener" className="tap ml-3 inline-flex items-center gap-0.5 text-xs font-semibold text-flag hover:underline">
                         {d.source.label}
                         <ArrowUpRight className="h-3 w-3" aria-hidden />
                       </a>
@@ -335,7 +335,7 @@ export function RumourList({ items, heading: Title = 'h3' }: { items: Rumour[]; 
           </p>
           <Title className="mt-2 font-cond text-2xl font-black uppercase italic leading-tight">
             {it.driverId && driverById.get(it.driverId) ? (
-              <a href={href(driverPath(driverById.get(it.driverId)!))} className="hover:text-flag">
+              <a href={href(driverPath(driverById.get(it.driverId)!))} className="tap hover:text-flag">
                 {r.title(it.driver, it.to, it.year)}
               </a>
             ) : (
@@ -345,7 +345,7 @@ export function RumourList({ items, heading: Title = 'h3' }: { items: Rumour[]; 
           <p className="mt-2 max-w-2xl leading-relaxed text-muted">{rumourText(it)}</p>
           <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
             {it.sources.map((s) => (
-              <a key={s.url} href={s.url} target="_blank" rel="noopener" className="inline-flex items-center gap-0.5 font-semibold text-flag hover:underline">
+              <a key={s.url} href={s.url} target="_blank" rel="noopener" className="inline-flex min-h-[36px] items-center gap-0.5 font-semibold text-flag hover:underline">
                 {s.label}
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
               </a>
@@ -372,7 +372,7 @@ export function RumoursPage() {
         <RumourList items={rumours} heading="h2" />
       </div>
       <p className="mt-10">
-        <a href={href('/grid-builder')} className="font-cond text-2xl font-black uppercase italic text-flag hover:underline">
+        <a href={href('/grid-builder')} className="tap font-cond text-2xl font-black uppercase italic text-flag hover:underline">
           {x.builder.cta(y)}
         </a>
       </p>

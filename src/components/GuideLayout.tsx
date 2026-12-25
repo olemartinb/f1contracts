@@ -10,7 +10,7 @@ export function GuideList({ guides }: { guides: Guide[] }) {
     <ul className="space-y-4">
       {guides.map((g) => (
         <li key={g.path}>
-          <a className={guideLink} href={g.path}>{g.nav}</a>
+          <a className={`tap ${guideLink}`} href={g.path}>{g.nav}</a>
           <p className="text-muted">{g.desc}</p>
         </li>
       ))}
@@ -42,7 +42,7 @@ export function GuideLayout({ guide, main, outline, sources, children }: { guide
         {sources && (
           <>
             <H2>Sources</H2>
-            <ul className="list-disc space-y-2 pl-5">
+            <ul className="list-disc space-y-3 pl-5">
               {sources.map(([label, url]) => (
                 <li key={url}>
                   <a className={guideLink} href={url} target="_blank" rel="noopener">{label}</a>

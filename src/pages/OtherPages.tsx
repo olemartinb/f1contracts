@@ -66,7 +66,7 @@ export function TeamPage({ team }: { team: Team }) {
                 info.principalNote === 'advisor' ? x.team.advisor : info.principalNote === 'interim' ? x.team.interim : x.team.principal,
                 <>
                   {boss ? (
-                    <a href={href(principalPath(boss))} className="hover:text-flag">
+                    <a href={href(principalPath(boss))} className="tap hover:text-flag">
                       {info.principal}
                     </a>
                   ) : (
@@ -92,7 +92,7 @@ export function TeamPage({ team }: { team: Team }) {
                             {x.team.reserveOld(reserve.season, data.nextSeason)}
                           </span>
                         )}
-                        <a href={href('/reserve-drivers')} className="block font-body text-xs font-semibold normal-case not-italic text-flag hover:underline">
+                        <a href={href('/reserve-drivers')} className="block py-2 font-body text-sm font-semibold normal-case not-italic text-flag hover:underline">
                           {x.reserves.link}
                         </a>
                       </>,
@@ -134,7 +134,7 @@ export function TeamPage({ team }: { team: Team }) {
       <ul className="flex flex-wrap gap-2">
         {others.map((x) => (
           <li key={x.id}>
-            <a href={href(teamPath(x))} className="inline-flex items-center gap-2 border-2 border-line px-3 py-1.5 text-sm font-semibold hover:border-paint">
+            <a href={href(teamPath(x))} className="inline-flex items-center gap-2 border-2 border-line px-3 py-2.5 text-sm font-semibold hover:border-paint">
               <span className="h-2.5 w-2.5" style={{ background: x.color }} aria-hidden />
               {x.name}
             </a>
@@ -214,7 +214,7 @@ export function DriversIndex() {
         </>
       )}
       <p className="mt-10">
-        <a href={href('/drivers/former')} className="font-cond text-xl font-black uppercase italic text-flag hover:underline">
+        <a href={href('/drivers/former')} className="tap font-cond text-xl font-black uppercase italic text-flag hover:underline">
           {tx().past.indexLink}
         </a>
       </p>
@@ -247,19 +247,19 @@ export function ChangesPage() {
               <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold uppercase tracking-widest text-muted">
                 <time dateTime={c.date}>{formatChangeDate(c.date)}</time>
                 {team && (
-                  <a href={href(teamPath(team))} className="hover:text-paint">
+                  <a href={href(teamPath(team))} className="tap hover:text-paint">
                     {team.name}
                   </a>
                 )}
               </p>
               <p className="mt-2 text-lg leading-relaxed">{changeText(c)}</p>
-              <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm font-semibold">
+              <p className="mt-1 flex flex-wrap items-center gap-x-5 text-sm font-semibold">
                 {driver && (
-                  <a href={href(driverPath(driver))} className="text-paint underline-offset-4 hover:underline">
+                  <a href={href(driverPath(driver))} className="inline-flex min-h-[40px] items-center text-paint underline-offset-4 hover:underline">
                     {cp.driverContract(driver.name)}
                   </a>
                 )}
-                <a href={c.source.url} target="_blank" rel="noopener" className="inline-flex items-center gap-0.5 text-flag hover:underline">
+                <a href={c.source.url} target="_blank" rel="noopener" className="inline-flex min-h-[40px] items-center gap-0.5 text-flag hover:underline">
                   {c.source.label} <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
                 </a>
               </p>
