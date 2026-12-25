@@ -44,7 +44,7 @@ export function CompareIndex() {
 
       <table className="mt-10 w-full border-collapse border-2 border-line text-left">
         <thead>
-          <tr className="border-b-2 border-line text-xs font-semibold uppercase max-[359px]:tracking-normal tracking-widest text-muted">
+          <tr className="border-b-2 border-line text-xs font-semibold uppercase max-[359px]:tracking-tight tracking-widest text-muted">
             <th scope="col" className="px-2 py-3 min-[360px]:px-3 sm:px-4">{c.colPair}</th>
             <th scope="col" className="px-2 py-3 min-[360px]:px-3 text-right">{c.colEnds}</th>
             <th scope="col" className="px-2 py-3 min-[360px]:px-3 text-right sm:px-4">{c.colSafer(safeSeason)}</th>
@@ -59,10 +59,10 @@ export function CompareIndex() {
                 </a>
                 <span className="block text-sm text-muted">{p.team.name}</span>
               </th>
-              <td className="px-3 min-[360px]:whitespace-nowrap py-3 text-right font-cond text-lg font-extrabold italic tabular-nums">
+              <td className="px-3 min-[360px]:whitespace-nowrap py-3 text-right font-cond text-base min-[360px]:text-lg font-extrabold italic tabular-nums">
                 <Ends d={p.a} /> · <Ends d={p.b} />
               </td>
-              <td className="px-2 py-3 min-[360px]:px-3 text-right font-cond text-lg font-extrabold uppercase italic sm:px-4">
+              <td className="px-2 py-3 min-[360px]:px-3 text-right font-cond text-base min-[360px]:text-lg font-extrabold uppercase italic sm:px-4">
                 <SaferCell p={p} />
               </td>
             </tr>
