@@ -1,4 +1,5 @@
 // Dutch translations for the season archive, team facts, juniors, Latin America, rumours and grid builder pages.
+import { yearSpan } from './years';
 import type { ExtraDict } from './extra-en';
 
 const extra: ExtraDict = {
@@ -118,7 +119,7 @@ const extra: ExtraDict = {
   },
   past: {
     eyebrow: 'Oud-F1-coureur',
-    h1b: (first, last) => `F1-carrière ${first}–${last}`,
+    h1b: (first, last) => `F1-carrière ${yearSpan(first, last)}`,
     lede: (name, last, team, y) => `${name} reed voor het laatst in de Formule 1 in ${last}, bij ${team}, en staat niet op de grid van ${y}.`,
     nationality: 'Nationaliteit',
     seasons: 'In de F1',
@@ -385,8 +386,8 @@ const extra: ExtraDict = {
     rumoursDesc: (y, names) => `De laatste geruchten over de Formule 1-coureursmarkt voor ${y}: ${names}. Elk gerucht met bronnen en of het ontkend of bevestigd is.`,
     builderTitle: (y) => `Bouw je Formule 1-grid van ${y}: voorspel elk zitje`,
     builderDesc: (y) => `Maak je voorspelling voor de Formule 1-grid van ${y}: zet elke coureur in een zitje.`,
-    pastTitle: (name, first, last) => `${name}: F1-carrière ${first}–${last}, contract en nu`,
-    pastDesc: (name, first, last, teams, exit) => `${name} reed van ${first} tot ${last} in de Formule 1 voor ${teams}. ${exit}`,
+    pastTitle: (name, first, last) => `${name}: F1-carrière ${yearSpan(first, last)}, contract en nu`,
+    pastDesc: (name, first, last, teams, exit) => `${name} reed ${first === last ? `in ${first}` : `van ${first} tot ${last}`} in de Formule 1 voor ${teams}. ${exit}`,
     formerTitle: (first) => `Oud-F1-coureurs sinds ${first}: wat doen ze nu?`,
     formerDesc: (n, first, names) => `${n} coureurs die sinds ${first} in de F1 reden en de grid verlieten, onder wie ${names}: carrières, vertrek en wat ze nu doen.`,
     salariesTitle: (y) => `F1-salarissen ${y}: wat elke coureur verdient`,
