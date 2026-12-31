@@ -20,6 +20,7 @@ const SOURCES = [
   ['PlanetF1: Bortoleto on his Audi contract', 'https://www.planetf1.com/news/gabriel-bortoleto-audi-contract-carlos-sainz-clause'],
   ['Crash.net: Hadjar and the Red Bull option', 'https://www.crash.net/f1/news/1105201/1/isack-hadjar-red-bull-f1-contract-length-addressed-after-new-deal-confusion'],
   ['PlanetF1: Dunne and 2028', 'https://www.planetf1.com/news/alex-dunne-f1-future-three-teams-2028-opportunities'],
+  ['The Irish Times: Dunne moves to IndyCar', 'https://www.irishtimes.com/sport/motorsport/2026/12/16/alex-dunne-confirms-move-to-dale-coyne-racing-indycar-team-for-2027/'],
   ['Grande Prêmio: Tsunoda on returning to F1', 'https://grandepremio.com/en/indy/tsunoda-reveals-offers-from-leading-indycar-and-formula-e-teams-as-he-refuses-to-give-up-on-f1-return/'],
 ];
 
@@ -112,7 +113,7 @@ export function OpenSeatsPage() {
       <ul className="list-disc space-y-2 pl-5">
         <li><strong>Nikola Tsolov</strong> has the clearest route, through Red Bull.</li>
         <li><strong>Colton Herta</strong> knows that Cadillac has a seat to fill.</li>
-        <li><strong>Alex Dunne</strong> has, according to PlanetF1, been offered a route to 2028 by at least three midfield teams.</li>
+        <li><strong>Alex Dunne</strong> has, according to PlanetF1, been offered a route to 2028 by at least three midfield teams. He races in IndyCar in 2027.</li>
         <li><strong>Yuki Tsunoda</strong> says that returning to F1 is his top priority.</li>
         <li><Driver id="esteban-ocon" /> lost his Haas seat during the Mexico City weekend and has no 2027 race seat.</li>
       </ul>
