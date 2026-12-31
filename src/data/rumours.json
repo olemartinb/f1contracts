@@ -16,6 +16,19 @@
       ]
     },
     {
+      "id": "dunne-2028",
+      "date": "2026-12-16",
+      "driver": "Alex Dunne",
+      "to": null,
+      "year": 2028,
+      "status": "rumour",
+      "text": "PlanetF1 reported in November that at least three midfield teams had offered Dunne a route to a 2028 race seat, with a testing programme in 2027. The teams were not named. In December the Formula 2 champion signed for a full 2027 IndyCar season with Dale Coyne Racing instead. No F1 team has announced a 2028 deal with him.",
+      "sources": [
+        { "label": "PlanetF1", "url": "https://www.planetf1.com/news/alex-dunne-f1-future-three-teams-2028-opportunities" },
+        { "label": "The Irish Times", "url": "https://www.irishtimes.com/sport/motorsport/2026/12/16/alex-dunne-confirms-move-to-dale-coyne-racing-indycar-team-for-2027/" }
+      ]
+    },
+    {
       "id": "hulkenberg-audi-2028",
       "date": "2026-12-14",
       "driver": "Nico Hülkenberg",
@@ -78,16 +91,6 @@
       "status": "rumour",
       "text": "Lawson signed only a one-year deal with Racing Bulls for 2027. The New Zealand Herald names Audi and Williams as the teams most likely to sign him for 2028.",
       "sources": [{ "label": "F1 Oversteer", "url": "https://www.f1oversteer.com/news/liam-lawsons-likeliest-f1-2028-suitors-emerge-after-only-signing-12-month-racing-bulls-contract/" }]
-    },
-    {
-      "id": "dunne-2028",
-      "date": "2026-11",
-      "driver": "Alex Dunne",
-      "to": null,
-      "year": 2028,
-      "status": "rumour",
-      "text": "PlanetF1 reports that at least three midfield teams have offered the Alpine academy driver a route to a 2028 race seat, with a testing programme in 2027. The teams were not named.",
-      "sources": [{ "label": "PlanetF1", "url": "https://www.planetf1.com/news/alex-dunne-f1-future-three-teams-2028-opportunities" }]
     },
     {
       "id": "sainz-exit-2028",
