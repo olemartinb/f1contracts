@@ -11,7 +11,7 @@
   "ferrari": { "principal": "Benedetto Vigna", "principalNote": "interim", "powerUnit": "Ferrari", "base": "Maranello", "country": "IT", "since": 1950 },
   "williams": { "principal": "James Vowles", "powerUnit": "Mercedes", "base": "Grove", "country": "GB", "since": 1977 },
   "racing-bulls": { "principal": "Alan Permane", "powerUnit": "Red Bull Ford", "base": "Faenza", "country": "IT", "since": 2006 },
-  "aston-martin": { "principal": "Adrian Newey", "powerUnit": "Honda", "base": "Silverstone", "country": "GB", "since": 2021 },
+  "aston-martin": { "principal": "Jonathan Wheatley", "powerUnit": "Honda", "base": "Silverstone", "country": "GB", "since": 2021 },
   "haas": { "principal": "Ayao Komatsu", "powerUnit": "Ferrari", "base": "Kannapolis", "country": "US", "since": 2016 },
   "audi": { "principal": "Mattia Binotto", "powerUnit": "Audi", "base": "Hinwil", "country": "CH", "since": 2026 },
   "alpine": { "principal": "Flavio Briatore", "principalNote": "advisor", "powerUnit": "Mercedes", "base": "Enstone", "country": "GB", "since": 2021 },

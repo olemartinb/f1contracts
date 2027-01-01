@@ -54,8 +54,6 @@ Dates: `updated` on a driver is the day the contract was last checked and is sho
 
 The build prints `WARNING` lines for data that has become due (a confirmed new team principal who should have started, a season that has started or ended) and for live pages missing from the build. They do not stop the build, so read them.
 
-**On 1 January 2027** Jonathan Wheatley takes over from Adrian Newey as Aston Martin team principal: make him the principal in `principals.json` and `teamInfo.json`, and move Newey to `former` (reason `handover`, next `stays`).
-
 `npm run build` renders a social preview image for each driver and the market page into `public/og/` (`scripts/og-images.mjs`, using Playwright and the Barlow fonts in `scripts/og/`). Where Playwright isn't installed, the committed images are kept. Seasons in `f1data.json`: `nextSeason` is the season the site is about (its grid, its contracts), and `currentSeason` is the season being raced or last raced. The yearly cycle:
 
 - **Season start** (first race weekend, around March): set `currentSeason` to `nextSeason`, so both are the same year. The site keeps showing that season's grid, and "what's new" compares it with the season before.
