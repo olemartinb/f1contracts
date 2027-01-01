@@ -22,7 +22,8 @@ export function teamInfoFaq(tm: Team): FaqItem[] {
   const info = teamInfo(tm.id);
   if (!info) return [];
   const x = tx().team;
-  const y = data.currentSeason;
+  // Same rule as the team principal pages: a boss with a confirmed successor leads the current season, others the next.
+  const y = principalOfTeam(tm.id)?.successor?.confirmed ? data.currentSeason : data.nextSeason;
   return [
     {
       q: x.principalQ(tm.name),
